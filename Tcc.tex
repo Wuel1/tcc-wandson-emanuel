@@ -1,0 +1,431 @@
+% !TeX program = pdflatex
+% Modelo de TCC UFRPE / Unidade Academica de Belo Jardim
+% Adaptacao em LaTeX a partir do modelo Word enviado pelo usuario.
+% COMPILACAO NO OVERLEAF: Menu > Compiler > pdfLaTeX
+% Editar primeiro os dados em 'INFORMACOES DO TCC'.
+\documentclass[
+  12pt, openany, oneside, a4paper, english, brazil,
+  sumario=tradicional
+]{abntex2}
+
+% ========================== PACOTES ==========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{array,booktabs,tabularx}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage[alf]{abntex2cite}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% ========================== INFORMACOES DO TCC ==========================
+% Substitua aqui, UMA UNICA VEZ, e os dados mudarao em todo o documento.
+\newcommand{\nomeAutor}{NOME COMPLETO DO(A) AUTOR(A)}
+\newcommand{\tituloTCC}{TÍTULO DO TRABALHO}
+\newcommand{\subtituloTCC}{subtítulo}
+\newcommand{\nomeInstituicao}{UNIVERSIDADE FEDERAL RURAL DE PERNAMBUCO}
+\newcommand{\nomeUnidade}{UNIDADE ACADÊMICA DE BELO JARDIM}
+\newcommand{\nomeCurso}{CURSO DE ENGENHARIA DA COMPUTAÇÃO}
+\newcommand{\cidadeTCC}{Belo Jardim}
+\newcommand{\anoTCC}{2026}
+\newcommand{\nomeOrientador}{Prof. Dr. Nome Completo do Orientador}
+\newcommand{\nomeCoorientador}{Nome Completo do Coorientador}
+\newcommand{\dataAprovacao}{XX de mês de 20XX}
+
+% Se o documento for uma tese ou dissertacao, altere a frase abaixo.
+\newcommand{\naturezaTrabalho}{Trabalho de Conclusão de Curso apresentado ao Curso de Engenharia da Computação da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim, como requisito parcial para obtenção do título de Bacharel em Engenharia da Computação.}
+
+\titulo{\tituloTCC: \subtituloTCC}
+\autor{\nomeAutor}
+\local{\cidadeTCC}
+\data{\anoTCC}
+\instituicao{\nomeInstituicao}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\orientador{\nomeOrientador}
+\preambulo{\naturezaTrabalho}
+
+% ========================== FORMATACAO ==========================
+% ABNT: margens sup/esq 3 cm; inf/dir 2 cm.
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+\OnehalfSpacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+% Titulos primarios em maiusculas/negrito, iniciando em nova pagina.
+\renewcommand{\ABNTEXchapterfont}{\bfseries}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\normalfont\itshape}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+
+% Legendas: numero e titulo acima; Fonte: abaixo.
+\captionsetup{font=small, labelfont=bf, labelsep=endash, justification=centering}
+\newcommand{\fonteTCC}[1]{\vspace{0.15cm}\begin{center}\footnotesize\textbf{Fonte:} #1\end{center}}
+\newcommand{\caixanota}[1]{{\small\color{blue!65!black}\noindent\emph{#1}\par}}
+\newcommand{\linhabanca}{\rule{11cm}{0.45pt}}
+
+\hypersetup{
+  pdftitle={\tituloTCC: \subtituloTCC},
+  pdfauthor={\nomeAutor},
+  pdfsubject={Trabalho de Conclusão de Curso - UFRPE},
+  colorlinks=false,
+  hidelinks,
+  pdfstartview=FitH
+}
+
+% Para gerar lista automatica de quadros, usar figuras nomeadas como "Quadro"
+% na legenda, ou adicionar um float proprio com pacote 'newfloat'.
+
+\begin{document}
+\selectlanguage{brazil}
+\pretextual
+
+% ========================== 1. CAPA ==========================
+\begin{titlingpage}
+  \begin{center}
+    \includegraphics[height=3cm]{imagens/brasao-ufrpe.png}\\[0.75cm]
+    {\normalsize\nomeInstituicao\par}
+    {\normalsize\nomeUnidade\par}
+    {\normalsize\nomeCurso\par}
+    \vfill
+    {\normalsize\nomeAutor\par}
+    \vfill
+    {\normalsize\bfseries\MakeUppercase{\tituloTCC}: \normalfont\subtituloTCC\par}
+    \vfill
+    {\normalsize\cidadeTCC\par}
+    {\normalsize\anoTCC\par}
+  \end{center}
+\end{titlingpage}
+
+% ========================== 2. FOLHA DE ROSTO ==========================
+\begin{titlingpage*}
+  \begin{center}
+    \nomeAutor\par
+    \vfill
+    \textbf{\MakeUppercase{\tituloTCC}:} \subtituloTCC\par
+    \vspace{2.2cm}
+  \end{center}
+  \hspace*{0.43\textwidth}%
+  \begin{minipage}{0.57\textwidth}
+    \SingleSpacing\small
+    \naturezaTrabalho
+    \par\vspace{1cm}
+    \textbf{Orientador(a):} \nomeOrientador
+    % Descomente caso exista coorientador:
+    % \par\textbf{Coorientador(a):} \nomeCoorientador
+  \end{minipage}
+  \vfill
+  \begin{center}
+    \cidadeTCC\par\anoTCC
+  \end{center}
+\end{titlingpage*}
+
+% ========================== 3. FICHA CATALOGRAFICA ==========================
+\begin{titlingpage*}
+\vspace*{\fill}
+\begin{center}
+  \fbox{\begin{minipage}[c][8.4cm][c]{0.84\textwidth}
+    \centering\textbf{INSERIR AQUI A FICHA CATALOGRÁFICA}\\[0.5cm]
+    \small Gere a ficha no Sistema Integrado de Bibliotecas da UFRPE.\\
+    \url{http://www.sib.ufrpe.br/ficha-catalografica-gerador}\\[0.3cm]
+    Substitua este quadro pela imagem ou PDF da ficha final.
+  \end{minipage}}
+\end{center}
+\end{titlingpage*}
+
+% ========================== 4. FOLHA DE APROVACAO ==========================
+\begin{titlingpage*}
+\begin{center}
+  \nomeAutor\par
+  \vspace{2cm}
+  \textbf{\MakeUppercase{\tituloTCC}:} \subtituloTCC\par
+\end{center}
+\vspace{1.8cm}
+\hfill\begin{minipage}{0.58\textwidth}
+  \SingleSpacing\small\naturezaTrabalho
+\end{minipage}
+\par\vspace{1.4cm}
+\noindent Aprovado(a) em: \dataAprovacao.
+\vspace{1.2cm}
+\begin{center}
+  \textbf{BANCA EXAMINADORA}\\[1.2cm]
+  \linhabanca\\
+  \nomeOrientador\ (Orientador)\\
+  Universidade Federal Rural de Pernambuco\\[1.1cm]
+  \linhabanca\\
+  Prof.(a) Dr.(a) Nome do(a) Examinador(a) Interno(a)\\
+  Universidade Federal Rural de Pernambuco\\[1.1cm]
+  \linhabanca\\
+  Prof.(a) Dr.(a) Nome do(a) Examinador(a) Externo(a)\\
+  Instituição do(a) Examinador(a)
+\end{center}
+\end{titlingpage*}
+
+% ========================== 5. DEDICATORIA (OPCIONAL) ==========================
+\begin{titlingpage*}
+\vspace*{\fill}
+\hfill\begin{minipage}{0.57\textwidth}
+  \itshape Dedico este trabalho a... (elemento opcional).
+\end{minipage}
+\end{titlingpage*}
+
+% ========================== 6. AGRADECIMENTOS (OPCIONAL) ==========================
+\begin{titlingpage*}
+\begin{center}\textbf{AGRADECIMENTOS}\end{center}
+\vspace{1cm}
+Agradeço a todas as pessoas que contribuíram para a realização deste trabalho. Este texto é apenas um exemplo e deve ser substituído pelo conteúdo definitivo.
+
+Agradeço também aos professores e colegas pelo conhecimento compartilhado, pelas discussões e pelas experiências vivenciadas ao longo do curso.
+\end{titlingpage*}
+
+% ========================== 7. EPIGRAFE (OPCIONAL) ==========================
+\begin{titlingpage*}
+\vspace*{\fill}
+\hfill\begin{minipage}{0.6\textwidth}
+ \begin{SingleSpace}
+  \small\itshape
+  ``Os livros não são feitos para que alguém acredite neles, mas para serem submetidos à investigação.''
+  \par\raggedleft\normalfont\citeonline{eco1986}.
+ \end{SingleSpace}
+\end{minipage}
+\end{titlingpage*}
+
+% ========================== 8. RESUMO ==========================
+\begin{resumo}[RESUMO]
+Apresente de forma concisa os pontos relevantes do trabalho, de forma que qualquer pessoa consiga obter uma visão rápida e clara do conteúdo e das conclusões. O resumo deve ser escrito em um único parágrafo, contendo, preferencialmente, entre 150 e 500 palavras. Recomenda-se evitar símbolos, fórmulas, equações e abreviações que não sejam absolutamente necessários. Utilize verbos na terceira pessoa. Substitua este texto de exemplo pelo resumo de sua pesquisa, incluindo o problema investigado, os objetivos, a metodologia empregada, os principais resultados e as conclusões. Este trecho é apenas uma orientação e não constitui um resumo completo.
+
+\vspace{\onelineskip}
+\noindent\textbf{Palavras-chave}: termo 1; termo 2; termo 3; termo 4; termo 5.
+\end{resumo}
+
+% ========================== 9. ABSTRACT ==========================
+\begin{resumo}[ABSTRACT]
+\begin{otherlanguage*}{english}
+Write a concise, self-contained abstract in a single paragraph describing the research problem, objective, methodology, main findings, and conclusions. Replace this sample paragraph with the final English translation of your abstract. This text is intentionally illustrative and should be rewritten for your research.
+
+\vspace{\onelineskip}
+\noindent\textbf{Keywords}: keyword one; keyword two; keyword three; keyword four.
+\end{otherlanguage*}
+\end{resumo}
+
+% ========================== 10-13. LISTAS ==========================
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\begin{siglas}
+  \item[ABNT] Associação Brasileira de Normas Técnicas
+  \item[IA] Inteligência Artificial
+  \item[TCC] Trabalho de Conclusão de Curso
+  \item[UABJ] Unidade Acadêmica de Belo Jardim
+  \item[UFRPE] Universidade Federal Rural de Pernambuco
+\end{siglas}
+
+\begin{simbolos}
+  \item[$n$] Tamanho da amostra
+  \item[$O(n)$] Notação assintótica de complexidade
+  \item[$\delta$] Delta de Cliff
+\end{simbolos}
+
+% ========================== 14. SUMARIO AUTOMATICO ==========================
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ========================== TEXTO DO TCC ==========================
+\textual
+% Exibir somente o numero da pagina no alto a direita, sem cabecalho do capitulo.
+\pagestyle{simple}
+\aliaspagestyle{chapter}{simple}
+
+\chapter{INTRODUÇÃO}
+Este é um exemplo de parágrafo do texto principal, com recuo de primeira linha e espaçamento de uma linha e meia. É nesta parte que você deve inserir o problema de pesquisa, sua contextualização, motivação e a justificativa do trabalho. Ao contrário do código convertido automaticamente do Word, os títulos e os números de página agora são gerados pelo LaTeX.
+
+Este parágrafo demonstra como o corpo do texto é formatado com alinhamento justificado, margens conforme a configuração do documento e separação de acordo com a norma acadêmica. Substitua os parágrafos exemplificativos pelo conteúdo do seu TCC.
+
+Exemplo de citação no sistema autor-data: a compreensão dos conceitos pode ser desenvolvida por diferentes estratégias pedagógicas \cite{freire2003}. Também é possível citar o autor diretamente no período, como \citeonline{freire2003}.
+
+\section{Objetivos}
+\subsection{Objetivo geral}
+Apresentar o objetivo principal do trabalho.
+\subsection{Objetivos específicos}
+\begin{itemize}[leftmargin=1.5cm]
+ \item especificar os objetivos secundários da pesquisa;
+ \item descrever os procedimentos adotados;
+ \item analisar e discutir os resultados obtidos.
+\end{itemize}
+
+\section{Organização do trabalho}
+Descrever brevemente como os próximos capítulos estão organizados.
+
+\chapter{FUNDAMENTAÇÃO TEÓRICA}
+Esta seção apresenta os principais conceitos e trabalhos relacionados ao tema da pesquisa. Cada capítulo primário inicia automaticamente em uma nova página. As figuras e tabelas a seguir mostram como inserir elementos com numeração automática, título, fonte e referência cruzada.
+
+% QUADRO: usando ambiente figure com prefixo explicito no titulo para manter
+% a lista unica de ilustracoes e nao criar numeracao paralela neste exemplo.
+\begin{figure}[H]
+\centering
+\caption{Exemplo de quadro comparativo}
+\label{fig:quadro-exemplo}
+\begin{tabularx}{0.88\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+\textbf{Texto} & \textbf{Texto}\\\midrule
+Texto texto texto & Texto texto\\
+Texto texto texto & Texto texto\\
+Texto texto texto & Texto texto\\
+Texto texto texto & Texto texto\\\bottomrule
+\end{tabularx}
+\fonteTCC{Elaboração própria (\anoTCC).}
+\end{figure}
+
+O ambiente acima mostra como um quadro pode ser inserido no texto. No exemplo, ele compartilha a numeração de ilustrações com as figuras; caso o curso exija a identificação ``Quadro 1'', recomenda-se um contador específico para quadros.
+
+\begin{figure}[H]
+ \centering
+ \caption{Nuvem de tags dos PPCs das licenciaturas em Ciências Biológicas, Física e Química da UFRPE}
+ \label{fig:nuvem-tags}
+%  \includegraphics[width=0.70\textwidth]{imagens/nuvem-tags.jpeg}
+ \fonteTCC{\citeonline{silva2019}.}
+\end{figure}
+
+A Figura~\ref{fig:nuvem-tags} exemplifica a inserção de uma imagem recuperada do modelo original. Sua legenda aparece acima, enquanto a indicação de fonte fica abaixo.
+
+\section{Exemplo de seção secundária}
+Este é um exemplo de seção secundária, com numeração automática. Use \verb|\section|, \verb|\subsection| e assim por diante: nunca escreva manualmente ``2.1'', pois o LaTeX cria esses números sozinho.
+
+\begin{table}[H]
+\centering
+\caption{Exemplo de tabela com duas colunas}
+\label{tab:dois}
+\begin{tabular}{cc}
+\toprule
+\textbf{Texto} & \textbf{Texto}\\\midrule
+000 & 000\\
+000 & 000\\
+000 & 000\\
+000 & 000\\\bottomrule
+\end{tabular}
+\fonteTCC{Elaboração própria (\anoTCC).}
+\end{table}
+
+\subsection{Exemplo de seção terciária}
+A Tabela~\ref{tab:dois} e a Figura~\ref{fig:nuvem-tags} podem ser citadas no texto por referências cruzadas, que serão atualizadas automaticamente após a compilação.
+
+\begin{table}[H]
+\centering
+\caption{Exemplo de tabela com três colunas e título maior}
+\label{tab:tres}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Texto} & \textbf{Texto} & \textbf{Texto}\\\midrule
+000 & 000 & 000\\
+000 & 000 & 000\\
+000 & 000 & 000\\
+000 & 000 & 000\\\bottomrule
+\end{tabular}
+\fonteTCC{Elaboração própria (\anoTCC).}
+\end{table}
+
+\subsubsection{Exemplo de seção quaternária}
+O código organiza os níveis da estrutura hierárquica sem necessidade de digitar numeração manualmente.
+
+\begin{figure}[H]
+\centering
+\caption{Exemplo de fluxograma}
+\label{fig:fluxograma}
+% \includegraphics[width=0.65\textwidth]{imagens/fluxograma.png}
+\fonteTCC{Elaboração própria (\anoTCC).}
+\end{figure}
+
+\subsubsubsection{Exemplo de seção quinária}
+As seções quinárias também podem ser utilizadas, quando estritamente necessárias.
+
+\begin{figure}[H]
+ \centering
+ \caption{Exemplo de representação geométrica}
+ \label{fig:hexagono}
+ \begin{tikzpicture}
+   \draw[line width=.8pt] (90:1.65) \foreach \a in {150,210,270,330,390} {-- (\a:1.65)} -- cycle;
+ \end{tikzpicture}
+ \fonteTCC{Elaboração própria (\anoTCC).}
+\end{figure}
+
+\chapter{METODOLOGIA}
+Apresente os procedimentos de investigação, a caracterização da pesquisa, o contexto e os participantes, os instrumentos utilizados e os métodos de análise de dados. As informações devem permitir que outra pessoa compreenda como a pesquisa foi conduzida.
+
+\section{Desenho da pesquisa}
+Descreva aqui a estratégia metodológica utilizada. É possível acrescentar figuras, fluxogramas, quadros e tabelas conforme a necessidade.
+
+\chapter{RESULTADOS E DISCUSSÕES}
+Apresente os dados coletados e discuta-os em relação ao referencial teórico, aos objetivos e às hipóteses da pesquisa.
+
+\begin{figure}[H]
+\centering
+\caption{Exemplo de gráfico de barras}
+\label{fig:grafico}
+\begin{tikzpicture}[x=1.3cm,y=0.5cm]
+\draw[->] (0,0)--(5.2,0);
+\draw[->] (0,0)--(0,6.5);
+\foreach \x/\h in {1/2.5,2/4.5,3/3.5,4/5.5}{\fill[black!25] (\x-.32,0) rectangle (\x+.32,\h);}
+\foreach \x in {1,...,4}{\node[below,font=\scriptsize] at (\x,0) {Categoria \x};}
+\end{tikzpicture}
+\fonteTCC{Elaboração própria (\anoTCC).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Exemplo de tabela de resultados}
+\label{tab:resultados}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Grupo} & \textbf{Média} & \textbf{Desvio padrão}\\\midrule
+A & 7,2 & 1,1\\
+B & 7,8 & 0,9\\\bottomrule
+\end{tabular}
+\fonteTCC{Dados fictícios, utilizados apenas para demonstrar a formatação.}
+\end{table}
+
+\chapter{CONCLUSÕES}
+Retome os objetivos, sintetize os achados mais importantes, apresente as limitações e aponte possibilidades de trabalhos futuros. O exemplo não contém resultados de pesquisa reais; substitua o texto ao produzir seu TCC.
+
+% ========================== POS-TEXTUAIS ==========================
+\postextual
+
+% Referencias geradas automaticamente de 'referencias.bib'.
+\bibliography{referencias}
+
+\begin{apendicesenv}
+\chapter{Material elaborado pelo autor}
+Os apêndices são documentos produzidos pelo próprio autor do trabalho: questionários, roteiros, códigos, instrumentos e materiais complementares.
+\end{apendicesenv}
+
+\begin{anexosenv}
+\chapter{Material de terceiros}
+Os anexos reúnem conteúdos produzidos por outras pessoas, quando necessários para fundamentar ou documentar o trabalho.
+\end{anexosenv}
+
+\end{document}
