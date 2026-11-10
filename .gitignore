@@ -6,3 +6,4 @@
 *.lof
 *.md
 referencias/
+.venv
