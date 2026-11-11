@@ -1,0 +1,4 @@
+﻿condicao;participantes;notas_validas;notas_ausentes;media;mediana;desvio_padrao;minimo;q1;q3;maximo
+Com IA generativa;8;8;0;16,375;16,5;3,420004177106889;10;14,75;19,25;20
+Sem IA generativa;7;7;0;9,428571428571429;9,0;4,7207747548166585;5;6,5;10,0;19
+Total;15;15;0;13,133333333333333;14,0;5,316640543300504;5;9,5;18,0;20

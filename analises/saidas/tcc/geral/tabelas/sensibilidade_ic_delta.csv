@@ -1,0 +1,7 @@
+﻿experimento;configuracao;reamostragens;semente;ic95_inferior;ic95_superior
+Ordenação geral;Principal;20000;20261111;-0,7142857142857142;0,5178571428571428
+Ordenação geral;Outra semente;20000;20261212;-0,7142857142857142;0,5
+Ordenação geral;Mais reamostragens;100000;20261313;-0,7142857142857142;0,5178571428571428
+QuickSort;Principal;20000;20261112;0,30357142857142855;1,0
+QuickSort;Outra semente;20000;20261213;0,30357142857142855;1,0
+QuickSort;Mais reamostragens;100000;20261314;0,30357142857142855;1,0

@@ -1,0 +1,2 @@
+﻿experimento;n_com_ia;n_sem_ia;ausentes_com_ia;ausentes_sem_ia;u_com_ia;p_bilateral;cliffs_delta;comparacoes_empatadas;alocacoes_enumeradas;delta_ic95_inferior;delta_ic95_superior;bootstrap_repeticoes;bootstrap_semente;p_holm
+QuickSort;8;7;0;0;49,5;0,009945609945609946;0,7678571428571429;3;6435;0,30357142857142855;1,0;20000;20261112;0,01989121989121989

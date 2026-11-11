@@ -1,0 +1,4 @@
+﻿dificuldade_estimada;questoes;n_com_ia;respostas_possiveis_com_ia;acertos_com_ia;ausencias_com_ia;percentual_com_ia;n_sem_ia;respostas_possiveis_sem_ia;acertos_sem_ia;ausencias_sem_ia;percentual_sem_ia;diferenca_pp
+Fácil;8;7;56;33;0;58,92857142857143;8;64;42;0;65,625;-6,696428571428569
+Média;9;7;63;32;0;50,79365079365079;8;72;41;0;56,94444444444444;-6,150793650793652
+Difícil;7;7;49;19;0;38,775510204081634;8;56;29;0;51,785714285714285;-13,01020408163265

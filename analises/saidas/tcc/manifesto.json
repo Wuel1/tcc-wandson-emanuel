@@ -1,0 +1,507 @@
+{
+  "origem": "analises/estudo.ipynb, etapa 9",
+  "participantes_vinculados": 15,
+  "versoes": {
+    "Python": "3.14.6",
+    "pandas": "3.1.1",
+    "openpyxl": "3.1.5",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "fontes_sha256": {
+    "Dificuldades_Questoes_Ordenacao_e_QuickSort_TCC.xlsx": "0ca249212e6174b1caaff8f43081184d60b667c0483f3e6d187043e26a970928",
+    "Gabarito - Teórico _ Algoritmos de Ordenação - 2026.2 _ UFRPE.xlsx": "be8fd3d408ba3befa63747c59f9e0be4363a068aa25e0f0e42c98dc9fc2dee27",
+    "Gabarito - Teórico _ QuickSort — Algoritmos de Ordenação — 2026.2 _ UFRPE.xlsx": "d818ceeff142182525e518e377bdecf6a40a32d2cdd1f8847f9a0abb3c3330f7",
+    "Teórico _ Algoritmos de Ordenação - 2026.2 _ UFRPE (respostas).xlsx": "21a47c047ed3da48a466f90903f787227243449bc224923f2c124482c00b45bf",
+    "Teórico e Prático _ QuickSort — Algoritmos de Ordenação — 2026.2 _ UFRPE (respostas).xlsx": "2acf0200bc159e633ba087de91862337ee5eae8c8315f3887e1d948cc7241d2e"
+  },
+  "arquivos": [
+    {
+      "arquivo": "ordenacao/tabelas/descritivas.csv",
+      "tipo": "csv",
+      "bytes": 311,
+      "sha256": "6f98934e08dce8439d8a3c6a8b51f9c428be42e42de90086d55d38459725217a",
+      "linhas": 3,
+      "colunas": 11,
+      "titulo": "Estatísticas descritivas — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/descritivas.tex",
+      "tipo": "latex",
+      "bytes": 743,
+      "sha256": "daa56f645f77764c2b6701bcc7e98ee38c19f4abe7c3b4cc77284d99971d16c8",
+      "titulo": "Estatísticas descritivas — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/comparacao.csv",
+      "tipo": "csv",
+      "bytes": 96,
+      "sha256": "2600cc550929bb88f38e7e04ad632981ad3557112f75d850b1c0e85c6157ee00",
+      "linhas": 2,
+      "colunas": 4,
+      "titulo": "Comparação descritiva — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/comparacao.tex",
+      "tipo": "latex",
+      "bytes": 552,
+      "sha256": "3762ab4b4f1000a44f7b220b357fdcbc0accf488954aa923a9a1d50f05e3bd14",
+      "titulo": "Comparação descritiva — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/inferencia.csv",
+      "tipo": "csv",
+      "bytes": 381,
+      "sha256": "b8c0ff0e68228402867f35ef7206eac4d571b300c456ba2ef1967a8613849722",
+      "linhas": 1,
+      "colunas": 15,
+      "titulo": "Mann–Whitney U e Delta — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/inferencia.tex",
+      "tipo": "latex",
+      "bytes": 712,
+      "sha256": "83344dd3feef67b117b627a0606ed84a01bf6aa1e7e56e42ad660a2686d47ae0",
+      "titulo": "Mann–Whitney U e Delta — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/questoes.csv",
+      "tipo": "csv",
+      "bytes": 2235,
+      "sha256": "728d0ee4df9339eebeae4ebae80acc08af0f5a08c57b7e217d5c9c7eb7b46d7a",
+      "linhas": 24,
+      "colunas": 13,
+      "titulo": "Acertos por questão — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/questoes.tex",
+      "tipo": "latex",
+      "bytes": 1934,
+      "sha256": "716ad7765ca3eb9bf7588041ee2986044194b97a83b4ecc392a23455d354110d",
+      "titulo": "Acertos por questão — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/conteudos.csv",
+      "tipo": "csv",
+      "bytes": 624,
+      "sha256": "84449e32d38baebbe2f6efcc481863363e110014e3cc2c67a525b99e1a76631d",
+      "linhas": 5,
+      "colunas": 11,
+      "titulo": "Acertos por conteúdo — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/conteudos.tex",
+      "tipo": "latex",
+      "bytes": 885,
+      "sha256": "03ead752be67943579c88476007db255e7e172fad2611c1ac4c316214382c046",
+      "titulo": "Acertos por conteúdo — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/dificuldades.csv",
+      "tipo": "csv",
+      "bytes": 467,
+      "sha256": "9e8b9548a5d7b8e1bec12b69ffe0425e92564f6076ca990e39d7be898415972f",
+      "linhas": 3,
+      "colunas": 13,
+      "titulo": "Acertos por dificuldade estimada — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/dificuldades.tex",
+      "tipo": "latex",
+      "bytes": 766,
+      "sha256": "b80cd5296ffbb284456371ddc17189957e177284404be8babb9fddbd22704304",
+      "titulo": "Acertos por dificuldade estimada — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/robustez.csv",
+      "tipo": "csv",
+      "bytes": 332,
+      "sha256": "5d3e54d26c2335fa109109239db5e5937e794e002a5f79eb2a93498722117aac",
+      "linhas": 5,
+      "colunas": 4,
+      "titulo": "Sensibilidade à retirada individual — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/robustez.tex",
+      "tipo": "latex",
+      "bytes": 831,
+      "sha256": "bca4481813d5dcf1e4efe7f33437401d8f86c59738e0965215b96bd46f7b3ae3",
+      "titulo": "Sensibilidade à retirada individual — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/direcoes_robustez.csv",
+      "tipo": "csv",
+      "bytes": 123,
+      "sha256": "67985b83e6ebfcec7fafbef070b6d18f23260deaa7dfcd720e9b743dd213097a",
+      "linhas": 2,
+      "colunas": 4,
+      "titulo": "Direção dos resultados nos cenários — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/direcoes_robustez.tex",
+      "tipo": "latex",
+      "bytes": 611,
+      "sha256": "6b2be48624434c753b187dbb869c4cfebc17cd982954a64ceacd397c5128a57e",
+      "titulo": "Direção dos resultados nos cenários — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/tabelas/mapa_questoes.csv",
+      "tipo": "csv",
+      "bytes": 8061,
+      "sha256": "c33c5c281cba5ec803976197f02a2cf5a323d9200fd4cbc19396cfc19935a816",
+      "linhas": 24,
+      "colunas": 6,
+      "titulo": "Mapa e fontes das questões — Ordenação geral"
+    },
+    {
+      "arquivo": "quicksort/tabelas/descritivas.csv",
+      "tipo": "csv",
+      "bytes": 328,
+      "sha256": "64946e72130c8d971f24f0fb18f1f7305faadc5fff79f990731121099d1145e8",
+      "linhas": 3,
+      "colunas": 11,
+      "titulo": "Estatísticas descritivas — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/descritivas.tex",
+      "tipo": "latex",
+      "bytes": 735,
+      "sha256": "aef7d47c142cd16a4043d0fe44985ccaefc5121b96b455a6fe4e4619776bb290",
+      "titulo": "Estatísticas descritivas — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/comparacao.csv",
+      "tipo": "csv",
+      "bytes": 122,
+      "sha256": "785e54e53c8d601d12e05f2b14ada5471a06ee87a089ce770141889bdc0e8a98",
+      "linhas": 2,
+      "colunas": 4,
+      "titulo": "Comparação descritiva — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/comparacao.tex",
+      "tipo": "latex",
+      "bytes": 540,
+      "sha256": "11a3f58140d2a33fcb9d2f3af8719bca7ea0b2070bf57d660d6c6063aa747695",
+      "titulo": "Comparação descritiva — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/inferencia.csv",
+      "tipo": "csv",
+      "bytes": 359,
+      "sha256": "7c990d21afef8e54fa56cb9e5171eb13032f66e476622b184b82974859a20791",
+      "linhas": 1,
+      "colunas": 15,
+      "titulo": "Mann–Whitney U e Delta — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/inferencia.tex",
+      "tipo": "latex",
+      "bytes": 702,
+      "sha256": "ed23833d70871b84391bc4e90dd335ae57c887087d343fea48e0623398f0955f",
+      "titulo": "Mann–Whitney U e Delta — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/questoes.csv",
+      "tipo": "csv",
+      "bytes": 1709,
+      "sha256": "9f8af03d72fa859182294637ecc454c9bd4013ea5278ae71267770860b65de35",
+      "linhas": 20,
+      "colunas": 13,
+      "titulo": "Acertos por questão — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/questoes.tex",
+      "tipo": "latex",
+      "bytes": 1710,
+      "sha256": "8a11665b876d889b50aa956ee5efb2b389b95d46fb781fdb3606e93c5e1ad989",
+      "titulo": "Acertos por questão — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/conteudos.csv",
+      "tipo": "csv",
+      "bytes": 267,
+      "sha256": "532937f451ab2c4eb744e70ba69b665fc7282abd4894ebb533f02bcc99cdbc73",
+      "linhas": 1,
+      "colunas": 11,
+      "titulo": "Acertos por conteúdo — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/conteudos.tex",
+      "tipo": "latex",
+      "bytes": 613,
+      "sha256": "b2936ba293f01973749815185de1bded5b5e07e81fe6434f6aa7537962d283fa",
+      "titulo": "Acertos por conteúdo — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/dificuldades.csv",
+      "tipo": "csv",
+      "bytes": 464,
+      "sha256": "05745be4a9b8fa4100e7110cbec61e901870c8455138f15e5cbcfa58fd7e5905",
+      "linhas": 3,
+      "colunas": 13,
+      "titulo": "Acertos por dificuldade estimada — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/dificuldades.tex",
+      "tipo": "latex",
+      "bytes": 757,
+      "sha256": "249e41791959bbdf28952f9735c756c619d8fe21b34f6e860a32e9e5dcf02191",
+      "titulo": "Acertos por dificuldade estimada — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/robustez.csv",
+      "tipo": "csv",
+      "bytes": 403,
+      "sha256": "83fe3e307f3798510ee7a3be4d1d3d0dcfd2a2ac2cab1ab5d8a1d629476ce925",
+      "linhas": 5,
+      "colunas": 4,
+      "titulo": "Sensibilidade à retirada individual — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/robustez.tex",
+      "tipo": "latex",
+      "bytes": 816,
+      "sha256": "82804c4f9c6d35172e9604eec7c0538a6c1f05a563bffd71d6ca1338d44329c8",
+      "titulo": "Sensibilidade à retirada individual — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/direcoes_robustez.csv",
+      "tipo": "csv",
+      "bytes": 123,
+      "sha256": "aa9c4ba73c557a87aa117fc28df34c7a15c124a8fd6e83750ec846c473fb9b95",
+      "linhas": 2,
+      "colunas": 4,
+      "titulo": "Direção dos resultados nos cenários — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/direcoes_robustez.tex",
+      "tipo": "latex",
+      "bytes": 603,
+      "sha256": "5708f5d3d28af84bb3c9fb57ea5c1887cffa7caf12d8730a7d797b6ae89f184f",
+      "titulo": "Direção dos resultados nos cenários — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/tabelas/mapa_questoes.csv",
+      "tipo": "csv",
+      "bytes": 5500,
+      "sha256": "8983a6b29d0756c925db3c8696f29e35b88b62137826e53d31f7c936c2a33b82",
+      "linhas": 20,
+      "colunas": 6,
+      "titulo": "Mapa e fontes das questões — QuickSort"
+    },
+    {
+      "arquivo": "geral/tabelas/fluxo_analise.csv",
+      "tipo": "csv",
+      "bytes": 220,
+      "sha256": "a8c41f133dfccad15dd3f7addbc11a7603ed8c92b7db75c6e1bd587227cddff7",
+      "linhas": 2,
+      "colunas": 6,
+      "titulo": "Fluxo da amostra analítica"
+    },
+    {
+      "arquivo": "geral/tabelas/fluxo_analise.tex",
+      "tipo": "latex",
+      "bytes": 696,
+      "sha256": "11a90d71f14fab414901121781abc68556f8c0a5ed6004a802a3ecad25720d56",
+      "titulo": "Fluxo da amostra analítica"
+    },
+    {
+      "arquivo": "geral/tabelas/condicoes_analise.csv",
+      "tipo": "csv",
+      "bytes": 387,
+      "sha256": "fabb236ddf22519d8e92282aa0ce0c720c33873ac06cb7d104d52a739c6e3c69",
+      "linhas": 8,
+      "colunas": 3,
+      "titulo": "Participantes por condição e experimento"
+    },
+    {
+      "arquivo": "geral/tabelas/condicoes_analise.tex",
+      "tipo": "latex",
+      "bytes": 904,
+      "sha256": "d761510257d75a273f44cf754d748ef175f5d6b5409207985a825566813e9196",
+      "titulo": "Participantes por condição e experimento"
+    },
+    {
+      "arquivo": "geral/tabelas/inferencia_consolidada.csv",
+      "tipo": "csv",
+      "bytes": 511,
+      "sha256": "0b043b04f2b5a23a5e3aed75af9b8753a951e2a3c5f84193288b41dc3a6e375a",
+      "linhas": 2,
+      "colunas": 15,
+      "titulo": "Resultados inferenciais dos dois experimentos"
+    },
+    {
+      "arquivo": "geral/tabelas/inferencia_consolidada.tex",
+      "tipo": "latex",
+      "bytes": 747,
+      "sha256": "9a721527dfce83726f8659fcfa293804329a217f9b675b474a5df3c0ea0ce824",
+      "titulo": "Resultados inferenciais dos dois experimentos"
+    },
+    {
+      "arquivo": "geral/tabelas/diagnostico_testes.csv",
+      "tipo": "csv",
+      "bytes": 212,
+      "sha256": "ae68958fb71487181e4bce0720812d82492775272d3bd11496961008cb38a7d0",
+      "linhas": 2,
+      "colunas": 7,
+      "titulo": "Configurações dos testes e ausências"
+    },
+    {
+      "arquivo": "geral/tabelas/diagnostico_testes.tex",
+      "tipo": "latex",
+      "bytes": 709,
+      "sha256": "cc596be74654e362fdb799aea738d9b445c3f927cf31a4fe42a7b75709c4a1c0",
+      "titulo": "Configurações dos testes e ausências"
+    },
+    {
+      "arquivo": "geral/tabelas/auditoria_gabaritos.csv",
+      "tipo": "csv",
+      "bytes": 274,
+      "sha256": "a4ab0f1c7c2ad1a3f47e4eed77d7537948d2c0a20a9fb04632464eef8e58b74d",
+      "linhas": 2,
+      "colunas": 9,
+      "titulo": "Conferência das pontuações com os gabaritos"
+    },
+    {
+      "arquivo": "geral/tabelas/auditoria_gabaritos.tex",
+      "tipo": "latex",
+      "bytes": 786,
+      "sha256": "259457932ab4e8fad524ec08771554aac69fe775db2f6d6092596b56fbf2371e",
+      "titulo": "Conferência das pontuações com os gabaritos"
+    },
+    {
+      "arquivo": "geral/tabelas/auditoria_dificuldades.csv",
+      "tipo": "csv",
+      "bytes": 167,
+      "sha256": "d71c514918ae0070d19715eb39726a7599aaa151f9894eb8843b1bb0585009d3",
+      "linhas": 2,
+      "colunas": 6,
+      "titulo": "Conferência das dificuldades estimadas"
+    },
+    {
+      "arquivo": "geral/tabelas/auditoria_dificuldades.tex",
+      "tipo": "latex",
+      "bytes": 664,
+      "sha256": "ec6774611aec780c8c716d08500e4c1b254624b98ca4390c28fd309e5de5fffd",
+      "titulo": "Conferência das dificuldades estimadas"
+    },
+    {
+      "arquivo": "geral/tabelas/comparacao_metodos.csv",
+      "tipo": "csv",
+      "bytes": 278,
+      "sha256": "cd5f2062cddd96c3096d9d54b747b0e2eccec98f4110fa75dccb83ed2df8027e",
+      "linhas": 2,
+      "colunas": 5,
+      "titulo": "Comparação dos métodos de cálculo do valor-p"
+    },
+    {
+      "arquivo": "geral/tabelas/comparacao_metodos.tex",
+      "tipo": "latex",
+      "bytes": 685,
+      "sha256": "eecef750762866e9ba7e9a1b0990d999ca41ac973cae0e9cc5adcaf586171cf2",
+      "titulo": "Comparação dos métodos de cálculo do valor-p"
+    },
+    {
+      "arquivo": "geral/tabelas/sensibilidade_ic_delta.csv",
+      "tipo": "csv",
+      "bytes": 521,
+      "sha256": "c14d858c785d45022d1717e1b383aa773d613ff5221c7a45151cf06e35f88632",
+      "linhas": 6,
+      "colunas": 6,
+      "titulo": "Variação numérica dos intervalos do Delta"
+    },
+    {
+      "arquivo": "geral/tabelas/sensibilidade_ic_delta.tex",
+      "tipo": "latex",
+      "bytes": 961,
+      "sha256": "71b3dbe66a5410fbb6a311713b30e8aebbd0d3823ef557d1ed4b734d29cbc16f",
+      "titulo": "Variação numérica dos intervalos do Delta"
+    },
+    {
+      "arquivo": "resultados_agregados.xlsx",
+      "tipo": "xlsx",
+      "bytes": 34325,
+      "sha256": "d5a48b9cd3ac38be2359edb8ed05cef83ddfb6483302bc9b120c6be0cf648a54",
+      "abas": 26
+    },
+    {
+      "arquivo": "ordenacao/graficos/distribuicao.png",
+      "tipo": "png",
+      "bytes": 206848,
+      "sha256": "304d0de424c96aa8328dfdbc09692b2d78df251b208f39d6a55e3043278a331f",
+      "titulo": "Distribuição das notas — Ordenação geral (0 a 24 pontos)"
+    },
+    {
+      "arquivo": "ordenacao/graficos/distribuicao.pdf",
+      "tipo": "pdf",
+      "bytes": 21111,
+      "sha256": "e029ec1888d40c61c9376a2b134993158f36496c30efd35fba7a19083a2a8bca",
+      "titulo": "Distribuição das notas — Ordenação geral (0 a 24 pontos)"
+    },
+    {
+      "arquivo": "ordenacao/graficos/dificuldades.png",
+      "tipo": "png",
+      "bytes": 143232,
+      "sha256": "3e6f46d09f4a2702037b10581fc3e308fb6cdd3e84ba78d69201523fda37fe80",
+      "titulo": "Acertos por dificuldade estimada — Ordenação geral"
+    },
+    {
+      "arquivo": "ordenacao/graficos/dificuldades.pdf",
+      "tipo": "pdf",
+      "bytes": 23195,
+      "sha256": "2ecd1e0cf5f11b1b313b546a9052a483094379e03f59ba0150c4c78b75cab5ab",
+      "titulo": "Acertos por dificuldade estimada — Ordenação geral"
+    },
+    {
+      "arquivo": "quicksort/graficos/distribuicao.png",
+      "tipo": "png",
+      "bytes": 202254,
+      "sha256": "934cc05815a6286c73a8adc30ee83d0663424bca0b52879e8f64631e593337b7",
+      "titulo": "Distribuição das notas — QuickSort (0 a 20 pontos)"
+    },
+    {
+      "arquivo": "quicksort/graficos/distribuicao.pdf",
+      "tipo": "pdf",
+      "bytes": 20159,
+      "sha256": "a6451bd5a5652e002320a5cd420c65ef02fa78d0e9bfd52af1bc30d96b609853",
+      "titulo": "Distribuição das notas — QuickSort (0 a 20 pontos)"
+    },
+    {
+      "arquivo": "quicksort/graficos/dificuldades.png",
+      "tipo": "png",
+      "bytes": 141879,
+      "sha256": "b38f8434d7900692d01ebe3a506f5e092af17ae5f8a8b78b48cd50630a6d51ca",
+      "titulo": "Acertos por dificuldade estimada — QuickSort"
+    },
+    {
+      "arquivo": "quicksort/graficos/dificuldades.pdf",
+      "tipo": "pdf",
+      "bytes": 22248,
+      "sha256": "33a223ca5732bb26eb193c801ae8ea792b73d68313ca6b4f95bce62c10664d58",
+      "titulo": "Acertos por dificuldade estimada — QuickSort"
+    },
+    {
+      "arquivo": "versoes.json",
+      "tipo": "json",
+      "bytes": 197,
+      "sha256": "93b462039ed496fd2b83602d5bb727ff1d6289d64952ac1dcd10a19b570c017e"
+    },
+    {
+      "arquivo": "incluir_resultados.tex",
+      "tipo": "latex_indice",
+      "bytes": 2970,
+      "sha256": "956e90ec9c6f9da1c8008839e46c18a33c4bc2c676123549194522fda45dbbac"
+    },
+    {
+      "arquivo": "LEIA-ME.md",
+      "tipo": "markdown",
+      "bytes": 5883,
+      "sha256": "a6d8cb41f6cbcead327cae03c42fda28a4bf8568fd7cf8b6900fb4d70ca8ada6"
+    }
+  ],
+  "observacao": "Somente resultados agregados e metadados dos instrumentos. Não inclui o próprio hash."
+}

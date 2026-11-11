@@ -1,0 +1,6 @@
+﻿conteudo;questoes;respostas_possiveis_com_ia;acertos_com_ia;ausencias_com_ia;percentual_com_ia;respostas_possiveis_sem_ia;acertos_sem_ia;ausencias_sem_ia;percentual_sem_ia;diferenca_pp
+Conceitos gerais e troca de elementos;2;14;10;0;71,42857142857143;16;11;0;68,75;2,6785714285714306
+Insertion Sort;8;56;24;0;42,857142857142854;64;33;0;51,5625;-8,705357142857146
+Comparação entre algoritmos;2;14;6;0;42,857142857142854;16;9;0;56,25;-13,392857142857146
+Selection Sort;6;42;19;0;45,23809523809524;48;27;0;56,25;-11,01190476190476
+Merge Sort;6;42;25;0;59,523809523809526;48;32;0;66,66666666666667;-7,142857142857146
