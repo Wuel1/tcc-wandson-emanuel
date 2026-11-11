@@ -7,3 +7,5 @@
 *.md
 referencias/
 .venv
+
+!README.md
