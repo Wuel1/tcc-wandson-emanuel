@@ -1,0 +1,57 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Cormen et al. 2022]{cormen2022}
+\abntrefinfo{Cormen et al.}{CORMEN et al.}{2022}
+{CORMEN, T.~H. et al. \emph{Introduction to Algorithms}. 4. ed. Cambridge: The
+  MIT Press, 2022.
+ISBN 978-0-262-04630-5.}
+
+\bibitem[Haruto, Nnadi e Yutaka 2025]{haruto2025}
+\abntrefinfo{Haruto, Nnadi e Yutaka}{HARUTO; NNADI; YUTAKA}{2025}
+{HARUTO, S.; NNADI, L.~C.; YUTAKA, W. Systematic review of large language model
+  applications in programming education. In:  \emph{New Trends in Intelligent
+  Software Methodologies, Tools and Techniques}. [S.l.]: IOS Press, 2025.}
+
+\bibitem[Kumar et al. 2024]{cs2023}
+\abntrefinfo{Kumar et al.}{KUMAR et al.}{2024}
+{KUMAR, A.~N. et al. \emph{Computer Science Curricula 2023}. New York:
+  Association for Computing Machinery, 2024.
+ISBN 979-8-4007-1033-9. Dispon{\'\i}vel em:
+  \url{https://doi.org/10.1145/3664191}.}
+
+\bibitem[Oliveira 2026]{oliveira2026}
+\abntrefinfo{Oliveira}{OLIVEIRA}{2026}
+{OLIVEIRA, I.~F.
+\emph{Avaliação do impacto do {ChatGPT} na aprendizagem de tópicos de
+  algoritmos e estruturas de dados: {LinkedList} e {ArrayList}}.
+Monografia (Trabalho de Conclusão de Curso (Bacharelado em Engenharia da
+  Computação)) --- Universidade Federal Rural de Pernambuco, Unidade
+  Acadêmica de Belo Jardim, Belo Jardim, 2026.}
+
+\bibitem[{OpenAI} 2022]{openai2022}
+\abntrefinfo{{OpenAI}}{{OpenAI}}{2022}
+{{OpenAI}. \emph{Introducing ChatGPT}. 2022.
+Dispon{\'\i}vel em: \url{https://openai.com/index/chatgpt/}. Acesso em: 15 nov.
+  2026.}
+
+\bibitem[Robins, Rountree e Rountree 2003]{robins2003}
+\abntrefinfo{Robins, Rountree e Rountree}{ROBINS; ROUNTREE; ROUNTREE}{2003}
+{ROBINS, A.; ROUNTREE, J.; ROUNTREE, N. Learning and teaching programming: A
+  review and discussion.
+\emph{Computer Science Education}, v.~13, n.~2, p. 137--172, 2003.}
+
+\bibitem[Silva 2026]{silva2026}
+\abntrefinfo{Silva}{SILVA}{2026}
+{SILVA, E. V.~d.
+\emph{Avaliação do impacto do {ChatGPT} na aprendizagem de {Heap} e tabelas
+  {Hash} em algoritmos e estruturas de dados}.
+Monografia (Trabalho de Conclusão de Curso (Bacharelado em Engenharia da
+  Computação)) --- Universidade Federal Rural de Pernambuco, Unidade
+  Acadêmica de Belo Jardim, Belo Jardim, 2026.}
+
+\end{thebibliography}

@@ -184,7 +184,9 @@
 \begin{titlingpage*}
 \vspace*{\fill}
 \hfill\begin{minipage}{0.57\textwidth}
-  \itshape Dedico este trabalho a... (elemento opcional).
+  \itshape Dedico este trabalho a Deus, autor da minha vida e guia dos meus passos nos momentos mais difíceis. 
+  Aos meus pais, que investiram na minha educação desde o início e sempre me apoiaram em cada decisão. 
+  À minha noiva, pela força e motivação para concluir esta etapa. A vocês, todo o meu amor e gratidão. Obrigado, por tudo!
 \end{minipage}
 \end{titlingpage*}
 
@@ -262,24 +264,41 @@ Write a concise, self-contained abstract in a single paragraph describing the re
 \aliaspagestyle{chapter}{simple}
 
 \chapter{INTRODUÇÃO}
-Este é um exemplo de parágrafo do texto principal, com recuo de primeira linha e espaçamento de uma linha e meia. É nesta parte que você deve inserir o problema de pesquisa, sua contextualização, motivação e a justificativa do trabalho. Ao contrário do código convertido automaticamente do Word, os títulos e os números de página agora são gerados pelo LaTeX.
 
-Este parágrafo demonstra como o corpo do texto é formatado com alinhamento justificado, margens conforme a configuração do documento e separação de acordo com a norma acadêmica. Substitua os parágrafos exemplificativos pelo conteúdo do seu TCC.
+A evolução da Computação tem sido acompanhada por transformações nas tecnologias de hardware e software, que ampliaram as possibilidades de desenvolvimento e aplicação de sistemas computacionais. À medida que essas tecnologias se tornam mais presentes em diferentes atividades da sociedade, a formação de profissionais da área precisa contemplar tanto a utilização de ferramentas quanto a compreensão dos princípios que fundamentam seu funcionamento. Nesse sentido, as diretrizes curriculares \textit{Computer Science Curricula 2023} (CS2023) destacam uma formação orientada ao desenvolvimento de conhecimentos, habilidades e competências, entre as quais se encontram os fundamentos algorítmicos, o desenvolvimento de software e a resolução de problemas \cite{cs2023}.
 
-Exemplo de citação no sistema autor-data: a compreensão dos conceitos pode ser desenvolvida por diferentes estratégias pedagógicas \cite{freire2003}. Também é possível citar o autor diretamente no período, como \citeonline{freire2003}.
+Entre os conhecimentos essenciais à formação em Computação, destacam-se os algoritmos e as estruturas de dados, que fornecem bases para representar informações, elaborar procedimentos e avaliar soluções computacionais. A escolha de uma estratégia algorítmica influencia aspectos como o tempo de execução e a utilização de recursos, exigindo que o profissional seja capaz de compreender não apenas como implementar uma solução, mas também por que ela é adequada a determinado problema. Conforme discutem \citeonline{cormen2022}, o projeto e a análise de algoritmos permitem comparar diferentes abordagens e compreender suas implicações para a eficiência dos programas.
+
+Nesse contexto, o estudo de algoritmos de ordenação constitui o recorte desta pesquisa no âmbito do ensino de Algoritmos e Estruturas de Dados. Esses algoritmos organizam elementos segundo um critério definido e oferecem oportunidades para observar diferentes estratégias de resolução de um mesmo problema, acompanhar etapas de execução e analisar características de eficiência. Métodos como Selection Sort, Insertion Sort, Bubble Sort, Merge Sort e QuickSort apresentam procedimentos distintos de comparação, movimentação e particionamento de elementos, o que torna seu estudo pertinente à compreensão do comportamento de algoritmos \cite{cormen2022}.
+
+Apesar de sua importância, aprender a programar envolve dificuldades relacionadas à compreensão de conceitos abstratos, à elaboração de estratégias de solução e à interpretação do comportamento dos programas. A revisão de \citeonline{robins2003} identifica desafios enfrentados por estudantes iniciantes, inclusive no desenvolvimento de soluções algorítmicas e na consolidação de conhecimentos de programação. Essas dificuldades ajudam a compreender a relevância de recursos didáticos capazes de oferecer explicações e apoio durante a resolução de atividades, sem dispensar o exercício do raciocínio próprio.
+
+Uma transformação recente nesse cenário foi a disponibilização pública do ChatGPT, pela OpenAI, em novembro de 2022 \cite{openai2022}. Baseada em modelos de linguagem de grande escala, a ferramenta permite interações por meio de linguagem natural e pode ser utilizada para esclarecer dúvidas, explicar conceitos, produzir exemplos e auxiliar na elaboração ou na análise de código. No ensino de programação, essas possibilidades ampliam as formas pelas quais estudantes podem buscar apoio durante as atividades, introduzindo novas questões sobre o papel da inteligência artificial generativa no processo educacional.
+
+A utilização de modelos de linguagem no ensino de programação tem sido investigada em atividades de geração de código, explicação de conceitos, depuração e tutoria. Em revisão sistemática de 25 estudos empíricos, \citeonline{haruto2025} identificam relatos de maior engajamento e de melhorias de desempenho em determinadas atividades de curto prazo. Entretanto, os autores também apontam preocupações relacionadas à dependência excessiva da ferramenta, à possibilidade de respostas incorretas e à integridade acadêmica, além de incertezas sobre o desenvolvimento e a retenção de habilidades em longo prazo. Esses resultados indicam que os possíveis benefícios do uso de inteligência artificial generativa não devem ser considerados de maneira isolada, mas à luz das características dos conteúdos, das atividades e das condições de utilização.
+
+Nesse cenário, torna-se pertinente investigar como o apoio de ferramentas de inteligência artificial generativa se relaciona com o desempenho dos estudantes em conteúdos específicos da formação em Computação. No caso dos algoritmos de ordenação, essa investigação envolve atividades que exigem acompanhar etapas de execução, comparar estratégias e analisar o comportamento dos algoritmos. É nessa relação que se concentra o presente trabalho, ao examinar o desempenho dos estudantes em avaliações realizadas após atividades com e sem apoio do ChatGPT.
+
+No contexto da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim (UFRPE/UABJ), pesquisas anteriores investigaram a utilização do ChatGPT em diferentes tópicos da disciplina de Algoritmos e Estruturas de Dados. \citeonline{oliveira2026} analisou atividades relacionadas a ArrayList e LinkedList, enquanto \citeonline{silva2026} examinou Heap e Tabelas Hash. Esses trabalhos constituem antecedentes locais para a presente investigação. Embora as diferenças entre os conteúdos e os instrumentos de avaliação limitem a generalização dos resultados entre os estudos, a análise conjunta dessas pesquisas pode contribuir para identificar tendências e condições associadas ao desempenho dos estudantes com apoio do ChatGPT. Nesse sentido, a presente investigação amplia esse conjunto de evidências ao examinar atividades sobre algoritmos de ordenação.
+
+Além disso, é necessário distinguir o desempenho observado nas avaliações da aprendizagem entendida como desenvolvimento e retenção de conhecimentos ao longo do tempo. Uma pontuação mais elevada em determinada condição de uso da ferramenta não demonstra, por si só, que o estudante será capaz de resolver problemas posteriormente de forma independente. Assim, este estudo delimita sua análise às pontuações obtidas nos instrumentos aplicados após atividades sobre algoritmos de ordenação, considerando as condições com e sem apoio do ChatGPT e os limites do procedimento de coleta e análise dos dados.
+
+Diante desse contexto, formula-se a seguinte questão de pesquisa: \textbf{há diferença no desempenho dos estudantes nas avaliações sobre algoritmos de ordenação entre as condições com e sem apoio do ChatGPT?} Para investigá-la, a pesquisa compara os resultados obtidos em atividades relacionadas a algoritmos de ordenação em geral e ao QuickSort, buscando contribuir com evidências empíricas sobre a associação entre o uso da ferramenta e o desempenho dos estudantes no contexto analisado, sem pressupor que diferenças nas pontuações correspondam necessariamente a diferenças na aprendizagem de longo prazo.
 
 \section{Objetivos}
 \subsection{Objetivo geral}
-Apresentar o objetivo principal do trabalho.
+Investigar a associação entre o uso do ChatGPT durante atividades sobre algoritmos de ordenação e o desempenho dos estudantes nas avaliações correspondentes, comparando as condições com e sem apoio da ferramenta.
 \subsection{Objetivos específicos}
 \begin{itemize}[leftmargin=1.5cm]
- \item especificar os objetivos secundários da pesquisa;
- \item descrever os procedimentos adotados;
- \item analisar e discutir os resultados obtidos.
+ \item caracterizar os instrumentos de avaliação e a composição da amostra analisada;
+ \item comparar o desempenho entre as condições com e sem apoio do ChatGPT, separadamente em cada instrumento;
+ \item descrever os padrões de acerto por questão, conteúdo e dificuldade estimada;
+ \item examinar a magnitude e a incerteza das diferenças observadas;
+ \item discutir os achados à luz da literatura e das limitações do estudo.
 \end{itemize}
 
 \section{Organização do trabalho}
-Descrever brevemente como os próximos capítulos estão organizados.
+Este trabalho está organizado em cinco capítulos. O primeiro apresenta a contextualização, a questão de pesquisa e os objetivos. O segundo reúne a fundamentação teórica sobre algoritmos de ordenação e o uso do ChatGPT no ensino de programação, incluindo os trabalhos relacionados. O terceiro descreve o contexto da pesquisa, os instrumentos, os procedimentos de coleta e os métodos de análise dos dados. O quarto apresenta e discute os resultados, considerando as limitações da investigação. Por fim, o quinto expõe as conclusões e as possibilidades de trabalhos futuros.
 
 \chapter{FUNDAMENTAÇÃO TEÓRICA}
 Esta seção apresenta os principais conceitos e trabalhos relacionados ao tema da pesquisa. Cada capítulo primário inicia automaticamente em uma nova página. As figuras e tabelas a seguir mostram como inserir elementos com numeração automática, título, fonte e referência cruzada.
