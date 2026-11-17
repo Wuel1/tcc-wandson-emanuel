@@ -283,7 +283,7 @@ No contexto da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de B
 
 Além disso, é necessário distinguir o desempenho observado nas avaliações da aprendizagem entendida como desenvolvimento e retenção de conhecimentos ao longo do tempo. Uma pontuação mais elevada em determinada condição de uso da ferramenta não demonstra, por si só, que o estudante será capaz de resolver problemas posteriormente de forma independente. Assim, este estudo delimita sua análise às pontuações obtidas nos instrumentos aplicados após atividades sobre algoritmos de ordenação, considerando as condições com e sem apoio do ChatGPT e os limites do procedimento de coleta e análise dos dados.
 
-Diante desse contexto, formula-se a seguinte questão de pesquisa: \textbf{há diferença no desempenho dos estudantes nas avaliações sobre algoritmos de ordenação entre as condições com e sem apoio do ChatGPT?} Para investigá-la, a pesquisa compara os resultados obtidos em atividades relacionadas a algoritmos de ordenação em geral e ao QuickSort, buscando contribuir com evidências empíricas sobre a associação entre o uso da ferramenta e o desempenho dos estudantes no contexto analisado, sem pressupor que diferenças nas pontuações correspondam necessariamente a diferenças na aprendizagem de longo prazo.
+Diante desse contexto, formula-se a seguinte questão de pesquisa: \textbf{há diferença no desempenho dos estudantes nas avaliações sobre algoritmos de ordenação entre as condições com e sem apoio do ChatGPT?} Para isso, a investigação contempla dois instrumentos de avaliação: o primeiro relacionado a diferentes algoritmos de ordenação e o segundo concentrado no algoritmo QuickSort. A análise busca contribuir com evidências empíricas sobre a associação entre o uso da ferramenta e o desempenho dos estudantes no contexto analisado, sem pressupor que diferenças nas pontuações correspondam necessariamente a diferenças na aprendizagem de longo prazo.
 
 \section{Objetivos}
 \subsection{Objetivo geral}
@@ -301,96 +301,181 @@ Investigar a associação entre o uso do ChatGPT durante atividades sobre algori
 Este trabalho está organizado em cinco capítulos. O primeiro apresenta a contextualização, a questão de pesquisa e os objetivos. O segundo reúne a fundamentação teórica sobre algoritmos de ordenação e o uso do ChatGPT no ensino de programação, incluindo os trabalhos relacionados. O terceiro descreve o contexto da pesquisa, os instrumentos, os procedimentos de coleta e os métodos de análise dos dados. O quarto apresenta e discute os resultados, considerando as limitações da investigação. Por fim, o quinto expõe as conclusões e as possibilidades de trabalhos futuros.
 
 \chapter{FUNDAMENTAÇÃO TEÓRICA}
-Esta seção apresenta os principais conceitos e trabalhos relacionados ao tema da pesquisa. Cada capítulo primário inicia automaticamente em uma nova página. As figuras e tabelas a seguir mostram como inserir elementos com numeração automática, título, fonte e referência cruzada.
 
-% QUADRO: usando ambiente figure com prefixo explicito no titulo para manter
-% a lista unica de ilustracoes e nao criar numeracao paralela neste exemplo.
+Este capítulo apresenta os conceitos e os estudos que fundamentam a investigação sobre a utilização do ChatGPT em atividades de algoritmos de ordenação. Inicialmente, discute-se a importância dos algoritmos na formação em Computação e apresentam-se os princípios de funcionamento e as características dos métodos de ordenação abordados no contexto da pesquisa. Em seguida, são discutidas a inteligência artificial generativa e as possibilidades e limitações de seu uso no ensino de programação. Por fim, são examinados trabalhos relacionados, com ênfase nas evidências empíricas e na delimitação da presente investigação.
+
+\section{Algoritmos e estruturas de dados na formação em Computação}
+
+O estudo de algoritmos e estruturas de dados compõe os fundamentos da formação em Computação, pois permite compreender como problemas podem ser representados, decompostos e resolvidos por procedimentos sistemáticos. Nas diretrizes curriculares \textit{Computer Science Curricula 2023}, os fundamentos algorítmicos integram uma área de conhecimento que reúne o projeto e a análise de algoritmos, a compreensão de paradigmas de solução e a avaliação de características de eficiência \cite{cs2023}. Esses conhecimentos contribuem para a escolha de abordagens adequadas a diferentes situações, independentemente de uma linguagem de programação específica.
+
+Um algoritmo pode ser compreendido como uma sequência finita e bem definida de instruções destinada a resolver um problema computacional. Sua análise não se limita à verificação de que uma implementação produz a saída esperada: envolve também examinar os recursos necessários para executá-la e comparar alternativas de solução. Conforme \citeonline{cormen2022}, algoritmos distintos podem resolver um mesmo problema com custos computacionais diferentes, de modo que compreender essas diferenças é parte importante do desenvolvimento de soluções eficientes.
+
+Do ponto de vista educacional, dominar a sintaxe de uma linguagem não equivale a desenvolver a capacidade de formular algoritmos. \citeonline{robins2003}, em uma revisão sobre ensino e aprendizagem de programação, descrevem dificuldades enfrentadas por estudantes iniciantes na elaboração de programas, na compreensão de suas estruturas e na aplicação consistente de conhecimentos previamente estudados. Assim, atividades que solicitam a interpretação de estados intermediários, a identificação de operações e a comparação entre estratégias podem contribuir para exercitar habilidades que vão além da reprodução de código.
+
+\section{Algoritmos de ordenação}
+
+Algoritmos de ordenação têm como finalidade organizar elementos de uma coleção segundo uma relação de ordem definida, como a ordem crescente ou decrescente. Embora produzam um resultado semelhante, diferentes métodos utilizam estratégias distintas de comparação, troca, deslocamento e reorganização de elementos. Por essa razão, a ordenação constitui um contexto apropriado para estudar tanto o funcionamento de algoritmos quanto as diferenças entre suas características de execução \cite{cormen2022}.
+
+Na análise de algoritmos de ordenação, é relevante considerar o tamanho da entrada, o número de operações realizadas e a forma como os dados são distribuídos inicialmente. Também é importante distinguir o procedimento empregado de sua implementação concreta: adaptações em condições de parada, escolha de pivôs e organização de memória podem modificar propriedades específicas. A seguir, apresentam-se os métodos relacionados aos conteúdos examinados nesta pesquisa.
+
+\subsection{Critérios de análise: complexidade, espaço auxiliar e estabilidade}
+
+A análise de complexidade descreve como os recursos exigidos por um algoritmo crescem em função do tamanho da entrada, representado por $n$. A complexidade temporal considera o custo das operações executadas, enquanto a complexidade espacial considera a memória utilizada. A notação $O(\cdot)$ expressa um limite superior assintótico de crescimento. Nesta apresentação, consideram-se o melhor e o pior caso, que descrevem, respectivamente, os custos mínimo e máximo entre as entradas de mesmo tamanho \cite{cormen2022,cs2023}.
+
+O espaço auxiliar corresponde à memória adicional empregada durante a execução, além daquela que armazena a entrada. Uma ordenação realizada \textit{in-place} reorganiza os elementos na própria estrutura, sem exigir outra coleção de tamanho proporcional ao da entrada. Em algoritmos recursivos, também é necessário considerar o espaço ocupado pela pilha de chamadas, distinguindo-o daquele utilizado diretamente na reorganização dos elementos.
+
+Outra propriedade é a estabilidade: uma ordenação é estável quando preserva a ordem relativa original dos elementos cujas chaves de ordenação são iguais. Por exemplo, ao ordenar registros por uma nota, um método estável mantém a ordem anterior entre os registros que possuem a mesma nota. Essa propriedade depende das operações realizadas e das regras de desempate da implementação, e não apenas de sua complexidade temporal \cite{cormen2022}.
+
+A Figura~\ref{fig:comparacao-complexidades} ilustra o crescimento de funções representativas das ordens linear, linearítmica e quadrática. O eixo vertical utiliza escala logarítmica. A representação auxilia a comparação das taxas de crescimento e não corresponde a tempos de execução medidos nem às pontuações dos estudantes.
+
 \begin{figure}[H]
-\centering
-\caption{Exemplo de quadro comparativo}
-\label{fig:quadro-exemplo}
-\begin{tabularx}{0.88\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
-\toprule
-\textbf{Texto} & \textbf{Texto}\\\midrule
-Texto texto texto & Texto texto\\
-Texto texto texto & Texto texto\\
-Texto texto texto & Texto texto\\
-Texto texto texto & Texto texto\\\bottomrule
-\end{tabularx}
-\fonteTCC{Elaboração própria (\anoTCC).}
+    \centering
+    \caption{Comparação ilustrativa do crescimento de funções linear, linearítmica e quadrática}
+    \label{fig:comparacao-complexidades}
+    \includegraphics[width=0.95\textwidth]{imagens/grafico_complexidade_ordenacao_estilo_academico.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
 \end{figure}
 
-O ambiente acima mostra como um quadro pode ser inserido no texto. No exemplo, ele compartilha a numeração de ilustrações com as figuras; caso o curso exija a identificação ``Quadro 1'', recomenda-se um contador específico para quadros.
+\subsection{Bubble Sort, Selection Sort e Insertion Sort}
+
+No \textit{Bubble Sort}, o procedimento usual consiste em percorrer a sequência, comparar elementos adjacentes e efetuar trocas quando eles estão fora da ordem desejada. A repetição das passagens desloca progressivamente os elementos para suas posições finais. Assim como outros métodos elementares, sua execução pode envolver um número quadrático de comparações e trocas. Em implementações que interrompem a execução quando não ocorre nenhuma troca, uma entrada já ordenada pode ser reconhecida com menos trabalho.
+
+A Figura~\ref{fig:bubble-sort} apresenta o vetor ao final de cada passagem. Na versão ilustrada, a região percorrida diminui à medida que os maiores elementos alcançam suas posições finais.
 
 \begin{figure}[H]
- \centering
- \caption{Nuvem de tags dos PPCs das licenciaturas em Ciências Biológicas, Física e Química da UFRPE}
- \label{fig:nuvem-tags}
-%  \includegraphics[width=0.70\textwidth]{imagens/nuvem-tags.jpeg}
- \fonteTCC{\citeonline{silva2019}.}
+    \centering
+    \caption{Passagens do Bubble Sort sobre um vetor}
+    \label{fig:bubble-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/bubble_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
 \end{figure}
 
-A Figura~\ref{fig:nuvem-tags} exemplifica a inserção de uma imagem recuperada do modelo original. Sua legenda aparece acima, enquanto a indicação de fonte fica abaixo.
+O \textit{Selection Sort} organiza os elementos por meio de seleções sucessivas. Em sua forma usual, a cada iteração identifica-se o menor elemento da parte ainda não ordenada e realiza-se sua colocação na posição correspondente da sequência. Como esse procedimento exige percorrer repetidamente a porção restante da coleção, o número de comparações cresce quadraticamente em função do tamanho da entrada \cite{cormen2022}.
 
-\section{Exemplo de seção secundária}
-Este é um exemplo de seção secundária, com numeração automática. Use \verb|\section|, \verb|\subsection| e assim por diante: nunca escreva manualmente ``2.1'', pois o LaTeX cria esses números sozinho.
+A Figura~\ref{fig:selection-sort} apresenta o estado do vetor após cada seleção, destacando a porção já ordenada. Na última etapa, o elemento selecionado já ocupa a posição adequada e não é necessária uma troca.
 
-\begin{table}[H]
-\centering
-\caption{Exemplo de tabela com duas colunas}
-\label{tab:dois}
-\begin{tabular}{cc}
-\toprule
-\textbf{Texto} & \textbf{Texto}\\\midrule
-000 & 000\\
-000 & 000\\
-000 & 000\\
-000 & 000\\\bottomrule
-\end{tabular}
-\fonteTCC{Elaboração própria (\anoTCC).}
+\begin{figure}[H]
+    \centering
+    \caption{Etapas de ordenação de um vetor com Selection Sort}
+    \label{fig:selection-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/selection_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+O \textit{Insertion Sort}, por sua vez, constrói gradualmente uma parte ordenada da sequência. A cada etapa, um novo elemento é inserido na posição adequada entre aqueles já processados, com o deslocamento dos elementos necessários. Esse método apresenta comportamento particularmente favorável quando a entrada já se encontra ordenada ou próxima da ordenação, mas pode demandar um número quadrático de operações em situações menos favoráveis \cite{cormen2022}.
+
+A Figura~\ref{fig:insertion-sort} mostra o vetor após a inserção de cada chave na porção ordenada, cujo tamanho aumenta a cada etapa.
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapas de ordenação de um vetor com Insertion Sort}
+    \label{fig:insertion-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/insertion_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+Nas implementações usuais com vetores, esses métodos utilizam espaço auxiliar constante. O Insertion Sort preserva a estabilidade quando desloca apenas elementos estritamente maiores que o elemento inserido; o Bubble Sort também a preserva quando não troca elementos de chaves iguais. Já o Selection Sort com troca direta do menor elemento pode alterar a ordem relativa de chaves iguais e, nessa forma, não é estável \cite{cormen2022}.
+
+\subsection{Merge Sort}
+
+O \textit{Merge Sort} utiliza a estratégia de divisão e conquista. O problema original é dividido em subproblemas menores, que são ordenados e posteriormente combinados por meio de uma etapa de intercalação. Na implementação convencional baseada em vetores, a intercalação percorre as subsequências ordenadas para produzir uma sequência resultante também ordenada \cite{cormen2022}.
+
+A divisão recorrente da entrada e o trabalho linear das etapas de intercalação resultam em complexidade temporal da ordem de $O(n\log n)$, inclusive no pior caso, para o algoritmo convencional. Essa propriedade o diferencia dos métodos elementares apresentados anteriormente. Em contrapartida, sua implementação usual com vetores emprega memória auxiliar para a intercalação, com espaço auxiliar da ordem de $O(n)$. A intercalação também preserva a estabilidade quando, diante de chaves iguais, seleciona primeiro o elemento da subsequência à esquerda \cite{cormen2022}.
+
+A Figura~\ref{fig:merge-sort} representa a divisão do vetor em subsequências e sua posterior intercalação, até a obtenção da sequência ordenada.
+
+\begin{figure}[H]
+    \centering
+    \caption{Divisão e intercalação no Merge Sort}
+    \label{fig:merge-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/merge_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+\subsection{QuickSort}
+
+O \textit{QuickSort} também se baseia em divisão e conquista, mas adota um procedimento distinto do Merge Sort. Seu funcionamento parte da escolha de um elemento denominado \textit{pivô}, utilizado para particionar a coleção em regiões de acordo com sua relação de ordem com esse elemento. Após o particionamento, o mesmo procedimento é aplicado recursivamente às regiões resultantes, até que a sequência esteja ordenada \cite{cormen2022}.
+
+O desempenho do QuickSort depende da maneira como as partições são formadas. Quando elas apresentam tamanhos relativamente equilibrados, o tempo de execução é da ordem de $O(n\log n)$. Entretanto, determinadas escolhas de pivô e distribuições de dados podem produzir partições muito desequilibradas, conduzindo à complexidade $O(n^2)$ no pior caso. Esse contraste evidencia por que a análise do QuickSort envolve compreender o processo de particionamento e não apenas memorizar sua implementação \cite{cormen2022}.
+
+No particionamento de Lomuto com o último elemento como pivô, percorre-se o subvetor e reorganizam-se seus elementos conforme a comparação com o pivô. Ao final, o pivô é colocado entre as duas regiões e sua posição é retornada. As chamadas recursivas processam as regiões à esquerda e à direita dessa posição, encerrando-se quando o subvetor possui menos de dois elementos. A escolha aleatória do pivô pode reduzir a dependência em relação à ordem inicial, sem eliminar a possibilidade de pior caso quadrático \cite{cormen2022}.
+
+O particionamento tradicional é realizado \textit{in-place}, mas suas trocas não asseguram a estabilidade. Além disso, o espaço da pilha recursiva depende da profundidade das chamadas: na implementação recursiva direta, é da ordem de $O(\log n)$ com partições equilibradas e pode atingir $O(n)$ no pior caso. Assim, realizar o particionamento na própria estrutura não significa que toda a execução utilize espaço auxiliar constante \cite{cormen2022}.
+
+A Figura~\ref{fig:quick-sort} ilustra conceitualmente a separação dos elementos em relação a pivôs sucessivos e a composição do resultado ordenado. O símbolo $\emptyset$ representa uma partição vazia. A ordem dos elementos dentro das partições é esquemática e não representa os estados intermediários produzidos pelas trocas do particionamento de Lomuto.
+
+\begin{figure}[H]
+    \centering
+    \caption{Representação conceitual das partições do QuickSort}
+    \label{fig:quick-sort}
+    \includegraphics[width=0.95\textwidth]{imagens/quick_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+\subsection{Comparação entre os métodos de ordenação}
+
+A Tabela~\ref{tab:complexidade_ordenacao} resume os limites assintóticos de tempo para o melhor e o pior caso dos algoritmos discutidos. Os valores se referem às implementações convencionais e não a medidas empíricas obtidas com os estudantes desta pesquisa.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Complexidade temporal de algoritmos de ordenação no melhor e no pior caso}
+    \label{tab:complexidade_ordenacao}
+    \begin{tabular}{lcc}
+        \hline
+        Algoritmo & Melhor caso & Pior caso \\
+        \hline
+        Bubble Sort & $O(n)$ & $O(n^2)$ \\
+        Selection Sort & $O(n^2)$ & $O(n^2)$ \\
+        Insertion Sort & $O(n)$ & $O(n^2)$ \\
+        Merge Sort & $O(n\log n)$ & $O(n\log n)$ \\
+        QuickSort & $O(n\log n)$ & $O(n^2)$ \\
+        \hline
+    \end{tabular}
+
+    \fonteTCC{Elaboração própria com base em \citeonline{cormen2022}.}
 \end{table}
 
-\subsection{Exemplo de seção terciária}
-A Tabela~\ref{tab:dois} e a Figura~\ref{fig:nuvem-tags} podem ser citadas no texto por referências cruzadas, que serão atualizadas automaticamente após a compilação.
+O melhor caso linear do Bubble Sort pressupõe a verificação de que nenhuma troca ocorreu durante uma passagem, permitindo encerrar a execução. No Merge Sort, considera-se a versão convencional com intercalação em todos os níveis; no QuickSort, o melhor caso corresponde a partições equilibradas. Essas condições delimitam as versões representadas na tabela.
 
-\begin{table}[H]
-\centering
-\caption{Exemplo de tabela com três colunas e título maior}
-\label{tab:tres}
-\begin{tabular}{ccc}
-\toprule
-\textbf{Texto} & \textbf{Texto} & \textbf{Texto}\\\midrule
-000 & 000 & 000\\
-000 & 000 & 000\\
-000 & 000 & 000\\
-000 & 000 & 000\\\bottomrule
-\end{tabular}
-\fonteTCC{Elaboração própria (\anoTCC).}
-\end{table}
+\section{Inteligência artificial generativa e ChatGPT}
 
-\subsubsection{Exemplo de seção quaternária}
-O código organiza os níveis da estrutura hierárquica sem necessidade de digitar numeração manualmente.
+A inteligência artificial generativa compreende técnicas e sistemas capazes de produzir conteúdos, como textos e códigos, a partir de padrões aprendidos em dados de treinamento. Entre suas aplicações, destacam-se os modelos de linguagem de grande escala, usualmente denominados \textit{Large Language Models} (LLMs), que permitem gerar respostas em linguagem natural a partir de instruções fornecidas pelo usuário. O ChatGPT é uma interface conversacional que disponibiliza esse tipo de recurso e possibilita interações envolvendo explicações, exemplos e tarefas relacionadas à programação \cite{rahman2023}.
 
-\begin{figure}[H]
-\centering
-\caption{Exemplo de fluxograma}
-\label{fig:fluxograma}
-% \includegraphics[width=0.65\textwidth]{imagens/fluxograma.png}
-\fonteTCC{Elaboração própria (\anoTCC).}
-\end{figure}
+Na educação em Computação, a ferramenta pode ser utilizada para discutir conceitos, produzir exemplos de algoritmos, interpretar trechos de código e auxiliar na identificação de possíveis erros. \citeonline{rahman2023} investigaram oportunidades e riscos do ChatGPT na educação e na pesquisa e examinaram aplicações voltadas à geração, à correção e à explicação de programas. Essas possibilidades tornam a ferramenta relevante para atividades em que os estudantes precisam de apoio durante a resolução de problemas computacionais.
 
-\subsubsubsection{Exemplo de seção quinária}
-As seções quinárias também podem ser utilizadas, quando estritamente necessárias.
+Entretanto, respostas produzidas por modelos de linguagem não devem ser tratadas como soluções necessariamente corretas. A geração de uma explicação plausível não garante sua adequação conceitual, sua correspondência com os requisitos de determinada atividade ou a correção de um programa. Desse modo, a utilização do ChatGPT em tarefas acadêmicas requer avaliação crítica das respostas e compreensão dos procedimentos apresentados \cite{rahman2023,haruto2025}.
 
-\begin{figure}[H]
- \centering
- \caption{Exemplo de representação geométrica}
- \label{fig:hexagono}
- \begin{tikzpicture}
-   \draw[line width=.8pt] (90:1.65) \foreach \a in {150,210,270,330,390} {-- (\a:1.65)} -- cycle;
- \end{tikzpicture}
- \fonteTCC{Elaboração própria (\anoTCC).}
-\end{figure}
+\section{ChatGPT no ensino de programação}
+
+\subsection{Possibilidades de apoio à aprendizagem}
+
+O uso de modelos de linguagem no ensino de programação abrange atividades de tutoria, geração de exercícios, explicação de conceitos e auxílio à depuração de programas. Em revisão sistemática de 25 estudos empíricos publicados entre 2022 e 2025, \citeonline{haruto2025} identificam a tutoria e a explicação conceitual entre os usos mais frequentes dessas ferramentas. Os estudos examinados apresentam relatos de maior engajamento e melhoria de desempenho em determinadas situações, sobretudo em intervenções de curta duração.
+
+Uma característica relevante dessas ferramentas é a possibilidade de estabelecer interações sucessivas: o estudante pode solicitar outra explicação, apresentar um erro ou pedir um exemplo para determinado conceito. No contexto dos algoritmos de ordenação, tais interações podem envolver o acompanhamento de etapas de execução, a interpretação de operações de comparação e a discussão de estratégias alternativas. Essas possibilidades de interação permitem discutir o apoio da ferramenta em relação às operações e aos conceitos exigidos em cada atividade.
+
+\subsection{Limitações e avaliação do desempenho}
+
+A literatura também descreve desafios relacionados à dependência excessiva das respostas geradas, à integridade acadêmica e à presença de orientações tecnicamente inadequadas. \citeonline{haruto2025} observam que, embora parte dos estudos identifique benefícios de curto prazo, as evidências sobre desenvolvimento de habilidades em longo prazo permanecem limitadas. \citeonline{rahman2023} também destacam a necessidade de estratégias que reduzam riscos associados ao uso da ferramenta na educação.
+
+Para interpretar esses resultados, é importante diferenciar a conclusão de uma atividade com auxílio disponível da capacidade de resolver problemas sem esse auxílio. A pontuação obtida em um questionário descreve o desempenho observado naquele instrumento e sob determinadas condições de aplicação. Não constitui, isoladamente, medida de retenção futura de conhecimentos, transferência de aprendizagem para novos contextos ou autonomia na resolução de problemas. Essa distinção orienta a presente pesquisa, que compara pontuações em avaliações após atividades conduzidas em diferentes condições de apoio.
+
+\section{Trabalhos relacionados}
+
+A revisão sistemática de \citeonline{haruto2025} contextualiza diferentes aplicações de modelos de linguagem no ensino de programação. Para aproximar essa discussão do ensino de Algoritmos e Estruturas de Dados, também são relevantes investigações empíricas sobre conteúdos específicos, cujos instrumentos e condições de aplicação permitem delimitar o alcance dos resultados.
+
+O manuscrito \textit{Evaluating the Impact of ChatGPT on Learning Data Structures and Algorithms: An Experiment with Undergrad Students} descreve um experimento envolvendo atividades sobre árvores binárias de busca e árvores AVL. O estudo comparou condições de disponibilidade do ChatGPT durante atividades práticas e examinou questionários, notas de avaliação e similaridade de código. Os autores relatam não ter identificado diferenças estatisticamente significativas nas comparações de desempenho examinadas \cite{experimentoArvores}. Esse achado se restringe às condições e medidas do experimento e não demonstra equivalência entre as condições. A versão consultada encontra-se anonimizada, sem autoria e data de publicação identificadas.
+
+No âmbito da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim, \citeonline[p.~21--27]{oliveira2026} investigou atividades relativas a \textit{ArrayList} e \textit{LinkedList}, com alternância das condições com e sem auxílio do ChatGPT. O trabalho relata pontuações superiores na condição com apoio da ferramenta e diferença estatisticamente significativa na comparação agregada apresentada. A própria autora ressalta as limitações de uma amostra de uma única turma e da avaliação restrita a esses conteúdos.
+
+Em outro estudo da mesma instituição, \citeonline[p.~30--32]{silva2026} examinou os conteúdos de \textit{Heap} e Tabelas Hash em condições alternadas de utilização do ChatGPT. Na comparação agregada reportada, o trabalho não identificou diferença estatisticamente significativa entre as condições e estimou um tamanho de efeito próximo de zero. Esse resultado não comprova ausência de efeito em outros contextos, especialmente diante das limitações da amostra e dos instrumentos utilizados.
+
+Os trabalhos apresentam achados distintos e fornecem antecedentes para examinar o uso do ChatGPT em outros tópicos da disciplina. Sua leitura conjunta pode contribuir para identificar tendências e condições associadas ao desempenho, desde que sejam consideradas as diferenças entre conteúdos, participantes, instrumentos e procedimentos de análise. As comparações agregadas relatadas pelos estudos não são adotadas automaticamente como procedimento desta pesquisa, nem permitem atribuir suas diferenças de resultado exclusivamente ao conteúdo abordado.
+
+\section{Síntese do referencial teórico}
+
+Os fundamentos apresentados evidenciam que o estudo de algoritmos de ordenação envolve compreender procedimentos, acompanhar etapas de execução e analisar características de eficiência. Ao mesmo tempo, a literatura sobre inteligência artificial generativa indica que o ChatGPT pode oferecer explicações e suporte durante atividades de programação, com possibilidades e limitações que precisam ser examinadas em contextos educacionais específicos.
+
+Com base nesse referencial, a presente pesquisa examina o desempenho dos estudantes em dois instrumentos referentes a algoritmos de ordenação: o primeiro relacionado a diferentes algoritmos de ordenação e o segundo concentrado no algoritmo QuickSort. A comparação das condições com e sem apoio do ChatGPT será apresentada nos capítulos seguintes, de acordo com os procedimentos metodológicos adotados e as limitações dos dados disponíveis.
 
 \chapter{METODOLOGIA}
 Apresente os procedimentos de investigação, a caracterização da pesquisa, o contexto e os participantes, os instrumentos utilizados e os métodos de análise de dados. As informações devem permitir que outra pessoa compreenda como a pesquisa foi conduzida.

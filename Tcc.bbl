@@ -11,6 +11,14 @@
   MIT Press, 2022.
 ISBN 978-0-262-04630-5.}
 
+\bibitem[Evaluating the Impact of {ChatGPT} on Learning Data Structures and
+  Algorithms: An Experiment with Undergrad Students s.d.]{experimentoArvores}
+\abntrefinfo{Evaluating\ldots}{EVALUATING\ldots}{s.d.}
+{EVALUATING the Impact of {ChatGPT} on Learning Data Structures and Algorithms:
+  An Experiment with Undergrad Students. s.d.
+Manuscrito em versão anonimizada, sem autoria e data de publicação
+  identificadas.}
+
 \bibitem[Haruto, Nnadi e Yutaka 2025]{haruto2025}
 \abntrefinfo{Haruto, Nnadi e Yutaka}{HARUTO; NNADI; YUTAKA}{2025}
 {HARUTO, S.; NNADI, L.~C.; YUTAKA, W. Systematic review of large language model
@@ -38,6 +46,13 @@ Monografia (Trabalho de Conclusão de Curso (Bacharelado em Engenharia da
 {{OpenAI}. \emph{Introducing ChatGPT}. 2022.
 Dispon{\'\i}vel em: \url{https://openai.com/index/chatgpt/}. Acesso em: 15 nov.
   2026.}
+
+\bibitem[Rahman e Watanobe 2023]{rahman2023}
+\abntrefinfo{Rahman e Watanobe}{RAHMAN; WATANOBE}{2023}
+{RAHMAN, M.~M.; WATANOBE, Y. Chatgpt for education and research: Opportunities,
+  threats, and strategies.
+\emph{Applied Sciences}, v.~13, n.~9, p.~5783, 2023.
+Dispon{\'\i}vel em: \url{https://doi.org/10.3390/app13095783}.}
 
 \bibitem[Robins, Rountree e Rountree 2003]{robins2003}
 \abntrefinfo{Robins, Rountree e Rountree}{ROBINS; ROUNTREE; ROUNTREE}{2003}
