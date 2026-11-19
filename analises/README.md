@@ -27,6 +27,8 @@ As fontes estatísticas são indicadas perto das explicações correspondentes. 
 
 ### O que foi informado e o que foi conferido
 
+**Esclarecimento do pesquisador em 17 nov. 2026:** o ChatGPT era permitido durante o próprio questionário. Na condição sem IA, eram permitidos slides das aulas e consultas à internet, com proibição de ChatGPT e outros LLMs. O pesquisador informou que a supervisão seguiu a mesma ideia dos TCCs anteriores; o texto metodológico registra acompanhamento docente do cumprimento das condições, sem presumir cores de identificação, frequência da fiscalização ou presença de monitores. Essa informação complementa o registro anterior do notebook e não altera seus cálculos. O desempenho analisado deve ser interpretado como obtido com os recursos autorizados disponíveis no momento do questionário.
+
 O pesquisador informou que a coleta teve sorteio dos grupos e troca das condições entre os dois instrumentos, com uso do modelo denominado **“6.1 sol”**. Essa denominação é registrada conforme o relato; as planilhas não demonstram, por si sós, a versão usada ou o procedimento de sorteio.
 
 Foi conferido nos arquivos que o primeiro questionário tem **24 questões pontuadas** e o de QuickSort, **20**. Cada questão vale **1 ponto**. A coluna `Pontuação` corresponde ao total de acertos, e esse total foi reproduzido pelos gabaritos.

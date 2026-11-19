@@ -47,6 +47,14 @@ Monografia (Trabalho de Conclusão de Curso (Bacharelado em Engenharia da
 Dispon{\'\i}vel em: \url{https://openai.com/index/chatgpt/}. Acesso em: 15 nov.
   2026.}
 
+\bibitem[{R Core Team} s.d.]{rAjusteP}
+\abntrefinfo{{R Core Team}}{{R Core Team}}{s.d.}
+{{R Core Team}. \emph{Adjust P-values for Multiple Comparisons}. s.d.
+Documentação da função p.adjust do pacote stats.
+Dispon{\'\i}vel em:
+  \url{https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html}.
+  Acesso em: 17 nov. 2026.}
+
 \bibitem[Rahman e Watanobe 2023]{rahman2023}
 \abntrefinfo{Rahman e Watanobe}{RAHMAN; WATANOBE}{2023}
 {RAHMAN, M.~M.; WATANOBE, Y. Chatgpt for education and research: Opportunities,
@@ -59,6 +67,38 @@ Dispon{\'\i}vel em: \url{https://doi.org/10.3390/app13095783}.}
 {ROBINS, A.; ROUNTREE, J.; ROUNTREE, N. Learning and teaching programming: A
   review and discussion.
 \emph{Computer Science Education}, v.~13, n.~2, p. 137--172, 2003.}
+
+\bibitem[{SciPy} s.d.]{scipyMannWhitney}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.a}
+{{SciPy}. \emph{mannwhitneyu}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html}.
+  Acesso em: 17 nov. 2026.}
+
+\bibitem[{SciPy} s.d.]{scipyPermutacao}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.b}
+{{SciPy}. \emph{permutation\_test}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation\_test.html}.
+  Acesso em: 17 nov. 2026.}
+
+\bibitem[{SciPy} s.d.]{scipyTesteT}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.c}
+{{SciPy}. \emph{ttest\_ind}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest\_ind.html}.
+  Acesso em: 18 nov. 2026.}
+
+\bibitem[{SciPy} s.d.]{scipyWilcoxon}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.d}
+{{SciPy}. \emph{wilcoxon}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html}.
+  Acesso em: 18 nov. 2026.}
 
 \bibitem[Silva 2026]{silva2026}
 \abntrefinfo{Silva}{SILVA}{2026}

@@ -13,7 +13,6 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Database file #1: abntex2-options.bib
 Database file #2: referencias.bib
-Warning--I didn't find a database entry for "eco1986"
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
@@ -23,45 +22,44 @@ Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 | Em caso de dúvidas ou problemas com este estilo procure |
 | http://www.abntex.net.br/                               |
 +---------------------------------------------------------+
-You've used 10 entries,
+You've used 15 entries,
             6714 wiz_defined-function locations,
-            1253 strings with 11364 characters,
-and the built_in function-call counts, 10163 in all, are:
-= -- 1125
-> -- 264
-< -- 111
-+ -- 267
-- -- 79
-* -- 666
-:= -- 1366
-add.period$ -- 35
-call.type$ -- 10
-change.case$ -- 95
-chr.to.int$ -- 19
-cite$ -- 9
-duplicate$ -- 630
-empty$ -- 569
-format.name$ -- 378
-if$ -- 2300
-int.to.chr$ -- 0
+            1278 strings with 12083 characters,
+and the built_in function-call counts, 20873 in all, are:
+= -- 2575
+> -- 339
+< -- 511
++ -- 695
+- -- 104
+* -- 1256
+:= -- 2624
+add.period$ -- 65
+call.type$ -- 15
+change.case$ -- 130
+chr.to.int$ -- 21
+cite$ -- 14
+duplicate$ -- 1970
+empty$ -- 864
+format.name$ -- 493
+if$ -- 4265
+int.to.chr$ -- 3
 int.to.str$ -- 0
-missing$ -- 169
-newline$ -- 55
-num.names$ -- 40
-pop$ -- 227
+missing$ -- 254
+newline$ -- 85
+num.names$ -- 65
+pop$ -- 329
 preamble$ -- 1
-purify$ -- 39
+purify$ -- 54
 quote$ -- 0
-skip$ -- 838
+skip$ -- 2185
 stack$ -- 1
-substring$ -- 375
-swap$ -- 256
-text.length$ -- 9
+substring$ -- 875
+swap$ -- 721
+text.length$ -- 14
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 20
 warning$ -- 0
-while$ -- 60
+while$ -- 95
 width$ -- 0
-write$ -- 150
-(There was 1 warning)
+write$ -- 230
