@@ -468,35 +468,26 @@ Com base nesse referencial, a presente pesquisa examina o desempenho dos estudan
 
 \chapter{METODOLOGIA}
 \label{cap:metodologia}
-Este capítulo descreve os procedimentos metodológicos da pesquisa. Inicialmente, apresentam-se a caracterização da investigação, o contexto, os participantes, a composição da amostra e a organização das condições de uso do ChatGPT. Em seguida, são descritos os procedimentos de aplicação e os instrumentos de avaliação, com seus critérios de pontuação. Na sequência, detalham-se os procedimentos de análise dos dados. Por fim, discutem-se os aspectos éticos e as limitações metodológicas.
+Este capítulo descreve os procedimentos metodológicos da pesquisa. Inicialmente, apresentam-se a caracterização da investigação, o contexto, os participantes, a composição da amostra e a organização das condições de uso do ChatGPT. Em seguida, são descritos os procedimentos de aplicação e os instrumentos de avaliação, com seus critérios de pontuação. Na sequência, detalham-se os procedimentos de análise dos dados. O capítulo se encerra com uma síntese dos procedimentos adotados.
 
-O processamento e a análise dos dados foram realizados em Python. O código utilizado, organizado no notebook \texttt{estudo.ipynb}, está disponível para consulta no endereço indicado no Apêndice~\ref{ap:codigo-analise}.
+O processamento e a análise dos dados foram realizados em Python. O código utilizado está disponível para consulta no endereço indicado no Apêndice~\ref{ap:codigo-analise}.
 
 \section{Caracterização da Pesquisa}
-A pesquisa caracteriza-se como uma investigação empírica em contexto educacional, com abordagem quantitativa e objetivo comparativo. Examina-se a associação entre a condição de uso do ChatGPT e o desempenho dos estudantes em dois instrumentos: um sobre algoritmos de ordenação em geral e outro sobre QuickSort. O desempenho é operacionalizado pelo número de respostas corretas em cada questionário, respeitando sua escala de pontuação.
-
-A comparação estatística considera duas hipóteses nulas, correspondentes aos instrumentos analisados:
+A pesquisa é empírica, quantitativa e comparativa. Examina a associação entre o uso do ChatGPT e o desempenho em questionários de ordenação geral e QuickSort, medido pelo número de acertos. Foram consideradas as seguintes hipóteses nulas:
 
 \begin{itemize}[leftmargin=1.5cm]
-    \item \textbf{$H_{0,1}$:} as distribuições das pontuações no questionário de ordenação geral são iguais entre as condições com e sem apoio do ChatGPT.
-    \item \textbf{$H_{0,2}$:} as distribuições das pontuações no questionário de QuickSort são iguais entre as condições com e sem apoio do ChatGPT.
+    \item \textbf{$H_{0,1}$:} as distribuições das pontuações em ordenação geral são iguais entre as condições com e sem apoio do ChatGPT.
+    \item \textbf{$H_{0,2}$:} as distribuições das pontuações em QuickSort são iguais entre as condições com e sem apoio do ChatGPT.
+    \item \textbf{$H_{0,3}$:} os percentuais de acertos de um mesmo participante não apresentam tendência sistemática de serem maiores na condição com ChatGPT ou na condição sem ChatGPT.
 \end{itemize}
 
-Para cada hipótese nula, a hipótese alternativa admite que as distribuições sejam diferentes, sem estabelecer previamente uma direção favorável ou desfavorável ao uso da ferramenta. A não rejeição de uma hipótese nula não comprova equivalência entre as condições.
+As hipóteses $H_{0,1}$ e $H_{0,2}$ examinam, respectivamente, ordenação geral e QuickSort. Ambas foram avaliadas pelo teste U de Mann--Whitney bilateral, pois cada questionário compara notas de estudantes distintos nas condições com e sem IA. O teste utiliza a ordenação das notas para examinar a igualdade das distribuições, sem ser interpretado automaticamente como teste de médias ou medianas \cite{scipyMannWhitney}.
 
-Para testar essas hipóteses, o estudo adotou a avaliação do desempenho dos estudantes por meio de dois questionários de questões objetivas sobre algoritmos de ordenação, respondidos nas condições com e sem apoio do ChatGPT. As respostas foram corrigidas com base nos respectivos gabaritos e convertidas em pontuações pelo número de acertos. Após o tratamento dos dados e a aplicação dos critérios de composição da amostra, as pontuações foram submetidas à análise descritiva e à comparação estatística entre as condições, separadamente para cada instrumento. Esses procedimentos permitem examinar diferenças no desempenho observado nas avaliações, considerando os recursos de consulta autorizados e os limites do desenho da pesquisa.
+A hipótese $H_{0,3}$ foi avaliada pelo teste de Wilcoxon de postos sinalizados bilateral, em análise exploratória. O teste utiliza os sinais e os postos das diferenças percentuais de um mesmo participante. Sob o pressuposto de simetria das diferenças em torno de um centro, examina se há deslocamento em relação a zero \cite{scipyWilcoxon}.
 
-A investigação considera as condições com e sem apoio da ferramenta, sem pressupor uma direção favorável ou desfavorável para as diferenças. O desfecho analisado é a pontuação nos instrumentos aplicados; não se dispõe, nesta análise, de uma medida específica de retenção em longo prazo ou de transferência para novas situações. A interpretação dos resultados permanece vinculada às condições efetivamente documentadas de aplicação.
+Em outras palavras, compara-se o percentual de acertos de cada estudante na avaliação com ChatGPT com seu percentual na avaliação sem ChatGPT. O teste considera tanto qual percentual foi maior quanto a ordem de tamanho das diferenças, buscando identificar uma tendência a favor de uma das condições. Como as avaliações têm conteúdos diferentes, essa comparação, por si só, não permite atribuir uma eventual diferença ao uso do ChatGPT. A conversão em percentuais coloca as notas na mesma unidade, mas não torna as provas igualmente difíceis.
 
-A Figura~\ref{fig:diagrama-pesquisa} sintetiza a alternância das condições entre os questionários para os grupos da amostra analisada, cuja composição é detalhada na Seção~\ref{sec:preparacao-amostra}.
-
-\begin{figure}[H]
-    \centering
-    \caption{Organização dos grupos e alternância das condições de uso do ChatGPT}
-    \label{fig:diagrama-pesquisa}
-    \includegraphics[width=0.95\textwidth]{imagens/diagrama_pesquisa_alternancia.png}
-    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
-\end{figure}
+As alternativas são bilaterais: distribuições diferentes para $H_{1,1}$ e $H_{1,2}$ e ausência de simetria em torno de zero para $H_{1,3}$. A não rejeição de uma hipótese nula não comprova equivalência. Os procedimentos de cálculo e seus pressupostos são detalhados na Seção~\ref{sec:analise-dados}. O estudo avalia desempenho durante os questionários, sem medida específica de retenção ou domínio posterior sem assistência.
 
 \section{Contexto, Participantes e Organização das Condições}
 \label{sec:desenho-aplicacao}
@@ -505,28 +496,9 @@ O estudo foi realizado com a turma da disciplina de Algoritmos e Estruturas de D
 
 Os estudantes foram distribuídos em dois grupos por sorteio, com alternância das condições de uso do ChatGPT entre os questionários. Um grupo respondeu ao questionário de ordenação geral com apoio do ChatGPT e ao de QuickSort sem esse apoio; o outro realizou a sequência inversa.
 
-O tratamento dos dados consistiu na padronização de espaços, acentuação e uso de letras maiúsculas e minúsculas nos campos de identificação, na identificação das respostas de um mesmo estudante nos dois questionários e na organização das condições declaradas de uso da ferramenta.
+Os questionários foram aplicados por meio do Google Forms, e as respostas foram exportadas para planilhas para organização e análise. Inicialmente, os registros foram separados por questionário e pela condição declarada de uso do ChatGPT. Em seguida, foram vinculadas as respostas de um mesmo estudante nas duas avaliações, permitindo identificar sua participação e a alternância entre as condições com e sem apoio da ferramenta.
 
-Durante a preparação dos dados, foram incluídos na amostra analítica os estudantes com respostas identificadas nos dois questionários e que declararam alternância entre as condições com e sem apoio do ChatGPT. Foram identificados 17 estudantes com registros nos dois instrumentos; dois declararam a condição sem ChatGPT em ambas as avaliações e não integraram a análise principal. Também ficaram fora os registros sem correspondência: dois de ordenação geral e três de QuickSort. A aplicação desses critérios resultou em 15 participantes, cada um com um par de registros, sendo um com apoio da ferramenta e outro sem esse apoio, conforme a Tabela~\ref{tab:composicao-amostra-metodo}.
-
-Dos 15 participantes, sete declararam uso do ChatGPT em ordenação geral e ausência desse apoio em QuickSort, enquanto oito declararam a combinação inversa. A base analítica reúne, portanto, 30 pontuações dos mesmos 15 estudantes. A comparação entre as condições foi realizada separadamente para cada questionário, pois os instrumentos abordam conteúdos distintos e possuem escalas de pontuação diferentes.
-
-\begin{table}[htbp]
-\centering
-\caption{Composição da amostra durante a preparação dos dados}
-\label{tab:composicao-amostra-metodo}
-\begin{tabularx}{\textwidth}{Xrr}
-\toprule
-\textbf{Etapa} & \textbf{Ordenação geral} & \textbf{QuickSort}\\
-\midrule
-Envios recebidos & 19 & 20\\
-Envios sem correspondência & 2 & 3\\
-Envios de participantes sem IA nos dois instrumentos & 2 & 2\\
-Envios mantidos & 15 & 15\\
-\bottomrule
-\end{tabularx}
-\fonteTCC{Elaboração própria, a partir dos dados da pesquisa.}
-\end{table}
+A amostra analítica foi composta pelos participantes com respostas nos dois questionários e alternância declarada entre as condições. Registros sem correspondência entre os instrumentos ou sem essa alternância ficaram fora do recorte analítico, mantendo-se os arquivos originais preservados. A base resultante foi utilizada nas comparações por questionário e na análise pareada exploratória. A composição final da amostra é apresentada no capítulo de resultados.
 
 \subsection{Supervisão docente e condições de utilização do ChatGPT}
 A condição com ChatGPT permitia o acesso à ferramenta durante a resolução do questionário, conforme esclarecimento do pesquisador. Na condição sem IA, eram permitidos os slides das aulas e consultas à internet, com proibição do uso do ChatGPT e de outros modelos de linguagem de grande escala. Assim, a comparação envolve o apoio adicional de IA em relação a uma condição que também dispunha de materiais de consulta.
@@ -536,17 +508,24 @@ A aplicação dos questionários contou com supervisão docente para acompanhar 
 Como o acesso ao ChatGPT era permitido durante o próprio questionário, as notas representam desempenho com os recursos autorizados disponíveis naquele momento. Não constituem uma avaliação posterior sem assistência para todos os participantes.
 
 \section{Instrumentos e Critérios de Pontuação}
-Conforme apresentado nas seções anteriores, foram utilizados dois questionários de questões objetivas. Para sua elaboração, foram consultados bancos públicos de questões e materiais didáticos disponíveis nas plataformas GeeksforGeeks, Sanfoundry, Examveda e Qconcursos. Os itens foram selecionados e adaptados de acordo com os conteúdos abordados na disciplina, contemplando conceitos, funcionamento e aplicação dos algoritmos investigados.
+Conforme apresentado nas seções anteriores, foram utilizados dois questionários de questões objetivas. Para sua elaboração, foram consultados bancos públicos de questões e materiais didáticos disponíveis em plataformas educacionais\footnote{GeeksforGeeks, Sanfoundry, Examveda e Qconcursos.}. Os itens foram selecionados e adaptados de acordo com os conteúdos abordados na disciplina, contemplando conceitos, funcionamento e aplicação dos algoritmos investigados.
 
 Na seleção e adaptação dos itens, buscou-se equilibrar a presença de questões de dificuldade estimada fácil, média e difícil, contemplando diferentes níveis de exigência, sem pressupor equivalência de dificuldade entre os instrumentos. Os formulários utilizados serão apresentados nos apêndices deste trabalho.
 
-O primeiro questionário aborda algoritmos de ordenação em geral e contém 24 questões, com escala de zero a 24 pontos. Seu recorte abrange Selection Sort, Insertion Sort, Bubble Sort e Merge Sort, além de conceitos gerais e comparação entre algoritmos. O segundo questionário contém 20 questões sobre QuickSort, com escala de zero a 20 pontos. A avaliação considerada nesta pesquisa restringe-se às respostas dessas questões, sem análise de implementações práticas.
+% Conferência nos gabaritos em analises/resultados/, aba Página1.
+% Numeração original do gabarito: a questão 1 declara a condição e não pontua.
+% Aplicação em ordenação geral: 3, 4, 5, 9, 11, 13, 15, 17, 19, 21, 23, 25; demais itens pontuados: teóricos.
+% O item 5 aplica a escolha de algoritmo a um cenário; inclusão autorizada pelo pesquisador.
+% Aplicação em QuickSort: 12 a 21; itens 2 a 11: teóricos.
+O primeiro questionário contém 24 questões sobre ordenação geral, sendo 12 teóricas e 12 de aplicação, com escala de zero a 24 pontos. Abrange Selection Sort, Insertion Sort, Bubble Sort e Merge Sort, além de conceitos gerais e comparação entre algoritmos. O segundo contém 20 questões sobre QuickSort, sendo 10 teóricas e 10 de aplicação, com escala de zero a 20 pontos.
+
+As questões teóricas abordam conceitos e propriedades dos algoritmos. As de aplicação envolvem escolha de algoritmo para um cenário, interpretação ou preenchimento de código, identificação de erros e acompanhamento da execução sobre vetores. Todas são objetivas, sem exigir a entrega de um programa completo.
 
 Em ambos os instrumentos, cada questão vale um ponto, e a pontuação corresponde à soma dos acertos, conforme o respectivo gabarito. O campo de declaração da condição de uso de IA não integra a nota.
 
 \section{Procedimentos de Análise dos Dados}
 \label{sec:analise-dados}
-A análise dos dados foi organizada em quatro etapas. Inicialmente, as pontuações foram resumidas por questionário e condição de uso do ChatGPT, por meio de estatísticas descritivas e gráficos. Em seguida, realizou-se a comparação estatística entre as condições em cada questionário. Na terceira etapa, estimaram-se a magnitude das diferenças e sua incerteza. Por fim, foram examinados os acertos por questão, conteúdo e dificuldade estimada, além da sensibilidade dos resultados à retirada de participantes e a configurações alternativas de cálculo. Os procedimentos são detalhados a seguir, e os resultados são apresentados no capítulo seguinte.
+O fluxo de análise compreendeu a preparação e a conferência da base, a descrição das pontuações e as comparações inferenciais por instrumento. Em seguida, estimaram-se a magnitude das diferenças e sua incerteza, e acrescentou-se uma análise exploratória pareada com percentuais de acertos. Os procedimentos são detalhados a seguir, e os resultados são apresentados no capítulo seguinte.
 
 \subsection{Análise descritiva}
 Para cada instrumento e condição, são calculados número de observações válidas, ausências, média, mediana, desvio padrão amostral, quartis, mínimo e máximo. Histogramas e diagramas de caixa complementam a descrição da distribuição das notas. Valores destacados nos diagramas de caixa não são excluídos automaticamente.
@@ -554,40 +533,66 @@ Para cada instrumento e condição, são calculados número de observações vá
 As diferenças de média e mediana são expressas na direção com IA menos sem IA. As comparações principais são realizadas separadamente em cada instrumento, preservando suas escalas de 24 e 20 pontos. Não se reúnem as notas brutas dos dois questionários em uma única comparação.
 
 \subsection{Comparação inferencial entre condições}
-Em cada instrumento, a comparação utiliza a estatística U de Mann--Whitney. A hipótese nula de trabalho é a igualdade das distribuições das pontuações nas duas condições, com alternativa bilateral. O procedimento se baseia nos postos e não é interpretado automaticamente como teste exclusivo de médias ou medianas \cite{scipyMannWhitney}.
+As hipóteses $H_{0,1}$ e $H_{0,2}$ foram avaliadas pelo teste U de Mann--Whitney bilateral, separadamente em cada questionário. O teste foi escolhido porque compara grupos de estudantes distintos nas condições com e sem IA, utilizando a ordem das notas, sem exigir distribuição normal. Ele examina a igualdade das distribuições e não deve ser interpretado automaticamente como teste de médias ou medianas \cite{scipyMannWhitney}.
 
-O Mann--Whitney foi adotado porque a comparação é realizada entre dois grupos de estudantes distintos dentro de cada questionário, com sete e oito participantes, utilizando a ordenação das pontuações, sem exigir que as notas sigam uma distribuição normal. Trata-se de uma escolha coerente com a comparação por postos e com a hipótese formulada sobre as distribuições. O tamanho reduzido dos grupos, isoladamente, não determina essa escolha, e não foi realizado um teste prévio que demonstrasse ausência de normalidade \cite{scipyMannWhitney}.
+No cálculo, as notas são ordenadas da menor para a maior e recebem posições, chamadas postos. Notas iguais recebem a média das posições que ocupariam. A estatística U resume a predominância de notas de uma condição sobre as da outra, atribuindo metade do peso aos empates. Em termos práticos, verifica-se se a ordenação das notas entre os grupos fornece evidência contra a hipótese de distribuições iguais.
 
-O teste t para amostras independentes, incluindo a versão de Welch, seria uma alternativa caso o objetivo inferencial fosse comparar médias, com justificativa de seus pressupostos. Nesta pesquisa, optou-se pela comparação por postos, sem pressupor um modelo normal para as pontuações \cite{scipyTesteT}. Já um teste pareado, como o de Wilcoxon, examina medidas relacionadas de um mesmo participante \cite{scipyWilcoxon}. Embora os estudantes tenham respondido aos dois instrumentos, uma comparação pareada simples entre suas notas com e sem ChatGPT envolveria questionários de conteúdos e escalas diferentes. Por isso, não foi adotada como comparação principal: a diferença poderia refletir também características dos instrumentos.
+Para calcular o valor-p, manteve-se o conjunto de notas e variou-se apenas quais notas pertenciam a cada condição, preservando o tamanho dos grupos. Foram examinadas todas as divisões possíveis, procedimento chamado permutação exaustiva. Em cada divisão, recalculou-se a estatística U. Essa comparação permite avaliar quão incomum é o resultado observado caso as condições tenham distribuições iguais. Como o teste é bilateral, consideram-se diferenças nos dois sentidos: calcula-se o dobro da menor proporção de resultados tão extremos quanto o observado, incluindo a igualdade, com valor máximo de um \cite{scipyPermutacao}. O procedimento mantém o tratamento das notas empatadas e não depende de simulação aleatória.
 
-A análise por questionário pressupõe independência entre as respostas dos estudantes e comparabilidade entre as condições. A participação dos mesmos estudantes nos dois instrumentos impede tratar os dois testes como réplicas independentes. Além disso, essa estratégia não controla conjuntamente efeitos de sequência ou da atividade anterior, nem permite atribuir as diferenças observadas exclusivamente ao ChatGPT.
+A validade desse cálculo exige independência entre estudantes e que, sob a hipótese nula, a troca das notas entre as condições seja compatível com o desenho do estudo. A identificação dos participantes e o relato de sorteio dos grupos, isoladamente, não comprovam esses pressupostos.
 
-O valor-p é calculado por permutação exaustiva, enumerando as 6.435 alocações possíveis de 15 observações em grupos de sete e oito integrantes, com postos médios nos empates. Adota-se como valor-p bilateral o dobro da menor proporção das caudas, limitado a um, conforme a convenção descrita na documentação técnica consultada \cite{scipyPermutacao}. A enumeração completa dispensa semente aleatória para esse cálculo. Sua exatidão refere-se ao modelo de permutação adotado; não demonstra que esse modelo reproduz o sorteio original após a seleção da amostra.
+Além dos valores-p individuais, foi aplicado o ajuste de Holm às comparações de ordenação geral e QuickSort. Quando vários testes são realizados, aumenta a possibilidade de apontar uma diferença por acaso. O ajuste de Holm controla esse risco para o conjunto de hipóteses considerado. Para isso, ordena os valores-p do menor para o maior e os corrige conforme a quantidade de comparações, aplicando uma correção mais rigorosa ao menor valor-p \cite{rAjusteP}. Trata-se de um ajuste dos testes já realizados, sem modificar as notas ou as estatísticas U. Seu alcance, neste estudo, limita-se às duas comparações por questionário; o Wilcoxon exploratório não integra esse ajuste.
 
-São apresentados valores-p individuais e ajustados pelo procedimento de Holm para a família das duas comparações. O ajuste é utilizado para controlar o erro de rejeitar ao menos uma hipótese nula verdadeira nessa família \cite{rAjusteP}. Não se atribui retrospectivamente ao estudo um nível de significância previamente fixado: sua definição anterior à coleta não está documentada. As funções estatísticas foram implementadas no notebook; a consulta à documentação do SciPy e do R não significa que esses programas tenham sido utilizados para executar os testes.
+São apresentados os valores-p individuais e ajustados. Não se apresenta um nível de significância como previamente fixado, pois sua definição antes da coleta não está documentada. Os cálculos foram implementados em Python, com apoio da documentação técnica citada.
+
+As comparações por questionário preservam a escala de cada prova. Como os mesmos estudantes participaram dos dois instrumentos, os testes não são tratados como réplicas independentes. A análise também não controla efeitos de sequência ou da atividade anterior, o que limita a atribuição de diferenças exclusivamente ao ChatGPT. A comparação pareada exploratória pelo Wilcoxon é descrita na subseção específica.
 
 \subsection{Magnitude da diferença e incerteza}
-A magnitude da predominância entre as pontuações é expressa pelo Delta de Cliff, calculado como a diferença entre o número de comparações favoráveis à condição com IA e o número de comparações no sentido inverso, dividida pelo total de pares entre grupos. Empates contribuem com zero. Valores positivos indicam predominância de pontuações maiores com IA; valores negativos indicam o sentido inverso. O coeficiente não representa percentual de melhoria da aprendizagem.
+Além do valor-p, foi calculado o Delta de Cliff para descrever a direção e a magnitude da predominância das notas entre as condições. Cada nota com IA é comparada a cada nota sem IA do mesmo questionário. Conta-se quantas comparações favorecem cada condição; a diferença entre essas contagens é dividida pelo total de comparações. Notas iguais contribuem com zero.
 
-A incerteza do Delta é estimada por intervalo bootstrap percentil de 95\%, com 20.000 reamostragens com reposição dentro de cada condição. As sementes são 20261111 para ordenação geral e 20261112 para QuickSort. Os intervalos são aproximados, individuais e não ajustados para múltiplas comparações; seu alcance é limitado pelo tamanho dos grupos.
+O Delta varia de $-1$ a $1$. Valores positivos indicam predominância de notas maiores com IA; negativos, sem IA. Quanto mais próximo de zero, menor o desequilíbrio entre as comparações favoráveis a cada condição. O coeficiente não representa percentual de melhoria da aprendizagem, e um valor próximo de zero não comprova que as distribuições sejam iguais.
 
-\subsection{Análises complementares e verificações de sensibilidade}
-As proporções de acerto são descritas por questão, conteúdo e dificuldade estimada. Para os agrupamentos, o denominador corresponde ao número de estudantes da condição multiplicado pelo número de itens envolvidos. As respostas de um mesmo estudante não são tratadas como participantes adicionais. Essas comparações têm caráter exploratório, sem testes inferenciais adicionais por item ou faixa.
+Para expressar a incerteza dessa estimativa, calculou-se um intervalo de confiança aproximado de 95\% pelo método bootstrap percentil. O procedimento cria novas amostras a partir das notas de cada condição, permitindo que uma mesma nota seja selecionada mais de uma vez, e recalcula o Delta. Foram realizadas 20.000 reamostragens, com sementes registradas no código. As sementes são números que definem o ponto de partida dos sorteios computacionais, permitindo repetir a mesma sequência ao executar o mesmo procedimento com os mesmos dados e ambiente de cálculo.
 
-A sensibilidade é examinada por retirada temporária de um participante de ambos os instrumentos em cada cenário, mantendo a base principal inalterada. Em cada cenário, as comparações continuam separadas por instrumento e o ajuste de Holm é recalculado. Também são comparados o valor-p por permutação e a aproximação normal com correções para empates e continuidade, além de configurações alternativas de sementes e de 100.000 reamostragens bootstrap. Esses procedimentos avaliam influência individual e variação numérica; não eliminam vieses do desenho ou da seleção.
+Os limites do intervalo são os percentis de 2,5\% e 97,5\%, que delimitam os 95\% centrais dos valores de Delta obtidos nas reamostragens. Cada intervalo foi calculado separadamente para um questionário, sem correção para interpretar os dois intervalos em conjunto. Por isso, o nível de 95\% se refere a cada intervalo individualmente. Como os grupos são pequenos, a precisão dessas estimativas é limitada; repetir os sorteios não substitui a participação de mais estudantes.
+% Sementes do bootstrap: ordenação geral = 20261111; QuickSort = 20261112.
 
-\section{Aspectos Éticos e Limitações Metodológicas}
-As planilhas contêm identificadores pessoais, incluindo nomes, e-mails e matrículas. Seu tratamento é restrito ao necessário para as conferências e o vínculo local. A base de trabalho emprega códigos de participantes, e a divulgação no documento utiliza informações agregadas. Os arquivos originais e a correspondência cadastral não integram as figuras ou tabelas de divulgação.
+\subsection{Análise exploratória pareada pelo teste de Wilcoxon}
+\label{sec:wilcoxon-pareado}
+O Wilcoxon bilateral foi utilizado para avaliar $H_{0,3}$, comparando os percentuais de acertos de cada estudante com e sem ChatGPT. A análise reutilizou a amostra selecionada. As notas foram divididas pelo máximo de cada prova, 24 em ordenação geral e 20 em QuickSort, e multiplicadas por 100. Para cada participante, calculou-se o percentual com IA menos o percentual sem IA. Valores positivos favorecem a condição com IA; negativos, a condição sem IA.
 
-\caixanota{PENDENTE DE CONFIRMAÇÃO: documentação de consentimento, autorização para uso e divulgação dos dados e eventual aprovação ou dispensa de apreciação ética.}
+O teste ordena as diferenças pelo tamanho, sem considerar inicialmente o sinal, e atribui posições chamadas postos. Depois, compara as somas dos postos positivos e negativos: a menor soma corresponde à estatística W. Diferenças nulas ficam fora desse cálculo, e diferenças de mesmo tamanho recebem postos médios. Esse procedimento verifica se há evidência de uma tendência sistemática a favor de uma condição \cite{scipyWilcoxon}.
 
-Entre as limitações estão o tamanho da amostra, o recorte estabelecido na preparação dos dados, as possíveis limitações do vínculo cadastral e a utilização da condição declarada como informação analítica. As regras de consulta e o acompanhamento docente foram informados pelo pesquisador, mas a ausência de registros completos do sorteio e da fiscalização restringe sua auditoria e a interpretação causal.
+O valor-p foi obtido examinando todas as combinações de sinais dos postos não nulos. Calculou-se a proporção de combinações com W menor ou igual ao observado, incluindo a igualdade. A enumeração considera os empates e fornece um valor-p exato sob o modelo de sinais adotado \cite{scipyPermutacao}. Esse modelo pressupõe independência entre estudantes e sinais positivos e negativos independentes e igualmente prováveis sob a hipótese nula. A interpretação como deslocamento em relação a zero pressupõe simetria das diferenças em torno de seu centro.
 
-Os instrumentos diferem em conteúdo e escala. A análise separada evita reunir notas incompatíveis, mas não controla conjuntamente efeitos de período, sequência ou influência da atividade anterior. A classificação pedagógica de dificuldade não torna os questionários equivalentes. Finalmente, as pontuações expressam desempenho nas avaliações e nas condições de aplicação documentadas, sem comprovar, isoladamente, retenção ou domínio independente. Um resultado inconclusivo não deve ser interpretado como demonstração de equivalência entre condições.
+A magnitude da tendência foi descrita pela correlação bisserial por postos pareada, que compara as somas dos postos positivos e negativos. O coeficiente varia de $-1$ a $1$: valores positivos favorecem a condição com IA; negativos, a condição sem IA. Ele não representa percentual de melhoria \cite{effectsizeRankBiserial}.
+
+Adotou-se 5\% como referência exploratória, sem apresentar essa escolha como anterior à coleta. O valor-p não recebeu ajuste de multiplicidade e ficou fora do ajuste de Holm. A não rejeição da hipótese nula não comprova equivalência. Além disso, converter notas em percentuais não iguala a dificuldade ou o conteúdo das provas; possíveis efeitos de período e sequência também limitam a atribuição de diferenças ao ChatGPT.
+
+% Temporariamente fora do PDF: pendente de alinhamento com o professor.
+% \subsection{Análises complementares e verificações de sensibilidade}
+% As análises complementares descrevem os percentuais de acertos por questão, conteúdo e dificuldade estimada, permitindo observar em quais tipos de tarefa aparecem diferenças entre as condições. Nos agrupamentos, o percentual considera o total de acertos em relação ao total de respostas possíveis dos estudantes da condição. Essas comparações são descritivas, sem novos testes estatísticos por questão ou dificuldade.
+%
+% As verificações de sensibilidade examinam quanto os resultados dependem de uma pessoa ou de uma configuração de cálculo. Para isso, as comparações por questionário e o ajuste de Holm são recalculados retirando temporariamente um participante de ambas as avaliações, um por vez. Também se compara o valor-p por permutação com sua aproximação normal, corrigida para empates e continuidade, e se repetem os intervalos bootstrap com outras sementes e com 100.000 reamostragens. A base principal permanece inalterada. Essas verificações ajudam a avaliar a estabilidade dos cálculos, mas não corrigem limitações do desenho ou da seleção da amostra.
+%
+
+\section{Síntese da metodologia}
+A pesquisa comparou o desempenho em questões teóricas e de aplicação sobre ordenação geral e QuickSort, realizadas com e sem apoio do ChatGPT. Os questionários foram aplicados pelo Google Forms, sob supervisão docente, e as respostas foram organizadas por instrumento e condição. A amostra analítica foi composta a partir do vínculo entre as avaliações de um mesmo estudante e da alternância declarada no uso da ferramenta. Cada questão correta recebeu um ponto, conforme o gabarito.
+
+O processamento em Python reuniu estatísticas descritivas, gráficos e comparações por questionário pelo Mann--Whitney, com ajuste de Holm. O Delta de Cliff e os intervalos bootstrap descreveram a magnitude das diferenças e sua incerteza. Como complemento exploratório, o Wilcoxon comparou os percentuais de acertos pareados. Os resultados são apresentados no capítulo seguinte.
+
+A Figura~\ref{fig:fluxograma-metodologia} apresenta o fluxo desde a aplicação dos questionários até as análises estatísticas, distinguindo as comparações por questionário da análise pareada por participante.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Fluxo de aplicação dos questionários, preparação dos dados e análises estatísticas}
+    \label{fig:fluxograma-metodologia}
+    \includegraphics[width=0.90\textwidth,height=0.68\textheight,keepaspectratio]{imagens/Fluxograma de Análise Estatística.png}
+    \fonteTCC{Elaboração própria.}
+\end{figure}
 
 \chapter{RESULTADOS E DISCUSSÕES}
-% Figuras reais do notebook; a redação analítica do capítulo permanece pendente.
-\input{imagens/resultados_notebook.tex}
+\label{cap:resultados}
 
 \chapter{CONCLUSÕES}
 Retome os objetivos, sintetize os achados mais importantes, apresente as limitações e aponte possibilidades de trabalhos futuros. O exemplo não contém resultados de pesquisa reais; substitua o texto ao produzir seu TCC.

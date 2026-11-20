@@ -11,6 +11,14 @@
   MIT Press, 2022.
 ISBN 978-0-262-04630-5.}
 
+\bibitem[{easystats} s.d.]{effectsizeRankBiserial}
+\abntrefinfo{{easystats}}{{easystats}}{s.d.}
+{{easystats}. \emph{Dominance Effect Sizes for Rank Based Differences}. s.d.
+Documentação técnica do pacote effectsize, função rank\_biserial.
+Dispon{\'\i}vel em:
+  \url{https://easystats.github.io/effectsize/reference/rank\_biserial.html}.
+  Acesso em: 20 nov. 2026.}
+
 \bibitem[Evaluating the Impact of {ChatGPT} on Learning Data Structures and
   Algorithms: An Experiment with Undergrad Students s.d.]{experimentoArvores}
 \abntrefinfo{Evaluating\ldots}{EVALUATING\ldots}{s.d.}
@@ -84,16 +92,8 @@ Dispon{\'\i}vel em:
   \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation\_test.html}.
   Acesso em: 17 nov. 2026.}
 
-\bibitem[{SciPy} s.d.]{scipyTesteT}
-\abntrefinfo{{SciPy}}{{SciPy}}{s.d.c}
-{{SciPy}. \emph{ttest\_ind}. s.d.
-Documentação técnica.
-Dispon{\'\i}vel em:
-  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest\_ind.html}.
-  Acesso em: 18 nov. 2026.}
-
 \bibitem[{SciPy} s.d.]{scipyWilcoxon}
-\abntrefinfo{{SciPy}}{{SciPy}}{s.d.d}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.c}
 {{SciPy}. \emph{wilcoxon}. s.d.
 Documentação técnica.
 Dispon{\'\i}vel em:
