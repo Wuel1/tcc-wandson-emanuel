@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex Tcc"] 1795150443.77572 "Tcc.aux" "Tcc.bbl" "Tcc" 1795150450.23154 0
+["bibtex Tcc"] 1795577098.33634 "Tcc.aux" "Tcc.bbl" "Tcc" 1795577105.76136 0
   "./referencias.bib" 1795145440 5691 3f605d8930e41a210f31ad200b5163c1 ""
-  "Tcc.aux" 1795150447 25807 91bd8960c16664f5319a66afdabfda5f "pdflatex"
+  "Tcc.aux" 1795577103 32264 69103576e64c494741a9ddc37ff1a349 "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1793752900 5396 4eb260dac60f150ae608d45252853090 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1793752900 60064 0819ac8568f9a482510a46e3a8a6f605 ""
   (generated)
   "Tcc.bbl"
   "Tcc.blg"
   (rewritten before read)
-["pdflatex"] 1795150444.44909 "Tcc.tex" "Tcc.pdf" "Tcc" 1795150450.2325 0
-  "Tcc.aux" 1795150447 25807 91bd8960c16664f5319a66afdabfda5f "pdflatex"
-  "Tcc.bbl" 1795150444 4720 0e36823f05841a29610cd2c627a38411 "bibtex Tcc"
-  "Tcc.lof" 1795150447 1032 788ff5c3e2d171a09ab6e53774dd832c "pdflatex"
-  "Tcc.lot" 1795150447 211 dadd83a0ffcc8df1f775a16494b84540 "pdflatex"
-  "Tcc.tex" 1795150429 60357 db10e775416bab285d23b99f5b7fba68 ""
-  "Tcc.toc" 1795150447 3337 b5fd9dac9fa71fb878486d94699efb9d "pdflatex"
+["pdflatex"] 1795577098.96142 "Tcc.tex" "Tcc.pdf" "Tcc" 1795577105.76232 0
+  "Tcc.aux" 1795577103 32264 69103576e64c494741a9ddc37ff1a349 "pdflatex"
+  "Tcc.bbl" 1795577098 4720 0e36823f05841a29610cd2c627a38411 "bibtex Tcc"
+  "Tcc.lof" 1795577103 1510 e46eb1bbbee14e92149777957389df4c "pdflatex"
+  "Tcc.lot" 1795577103 640 becbc0562e71269aae565c3e05e9fd1d "pdflatex"
+  "Tcc.tex" 1795577090 81605 8463a7c6adf56ff39af5a703456228c4 ""
+  "Tcc.toc" 1795577103 4022 271ab49aa69502c2a76cbfac7e9bb938 "pdflatex"
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1793754266 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1793754266 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1793754266 2840 216e6e45ad352e2456e1149f28885bee ""
@@ -54,6 +54,7 @@
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr12.tfm" 1793754267 1596 1d4548788e389ded56d0b01b28377882 ""
   "c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb" 1793754267 121021 836464b5fe0c782d94085eb083550ccc ""
   "c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb" 1793754267 116908 9a7a12d1e4df280ea0ab4aad83cdef88 ""
+  "c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb" 1793754267 30388 702fae6a5f0e6e9c48a1d872b442ffcf ""
   "c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi12.pfb" 1793754267 30696 3da7e46ecf5615eedebd9f27dab4d9d7 ""
   "c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb" 1793754267 30635 833ec815d446ec453a4913fc26d24cbc ""
   "c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb" 1793754267 119235 05e5c8d6d60439433e50047898c2c0e0 ""
@@ -227,12 +228,17 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793755829 5686581 154000ce240e67c421e99add11c88c54 ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1793755888 3666031 d979221b1a25ec3f45e263ada9838304 ""
   "c:/texlive/2026/texmf.cnf" 1793755798 713 e69b156964470283e0530f5060668171 ""
-  "imagens/Fluxograma de Análise Estatística.png" 1795150098 1289965 a3fdcd391ec2dddc7a7224fda53dc8ef ""
+  "imagens/Fluxograma da Amostra Final Analisada.png" 1795576499 1402778 9c82e89673d604b6b58747b101125d8b ""
+  "imagens/Fluxograma do Processo Estatístico.png" 1795179887 1339474 e2168d78d2c48b1a96dd82869375bc22 ""
   "imagens/brasao-ufrpe.png" 1793756285 39625 2c6b0994fa5b0068805b68059d8bb0ea ""
   "imagens/bubble_sort.png" 1794882581 53471 b8c00615294b427195adba4e0c28bc5a ""
   "imagens/grafico_complexidade_ordenacao_estilo_academico.png" 1794883068 174735 bf2904a2396fed8cd70531203b7b2425 ""
   "imagens/insertion_sort.png" 1794882581 48817 4a3d1a56ae2a32bc976ce62ebf8022b4 ""
   "imagens/merge_sort.png" 1794882581 50338 cabc22cfbf95d2d1f9feb808578393d8 ""
+  "imagens/notebook_ordenacao_dificuldades.png" 1794950994 143232 b459cb2f9ce87bffe791d1d24a8508cc ""
+  "imagens/notebook_ordenacao_distribuicao.png" 1794950994 206848 6f4503d5e7e732c71bc0120c874b23f7 ""
+  "imagens/notebook_quicksort_dificuldades.png" 1794950994 141879 a4323798f7859aa0db32586bd8f7f670 ""
+  "imagens/notebook_quicksort_distribuicao.png" 1794950994 202254 08eee905a59c639510fd25e3a1b4faca ""
   "imagens/quick_sort.png" 1794882581 45151 49ca3ca5d2e515f3c2265abf814994e9 ""
   "imagens/selection_sort.png" 1794882581 52822 80ef638b0e6200228555b89e32961f98 ""
   (generated)

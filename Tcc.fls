@@ -492,11 +492,36 @@ INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmsy10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmsy7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmsy5.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr7.tfm
-INPUT ./imagens/Fluxograma de Análise Estatística.png
-INPUT ./imagens/Fluxograma de Análise Estatística.png
-INPUT ./imagens/Fluxograma de Análise Estatística.png
-INPUT ./imagens/Fluxograma de Análise Estatística.png
-INPUT ./imagens/Fluxograma de Análise Estatística.png
+INPUT ./imagens/Fluxograma do Processo Estatístico.png
+INPUT ./imagens/Fluxograma do Processo Estatístico.png
+INPUT ./imagens/Fluxograma do Processo Estatístico.png
+INPUT ./imagens/Fluxograma do Processo Estatístico.png
+INPUT ./imagens/Fluxograma do Processo Estatístico.png
+INPUT ./imagens/Fluxograma da Amostra Final Analisada.png
+INPUT ./imagens/Fluxograma da Amostra Final Analisada.png
+INPUT ./imagens/Fluxograma da Amostra Final Analisada.png
+INPUT ./imagens/Fluxograma da Amostra Final Analisada.png
+INPUT ./imagens/Fluxograma da Amostra Final Analisada.png
+INPUT ./imagens/notebook_ordenacao_distribuicao.png
+INPUT ./imagens/notebook_ordenacao_distribuicao.png
+INPUT ./imagens/notebook_ordenacao_distribuicao.png
+INPUT ./imagens/notebook_ordenacao_distribuicao.png
+INPUT ./imagens/notebook_ordenacao_distribuicao.png
+INPUT ./imagens/notebook_quicksort_distribuicao.png
+INPUT ./imagens/notebook_quicksort_distribuicao.png
+INPUT ./imagens/notebook_quicksort_distribuicao.png
+INPUT ./imagens/notebook_quicksort_distribuicao.png
+INPUT ./imagens/notebook_quicksort_distribuicao.png
+INPUT ./imagens/notebook_ordenacao_dificuldades.png
+INPUT ./imagens/notebook_ordenacao_dificuldades.png
+INPUT ./imagens/notebook_ordenacao_dificuldades.png
+INPUT ./imagens/notebook_ordenacao_dificuldades.png
+INPUT ./imagens/notebook_ordenacao_dificuldades.png
+INPUT ./imagens/notebook_quicksort_dificuldades.png
+INPUT ./imagens/notebook_quicksort_dificuldades.png
+INPUT ./imagens/notebook_quicksort_dificuldades.png
+INPUT ./imagens/notebook_quicksort_dificuldades.png
+INPUT ./imagens/notebook_quicksort_dificuldades.png
 INPUT ./Tcc.bbl
 INPUT ./Tcc.bbl
 INPUT Tcc.bbl
@@ -510,6 +535,7 @@ OUTPUT Tcc.toc
 INPUT Tcc.aux
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi12.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb

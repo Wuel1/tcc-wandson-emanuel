@@ -581,18 +581,186 @@ A pesquisa comparou o desempenho em questões teóricas e de aplicação sobre o
 
 O processamento em Python reuniu estatísticas descritivas, gráficos e comparações por questionário pelo Mann--Whitney, com ajuste de Holm. O Delta de Cliff e os intervalos bootstrap descreveram a magnitude das diferenças e sua incerteza. Como complemento exploratório, o Wilcoxon comparou os percentuais de acertos pareados. Os resultados são apresentados no capítulo seguinte.
 
-A Figura~\ref{fig:fluxograma-metodologia} apresenta o fluxo desde a aplicação dos questionários até as análises estatísticas, distinguindo as comparações por questionário da análise pareada por participante.
+A Figura~\ref{fig:fluxograma-metodologia} apresenta o fluxo desde o planejamento e a alocação dos participantes nos grupos até as análises estatísticas, passando pela aplicação dos questionários, organização das respostas, seleção da amostra e análise descritiva. O fluxograma distingue as comparações por questionário da análise pareada por participante.
 
 \begin{figure}[htbp]
     \centering
-    \caption{Fluxo de aplicação dos questionários, preparação dos dados e análises estatísticas}
+    \caption{Fluxo de planejamento, aplicação dos questionários, preparação dos dados e análises estatísticas}
     \label{fig:fluxograma-metodologia}
-    \includegraphics[width=0.90\textwidth,height=0.68\textheight,keepaspectratio]{imagens/Fluxograma de Análise Estatística.png}
-    \fonteTCC{Elaboração própria.}
+    \includegraphics[width=0.90\textwidth,height=0.68\textheight,keepaspectratio]{imagens/Fluxograma do Processo Estatístico.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
 \end{figure}
 
 \chapter{RESULTADOS E DISCUSSÕES}
 \label{cap:resultados}
+
+Este capítulo apresenta os resultados das avaliações de ordenação geral e QuickSort. As comparações consideram a condição declarada de uso de IA durante os questionários e preservam a escala de cada instrumento. Os achados descrevem o desempenho nas condições de aplicação, sem constituir, isoladamente, evidência de aprendizagem efetiva ou retenção de conhecimento.
+
+O código de análise foi organizado em um notebook e está disponível para consulta no endereço indicado no Apêndice~\ref{ap:codigo-analise}.
+
+\section{Caracterização da amostra}
+\label{sec:resultados-amostra}
+% Fontes: estudo.ipynb, seção 2.5; geral/tabelas/fluxo_analise.csv e condicoes_analise.csv.
+Foram recebidos 19 envios em ordenação geral e 20 em QuickSort. No primeiro instrumento, dois registros não tiveram correspondência no segundo; em QuickSort, três não tiveram correspondência no primeiro. Outros dois participantes declararam a condição sem IA nas duas avaliações e ficaram fora do recorte de alternância. Assim, foram mantidos 15 participantes, com uma resposta válida em cada instrumento, totalizando 30 avaliações analisadas. Essas contagens representam o fluxo dos registros disponíveis, sem estabelecer o número de estudantes convidados ou consentidos.
+
+Em ordenação geral, sete participantes declararam uso de IA e oito, ausência desse apoio. Em QuickSort, as condições se inverteram: oito com IA e sete sem IA. A Figura~\ref{fig:resultados-grupos} sintetiza o fluxo de seleção da amostra e a distribuição das condições nos dois instrumentos. Não houve notas nem respostas aos itens ausentes na amostra selecionada; a soma dos acertos conferida pelos gabaritos reproduziu as pontuações originais. A caracterização se limita à participação e às condições, sem acrescentar informações demográficas não documentadas nas análises.
+
+\begin{figure}[H]
+    \centering
+    \caption{Fluxo de seleção da amostra final analisada e distribuição das condições}
+    \label{fig:resultados-grupos}
+    \includegraphics[width=0.75\textwidth,height=0.48\textheight,keepaspectratio]{imagens/Fluxograma da Amostra Final Analisada.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial, a partir dos dados da pesquisa.}
+\end{figure}
+
+\section{Análise descritiva}
+\label{sec:resultados-descritivos}
+% Fontes: ordenacao e quicksort/tabelas/descritivas.csv e comparacao.csv.
+A Tabela~\ref{tab:resultados-descritivos} reúne as estatísticas das pontuações. Em ordenação geral, a média foi de 12,00 pontos com IA e 14,00 sem IA, em uma escala de 24 pontos. As medianas foram próximas, 12,00 e 12,50, respectivamente. A diferença entre as médias, calculada como com IA menos sem IA, foi de $-2,00$ pontos, enquanto a diferença entre as medianas foi de apenas $-0,50$ ponto.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estatísticas das pontuações por instrumento e condição}
+    \label{tab:resultados-descritivos}
+    {\small
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Instrumento & Condição & $n$ & Média & Mediana & DP & Mín.--máx. \\
+        \midrule
+        Ordenação geral & Com IA & 7 & 12,00 & 12,00 & 5,74 & 7--24 \\
+                        & Sem IA & 8 & 14,00 & 12,50 & 6,93 & 6--24 \\
+        QuickSort & Com IA & 8 & 16,38 & 16,50 & 3,42 & 10--20 \\
+                  & Sem IA & 7 & 9,43 & 9,00 & 4,72 & 5--19 \\
+        \bottomrule
+    \end{tabular}}
+    \fonteTCC{Elaboração própria, a partir dos dados da pesquisa. DP: desvio-padrão amostral. Escalas: 0--24 em ordenação geral e 0--20 em QuickSort.}
+\end{table}
+
+Os histogramas e boxplots da Figura~\ref{fig:resultados-distribuicoes} mostram sobreposição das pontuações em ordenação geral e maior dispersão na condição sem IA. Com IA, o intervalo interquartil foi de 8,50 a 12,00 pontos; sem IA, de 9,75 a 18,50. O valor de 24 pontos com IA aparece destacado pelo critério gráfico do boxplot. Essa sinalização não indica erro de registro nem justifica sua exclusão.
+
+Em QuickSort, a média foi de 16,38 pontos com IA e 9,43 sem IA, na escala de 20 pontos; as medianas foram 16,50 e 9,00. As diferenças foram de 6,95 pontos entre médias e 7,50 entre medianas, ambas favoráveis à condição com IA. O intervalo interquartil foi de 14,75 a 19,25 com IA e de 6,50 a 10,00 sem IA. A concentração em pontuações superiores com IA é visível, embora exista sobreposição e uma pontuação elevada sem IA. Portanto, a predominância observada não significa que todos os estudantes com IA superaram todos os estudantes sem esse recurso.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Histogramas e boxplots das pontuações por condição nos dois instrumentos}
+    \label{fig:resultados-distribuicoes}
+    \includegraphics[width=0.84\textwidth]{imagens/notebook_ordenacao_distribuicao.png}
+    \par\smallskip
+    \includegraphics[width=0.84\textwidth]{imagens/notebook_quicksort_distribuicao.png}
+    \fonteTCC{Elaboração própria, a partir dos dados da pesquisa. Painel superior: ordenação geral; inferior: QuickSort. Cada painel preserva a escala do respectivo instrumento.}
+\end{figure}
+
+\section{Análise inferencial}
+\label{sec:resultados-inferencia}
+% Fonte: geral/tabelas/inferencia_consolidada.csv; estudo.ipynb, seções 6.1--6.3.
+A Tabela~\ref{tab:resultados-inferencia} apresenta o Mann--Whitney U bilateral por permutação exaustiva, o ajuste de Holm para as duas comparações e o Delta de Cliff, orientado como com IA menos sem IA. Os intervalos individuais aproximados de 95\% foram obtidos por bootstrap percentil, com 20.000 reamostragens, conforme o procedimento descrito no capítulo anterior.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparações por instrumento: Mann--Whitney U, ajuste de Holm e Delta de Cliff}
+    \label{tab:resultados-inferencia}
+    {\small
+    \begin{tabular}{lrrrrl}
+        \toprule
+        Instrumento & $U_{\mathrm{com\ IA}}$ & $p$ bilateral & $p$ Holm & $\delta$ & IC 95\% de $\delta$ \\
+        \midrule
+        Ordenação geral & 25,50 & 0,799378 & 0,799378 & $-0,089$ & [$-0,714$; $0,518$] \\
+        QuickSort & 49,50 & 0,009946 & 0,019891 & $0,768$ & [$0,304$; $1,000$] \\
+        \bottomrule
+    \end{tabular}}
+    \fonteTCC{Elaboração própria, a partir da tabela inferencial consolidada. Grupos de 7 e 8 estudantes por instrumento; 6.435 alocações enumeradas em cada teste. ICs individuais, sem ajuste de multiplicidade.}
+\end{table}
+
+Em ordenação geral, $U=25,50$ e $p_{\mathrm{Holm}}=0,799378$ não forneceram evidência clara contra $H_{0,1}$. O Delta de $-0,089$ indica pequeno desequilíbrio entre comparações favoráveis a cada condição, com direção pontual favorável à condição sem IA. Entretanto, o intervalo [$-0,714$; $0,518$] abrange predominâncias relevantes em ambos os sentidos. O resultado é inconclusivo quanto à direção e à magnitude da diferença populacional, sem demonstrar equivalência entre as condições.
+
+Em QuickSort, $U=49,50$, $p=0,009946$ e $p_{\mathrm{Holm}}=0,019891$ forneceram evidência contra $H_{0,2}$, com predominância de notas maiores com IA. O Delta de $0,768$ expressa um desequilíbrio acentuado das comparações nessa direção; seu intervalo [$0,304$; $1,000$] permaneceu positivo. A amplitude do intervalo ainda limita a precisão da magnitude estimada. O coeficiente não corresponde a 76,8\% de melhoria da aprendizagem, e o limite superior igual a um não demonstra superioridade completa na população.
+
+A leitura de QuickSort como diferença estatisticamente significativa pode ser feita tomando 5\% como referência, inclusive após Holm, mas esse limiar não é apresentado como previamente fixado. Além disso, um resultado significativo em QuickSort e inconclusivo em ordenação geral não demonstra que os efeitos diferem entre instrumentos. Essa afirmação exigiria uma comparação direta entre os efeitos, que não foi realizada.
+
+% Fonte: estudo.ipynb, seção 6.6, saídas de resumo_percentuais_wilcoxon e resultado_wilcoxon.
+Como complemento exploratório, o Wilcoxon reuniu 15 pares de percentuais, com dez diferenças positivas, três negativas e duas nulas. Os 13 pares não nulos produziram $W=13$, $p=0,020264$ e correlação bisserial por postos pareada de $0,714$. A média das diferenças com IA menos sem IA foi de 13,89 pontos percentuais (pp), e a mediana, de 5,00 pp. O valor-p nominal ficou abaixo da referência exploratória de 5\%, sem integrar o ajuste de Holm.
+
+Esse resultado descreve uma tendência favorável à condição com IA nos pares construídos, mas cada par reúne conteúdos e momentos distintos. A conversão em percentuais não equipara as provas nem controla efeitos de instrumento, período ou sequência. Por isso, o Wilcoxon não substitui as comparações internas de cada avaliação nem constitui uma estimativa isolada do efeito do ChatGPT.
+
+\section{Desempenho por conteúdo e dificuldade}
+\label{sec:resultados-conteudo}
+% Fontes: tabelas/conteudos.csv, dificuldades.csv, questoes.csv e mapa_questoes.csv de cada instrumento.
+A análise por conteúdo é descritiva. Em ordenação geral, a condição com IA apresentou menor percentual de acertos em Insertion Sort, Selection Sort, Merge Sort e comparação entre algoritmos (Tabela~\ref{tab:resultados-conteudos}). Apenas conceitos gerais e troca de elementos apresentou diferença positiva, de 2,68 pp. Os blocos têm quantidades distintas de questões; seus percentuais representam acertos sobre respostas possíveis, sem medir a proporção de estudantes que domina cada algoritmo. Não foi constituído um bloco exclusivo de Bubble Sort, pois o item de troca de elementos não identifica esse algoritmo.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Percentuais de acertos por conteúdo em ordenação geral}
+    \label{tab:resultados-conteudos}
+    {\small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Conteúdo & Itens & Com IA (\%) & Sem IA (\%) & Diferença (pp) \\
+        \midrule
+        Conceitos gerais e troca de elementos & 2 & 71,43 & 68,75 & $2,68$ \\
+        Insertion Sort & 8 & 42,86 & 51,56 & $-8,71$ \\
+        Comparação entre algoritmos & 2 & 42,86 & 56,25 & $-13,39$ \\
+        Selection Sort & 6 & 45,24 & 56,25 & $-11,01$ \\
+        Merge Sort & 6 & 59,52 & 66,67 & $-7,14$ \\
+        \bottomrule
+    \end{tabular}}
+    \fonteTCC{Elaboração própria, a partir da tabela de acertos por conteúdo. Diferença: com IA menos sem IA.}
+\end{table}
+
+Em QuickSort, os 20 itens pertencem ao mesmo conteúdo: foram 131 acertos em 160 respostas possíveis com IA (81,88\%) e 66 em 140 sem IA (47,14\%). Na numeração objetiva, a questão 13, sobre o primeiro particionamento, apresentou 100,00\% de acertos com IA e 28,57\% sem IA. Já a questão 20, que solicita o estado do vetor após dois particionamentos, apresentou 37,50\% e 28,57\%, respectivamente. Esses exemplos mostram que a predominância global coexistiu com dificuldades em tarefas específicas, inclusive com apoio disponível. Não foram realizados testes por item, e os contrastes não identificam quais estratégias os estudantes utilizaram.
+
+A Figura~\ref{fig:resultados-dificuldade} apresenta os agrupamentos por dificuldade estimada pedagogicamente. Em ordenação geral, os percentuais com IA foram inferiores nas três faixas: diferenças de $-6,70$ pp nas questões fáceis, $-6,15$ pp nas médias e $-13,01$ pp nas difíceis. Em QuickSort, foram superiores nas três faixas, com diferenças de 22,45, 44,39 e 37,80 pp, respectivamente. O maior contraste descritivo ocorreu nas questões médias, sem sustentar uma progressão de vantagem conforme aumenta a dificuldade.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Percentuais de acertos por dificuldade estimada nos dois instrumentos}
+    \label{fig:resultados-dificuldade}
+    \begin{minipage}{0.49\textwidth}
+        \includegraphics[width=\linewidth]{imagens/notebook_ordenacao_dificuldades.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.49\textwidth}
+        \includegraphics[width=\linewidth]{imagens/notebook_quicksort_dificuldades.png}
+    \end{minipage}
+    \fonteTCC{Elaboração própria, a partir dos dados da pesquisa. À esquerda, ordenação geral; à direita, QuickSort. Classificação por julgamento pedagógico, sem calibração psicométrica.}
+\end{figure}
+
+As faixas não tornam os instrumentos comparáveis em dificuldade. Em QuickSort, por exemplo, o percentual com IA nas questões médias (89,29\%) superou o das fáceis (85,71\%), reforçando a distinção entre dificuldade estimada e desempenho observado. Os agrupamentos também não constituem novas amostras independentes: as respostas pertencem aos mesmos estudantes. Portanto, permanecem como descrição complementar, sem inferência de um efeito específico por conteúdo ou dificuldade.
+
+\section{Análise de sensibilidade}
+\label{sec:resultados-sensibilidade}
+% Fontes: tabelas/robustez.csv e direcoes_robustez.csv de cada instrumento;
+% geral/tabelas/comparacao_metodos.csv e sensibilidade_ic_delta.csv; estudo.ipynb, seção 8.
+Nos 15 cenários de retirada temporária de um participante de ambas as avaliações, a diferença de médias em ordenação geral permaneceu negativa, variando de $-4,00$ a $-0,57$ ponto. O Delta variou de $-0,250$ a $0,020$: manteve o sinal negativo em 11 cenários, tornou-se nulo em três e positivo em um. Os valores-p ajustados variaram de 0,462870 a 1,000000. Assim, a direção do pequeno desequilíbrio por postos mostrou sensibilidade individual, enquanto a ausência de evidência clara contra a igualdade das distribuições se manteve.
+
+Em QuickSort, a diferença de médias permaneceu positiva, entre 6,21 e 8,54 pontos, e o Delta variou de 0,729 a 0,958. Todos os cenários preservaram a direção favorável à condição com IA. Os valores-p de Holm ficaram entre 0,003996 e 0,042624, abaixo da referência de 5\%. O padrão observado não dependeu exclusivamente da presença de uma única pessoa, dentro das retiradas examinadas. Esses extremos são resultados de cenários, não intervalos de confiança.
+
+A aproximação normal com correções para empates e continuidade produziu valores-p ajustados de 0,815663 em ordenação geral e 0,028921 em QuickSort, preservando a leitura dos testes principais. Na repetição do bootstrap com outra semente, o limite superior do intervalo de ordenação geral passou de 0,518 para 0,500, sem alterar sua interpretação; com 100.000 reamostragens, os limites arredondados coincidiram com os principais. Em QuickSort, os limites permaneceram em [0,304; 1,000] nas três configurações. Essa estabilidade numérica não valida a cobertura dos intervalos, não elimina vieses de seleção e não substitui uma amostra maior. A base principal permaneceu inalterada.
+
+\section{Discussão dos resultados}
+\label{sec:discussao-resultados}
+Os resultados permitem sustentar uma associação entre a condição com ChatGPT e pontuações superiores no questionário de QuickSort, nas condições investigadas. Em ordenação geral, a proximidade das medianas e a incerteza do Delta impedem afirmar uma direção consistente. A análise por itens acrescenta que mesmo o padrão favorável de QuickSort não correspondeu a desempenho elevado em todas as tarefas. O apoio disponível durante a resolução deve, portanto, ser considerado na interpretação educacional das notas.
+
+A revisão de \citeonline[p.~90--93]{haruto2025} descreve resultados heterogêneos no ensino de programação, com benefícios de curto prazo em parte dos estudos e evidências limitadas sobre retenção e transferência. O desempenho observado em QuickSort é compatível com a possibilidade de apoio imediato à realização de atividades. Entretanto, esta pesquisa não dispõe de uma avaliação posterior comum, sem assistência, que permita verificar a permanência desse desempenho. Tampouco o resultado inconclusivo de ordenação geral demonstra que a ferramenta seja pedagogicamente ineficaz.
+
+O estudo sobre BST e AVL apresentado em \citeonline[seções~3.2, 4.3 e 4.4]{experimentoArvores} não identificou diferenças estatisticamente significativas nas comparações de desempenho examinadas. Uma distinção relevante é que o ChatGPT estava disponível nas atividades práticas previstas pelo tratamento, mas era proibido durante os questionários. No presente estudo, seu acesso foi permitido durante a própria avaliação na condição com IA. Assim, as medidas não representam o mesmo tipo de desempenho, e a diferença entre os achados não configura, por si só, uma contradição. Também não permite comparar a eficácia da ferramenta em árvores e ordenação, dadas as diferenças de desenho, instrumentos e participantes.
+
+A revisão de \citeonline[p.~91--92]{haruto2025} ressalta a importância da orientação pedagógica e da verificação crítica das respostas. Essa perspectiva ajuda a delimitar o significado dos acertos: uma resposta correta com a ferramenta disponível pode resultar de explicação compreendida, consulta direta ou combinação de recursos. Sem registros das interações, não é possível distinguir esses mecanismos nos dados atuais. Da mesma forma, as respostas incorretas não demonstram que a IA tenha induzido erros, pois não se conhece o conteúdo efetivamente consultado.
+
+Como implicação pedagógica, os achados justificam distinguir avaliações com recursos de apoio das destinadas a verificar resolução autônoma. Solicitar justificativas e examinar o raciocínio em atividades posteriores sem assistência são possibilidades para investigar essa distinção, e não procedimentos realizados nesta pesquisa. O resultado de QuickSort indica melhor desempenho assistido observado; atribuir-lhe desenvolvimento de raciocínio algorítmico ou aprendizagem duradoura ultrapassaria as medidas disponíveis.
+
+\section{Ameaças à validade}
+\label{sec:ameacas-validade}
+Quanto à validade interna, a análise depende das condições declaradas e da seleção posterior dos participantes com respostas vinculadas e alternância. O sorteio e a supervisão descritos na metodologia não eliminam possíveis diferenças prévias entre grupos, desvios de uso ou efeitos da atividade anterior. Os testes por instrumento não controlam efeitos de período, sequência ou transferência entre avaliações. As retiradas individuais examinam influência sobre os cálculos, mas não corrigem essas fontes de viés.
+
+Quanto à validade de construto, as notas medem acertos em questões objetivas com os recursos autorizados disponíveis, incluindo slides e internet na condição sem IA. Não medem diretamente autonomia, retenção, qualidade das explicações ou implementação independente. Os instrumentos diferem em conteúdo e quantidade de itens; sua normalização percentual não garante equivalência. A dificuldade estimada também não resulta de calibração empírica. Essas restrições afetam especialmente o Wilcoxon e a comparação descritiva das faixas de dificuldade.
+
+Quanto à validade estatística, os grupos de sete e oito estudantes geram estimativas imprecisas e intervalos amplos. A enumeração exaustiva evita erro de simulação dos valores-p, mas sua validade depende da independência entre estudantes e da intercambialidade sob a hipótese nula. Holm abrange apenas os dois testes por instrumento; o Wilcoxon tem valor-p nominal e os ICs bootstrap são individuais. A exploração adicional amplia as possibilidades de encontrar padrões, exigindo cautela. A ausência de um limiar previamente documentado também impede apresentar as decisões como confirmatórias de um plano anterior à coleta.
+
+Quanto à validade externa, os achados se restringem à amostra selecionada de uma turma, aos conteúdos avaliados e às condições de consulta descritas. Não sustentam generalização para outras turmas, tarefas, modelos ou formas de integração pedagógica. A ausência de registros das interações e de acompanhamento posterior limita tanto a reprodução da experiência de uso quanto a explicação dos mecanismos associados às diferenças.
+
+\section{Síntese dos resultados}
+\label{sec:sintese-resultados}
+Em resposta à pergunta de pesquisa, identificou-se evidência de diferença de desempenho favorável à condição com ChatGPT em QuickSort, preservada após Holm e nas verificações de sensibilidade. Em ordenação geral, a comparação foi inconclusiva, sem comprovar equivalência. O Wilcoxon apontou uma tendência exploratória favorável à condição com IA, limitada pela comparação entre provas distintas. Os dados sustentam uma associação no desempenho observado em QuickSort, sem demonstrar ganho de aprendizagem efetiva nem diferença entre os efeitos dos dois instrumentos.
+
 
 \chapter{CONCLUSÕES}
 Retome os objetivos, sintetize os achados mais importantes, apresente as limitações e aponte possibilidades de trabalhos futuros. O exemplo não contém resultados de pesquisa reais; substitua o texto ao produzir seu TCC.
