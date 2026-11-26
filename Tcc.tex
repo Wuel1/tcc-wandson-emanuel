@@ -92,8 +92,11 @@
   pdfstartview=FitH
 }
 
-% Para gerar lista automatica de quadros, usar figuras nomeadas como "Quadro"
-% na legenda, ou adicionar um float proprio com pacote 'newfloat'.
+% Quadros com numeração e legenda próprias.
+\floatstyle{plaintop}
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\floatstyle{plain}
 
 \begin{document}
 \selectlanguage{brazil}
@@ -478,7 +481,7 @@ A pesquisa é empírica, quantitativa e comparativa. Examina a associação entr
 \begin{itemize}[leftmargin=1.5cm]
     \item \textbf{$H_{0,1}$:} as distribuições das pontuações em ordenação geral são iguais entre as condições com e sem apoio do ChatGPT.
     \item \textbf{$H_{0,2}$:} as distribuições das pontuações em QuickSort são iguais entre as condições com e sem apoio do ChatGPT.
-    \item \textbf{$H_{0,3}$:} os percentuais de acertos de um mesmo participante não apresentam tendência sistemática de serem maiores na condição com ChatGPT ou na condição sem ChatGPT.
+    \item \textbf{$H_{0,3}$:} não há diferença sistemática entre os percentuais de acertos dos estudantes com e sem ChatGPT.
 \end{itemize}
 
 As hipóteses $H_{0,1}$ e $H_{0,2}$ examinam, respectivamente, ordenação geral e QuickSort. Ambas foram avaliadas pelo teste U de Mann--Whitney bilateral, pois cada questionário compara notas de estudantes distintos nas condições com e sem IA. O teste utiliza a ordenação das notas para examinar a igualdade das distribuições, sem ser interpretado automaticamente como teste de médias ou medianas \cite{scipyMannWhitney}.
@@ -487,7 +490,7 @@ A hipótese $H_{0,3}$ foi avaliada pelo teste de Wilcoxon de postos sinalizados 
 
 Em outras palavras, compara-se o percentual de acertos de cada estudante na avaliação com ChatGPT com seu percentual na avaliação sem ChatGPT. O teste considera tanto qual percentual foi maior quanto a ordem de tamanho das diferenças, buscando identificar uma tendência a favor de uma das condições. Como as avaliações têm conteúdos diferentes, essa comparação, por si só, não permite atribuir uma eventual diferença ao uso do ChatGPT. A conversão em percentuais coloca as notas na mesma unidade, mas não torna as provas igualmente difíceis.
 
-As alternativas são bilaterais: distribuições diferentes para $H_{1,1}$ e $H_{1,2}$ e ausência de simetria em torno de zero para $H_{1,3}$. A não rejeição de uma hipótese nula não comprova equivalência. Os procedimentos de cálculo e seus pressupostos são detalhados na Seção~\ref{sec:analise-dados}. O estudo avalia desempenho durante os questionários, sem medida específica de retenção ou domínio posterior sem assistência.
+As alternativas são bilaterais: distribuições diferentes para $H_{1,1}$ e $H_{1,2}$ e diferença sistemática entre os percentuais de acertos dos estudantes com e sem ChatGPT para $H_{1,3}$. Na comparação pareada, uma diferença sistemática corresponde a uma tendência de os percentuais serem maiores em uma das condições, considerando os resultados de cada estudante. A não rejeição de uma hipótese nula não comprova equivalência. Os procedimentos de cálculo e seus pressupostos são detalhados na Seção~\ref{sec:analise-dados}. O estudo avalia desempenho durante os questionários, sem medida específica de retenção ou domínio posterior sem assistência.
 
 \section{Contexto, Participantes e Organização das Condições}
 \label{sec:desenho-aplicacao}
@@ -561,13 +564,27 @@ Os limites do intervalo são os percentis de 2,5\% e 97,5\%, que delimitam os 95
 \label{sec:wilcoxon-pareado}
 O Wilcoxon bilateral foi utilizado para avaliar $H_{0,3}$, comparando os percentuais de acertos de cada estudante com e sem ChatGPT. A análise reutilizou a amostra selecionada. As notas foram divididas pelo máximo de cada prova, 24 em ordenação geral e 20 em QuickSort, e multiplicadas por 100. Para cada participante, calculou-se o percentual com IA menos o percentual sem IA. Valores positivos favorecem a condição com IA; negativos, a condição sem IA.
 
+O pareamento permite examinar a diferença dentro de cada estudante, em vez de comparar apenas grupos de pessoas distintas. Assim, características individuais que permanecem estáveis entre as aplicações são compartilhadas pelas duas medidas do par. Entretanto, o pareamento não controla mudanças entre as aplicações nem diferenças de conteúdo e dificuldade. Neste estudo, o Mann--Whitney examina as condições dentro de cada questionário, enquanto o Wilcoxon examina as diferenças individuais entre condições reunindo os dois instrumentos; portanto, os testes respondem a perguntas distintas.
+
+Para explicitar a comparação, a diferença do participante $i$ foi definida como
+\begin{equation}
+    d_i = P_{i,\mathrm{com\ IA}} - P_{i,\mathrm{sem\ IA}},
+\end{equation}
+em que $P$ representa o percentual de acertos no respectivo instrumento e $d_i$ é expresso em pontos percentuais. A hipótese nula indica ausência de diferença sistemática; a alternativa bilateral admite uma tendência em qualquer direção. Uma diferença isolada não basta para rejeitar a hipótese nula. O Wilcoxon é um teste não paramétrico para medidas pareadas e não exige normalidade das diferenças, mas sua interpretação depende dos pressupostos descritos a seguir \cite{scipyWilcoxon}.
+
 O teste ordena as diferenças pelo tamanho, sem considerar inicialmente o sinal, e atribui posições chamadas postos. Depois, compara as somas dos postos positivos e negativos: a menor soma corresponde à estatística W. Diferenças nulas ficam fora desse cálculo, e diferenças de mesmo tamanho recebem postos médios. Esse procedimento verifica se há evidência de uma tendência sistemática a favor de uma condição \cite{scipyWilcoxon}.
 
 O valor-p foi obtido examinando todas as combinações de sinais dos postos não nulos. Calculou-se a proporção de combinações com W menor ou igual ao observado, incluindo a igualdade. A enumeração considera os empates e fornece um valor-p exato sob o modelo de sinais adotado \cite{scipyPermutacao}. Esse modelo pressupõe independência entre estudantes e sinais positivos e negativos independentes e igualmente prováveis sob a hipótese nula. A interpretação como deslocamento em relação a zero pressupõe simetria das diferenças em torno de seu centro.
 
 A magnitude da tendência foi descrita pela correlação bisserial por postos pareada, que compara as somas dos postos positivos e negativos. O coeficiente varia de $-1$ a $1$: valores positivos favorecem a condição com IA; negativos, a condição sem IA. Ele não representa percentual de melhoria \cite{effectsizeRankBiserial}.
 
-Adotou-se 5\% como referência exploratória, sem apresentar essa escolha como anterior à coleta. O valor-p não recebeu ajuste de multiplicidade e ficou fora do ajuste de Holm. A não rejeição da hipótese nula não comprova equivalência. Além disso, converter notas em percentuais não iguala a dificuldade ou o conteúdo das provas; possíveis efeitos de período e sequência também limitam a atribuição de diferenças ao ChatGPT.
+Adotou-se 5\% como referência exploratória: um valor-p inferior a 0,05 foi considerado evidência contra a hipótese de ausência de diferença sistemática, sob os pressupostos do teste. Essa referência não é apresentada como uma escolha feita antes da coleta, pois não há registro dessa definição prévia.
+
+O ajuste por múltiplos testes, também chamado ajuste de multiplicidade, considera que uma pesquisa pode testar várias hipóteses. Mesmo quando não há diferença sistemática, a variação dos dados pode produzir um resultado abaixo de 0,05. Ao realizar mais testes, criam-se mais oportunidades de encontrar ao menos um resultado desse tipo. O ajuste de Holm considera esse conjunto de testes para controlar o risco de rejeitar indevidamente ao menos uma hipótese nula verdadeira \cite{rAjusteP}. Neste trabalho, ele foi aplicado somente às duas comparações por questionário: ordenação geral e QuickSort. O Wilcoxon foi apresentado separadamente, sem essa correção. Por isso, seu valor-p é chamado nominal ou não ajustado: ele foi comparado diretamente com 0,05, sem considerar os demais testes nessa decisão. Assim, a proteção oferecida pelo ajuste de Holm às duas comparações não se estende ao conjunto que inclui o Wilcoxon, e seu resultado deve ser interpretado como exploratório.
+
+A não rejeição da hipótese nula também exige cuidado: não encontrar evidência suficiente de diferença não demonstra que as condições sejam equivalentes. Além disso, converter notas em percentuais coloca os resultados na mesma unidade, mas não iguala a dificuldade ou o conteúdo das provas. Diferenças entre os momentos de aplicação e a ordem das condições também podem contribuir para o desempenho observado.
+
+A classificação exploratória decorre dessas escolhas e limitações desta aplicação, e não de uma restrição do teste a análises complementares. A utilização do Wilcoxon como análise principal depende da pergunta de pesquisa, da comparabilidade das medidas pareadas e da adequação de seus pressupostos. Neste estudo, seu resultado informa a comparação entre as condições nos pares construídos, sem separar a contribuição do ChatGPT da contribuição dos instrumentos e dos momentos de aplicação.
 
 % Temporariamente fora do PDF: pendente de alinhamento com o professor.
 % \subsection{Análises complementares e verificações de sensibilidade}
@@ -677,10 +694,39 @@ Em QuickSort, $U=49,50$, $p=0,009946$ e $p_{\mathrm{Holm}}=0,019891$ forneceram 
 
 A leitura de QuickSort como diferença estatisticamente significativa pode ser feita tomando 5\% como referência, inclusive após Holm, mas esse limiar não é apresentado como previamente fixado. Além disso, um resultado significativo em QuickSort e inconclusivo em ordenação geral não demonstra que os efeitos diferem entre instrumentos. Essa afirmação exigiria uma comparação direta entre os efeitos, que não foi realizada.
 
+\subsection{Comparação pareada dos percentuais de acertos}
+\label{sec:resultados-wilcoxon}
 % Fonte: estudo.ipynb, seção 6.6, saídas de resumo_percentuais_wilcoxon e resultado_wilcoxon.
-Como complemento exploratório, o Wilcoxon reuniu 15 pares de percentuais, com dez diferenças positivas, três negativas e duas nulas. Os 13 pares não nulos produziram $W=13$, $p=0,020264$ e correlação bisserial por postos pareada de $0,714$. A média das diferenças com IA menos sem IA foi de 13,89 pontos percentuais (pp), e a mediana, de 5,00 pp. O valor-p nominal ficou abaixo da referência exploratória de 5\%, sem integrar o ajuste de Holm.
+A análise de Wilcoxon reuniu 15 pares de percentuais, um por estudante. Cada par contém o percentual de acertos desse estudante na prova realizada com ChatGPT e na prova realizada sem ChatGPT. A pergunta foi se, considerando essas diferenças individuais, havia uma tendência de desempenho maior em uma das condições. Em dez pares, o percentual foi maior com ChatGPT; em três, foi maior sem ChatGPT; em dois, os percentuais foram iguais. Portanto, a direção favorável à condição com IA foi mais frequente, mas não ocorreu em todos os participantes. Os principais resultados estão reunidos na Tabela~\ref{tab:resultados-wilcoxon}.
 
-Esse resultado descreve uma tendência favorável à condição com IA nos pares construídos, mas cada par reúne conteúdos e momentos distintos. A conversão em percentuais não equipara as provas nem controla efeitos de instrumento, período ou sequência. Por isso, o Wilcoxon não substitui as comparações internas de cada avaliação nem constitui uma estimativa isolada do efeito do ChatGPT.
+\begin{table}[htbp]
+    \centering
+    \caption{Resultados da comparação pareada pelo teste de Wilcoxon}
+    \label{tab:resultados-wilcoxon}
+    \begin{tabular}{lr}
+        \toprule
+        Medida & Resultado \\
+        \midrule
+        Estudantes com resultados nas duas condições & 15 \\
+        Pares com diferença entre os percentuais & 13 \\
+        Mediana das diferenças (pontos percentuais) & 5,00 \\
+        Estatística de Wilcoxon ($W$) & 13 \\
+        Valor-p bilateral sem ajuste & 0,020264 \\
+        Tamanho de efeito (correlação bisserial pareada) & 0,714 \\
+        \bottomrule
+    \end{tabular}
+    \fonteTCC{Elaboração própria, a partir da seção 6.6 do notebook de análise. Diferenças calculadas como percentual com IA menos percentual sem IA. Valor-p exploratório, sem correção para considerar os vários testes realizados.}
+\end{table}
+
+Dos 15 estudantes, 13 apresentaram diferença entre os percentuais com e sem IA e participaram do cálculo dos postos. Os dois pares com percentuais iguais foram mantidos na descrição da amostra. Considerando as 15 diferenças, a mediana foi de 5,00 pontos percentuais (pp), isto é, o valor central ao ordená-las da menor para a maior. A média foi de 13,89 pp. Ambos os valores indicam direção favorável à condição com IA, sem significar que todos os estudantes tiveram desempenho maior nessa condição.
+
+O Wilcoxon considera o sinal e a ordem de tamanho das diferenças. As somas dos postos foram 78 para as diferenças positivas e 13 para as negativas, mostrando predomínio favorável à condição com IA. A menor soma corresponde à estatística $W=13$; esse valor é uma soma de postos, e não uma quantidade de estudantes ou de pontos na prova.
+
+O valor-p foi de $0,020264$: sob a hipótese nula e os pressupostos adotados, cerca de 2,03\% das combinações de sinais produziram desequilíbrio pelo menos tão acentuado quanto o observado. Como esse valor é inferior a 0,05, rejeita-se $H_{0,3}$ na referência exploratória utilizada. Há, portanto, evidência de diferença sistemática, com direção favorável à condição com IA. Esse valor-p não expressa a probabilidade de a hipótese nula ser verdadeira e foi interpretado individualmente, sem o ajuste de Holm aplicado às duas comparações por questionário.
+
+A correlação bisserial por postos pareada de $0,714$ descreve um desequilíbrio acentuado dos postos em favor da condição com IA. Nessa escala, zero indica equilíbrio, enquanto valores próximos de $1$ ou $-1$ indicam predomínio favorável à condição com ou sem IA, respectivamente \cite{effectsizeRankBiserial}. O coeficiente não significa melhoria de 71,4\% na aprendizagem.
+
+Os resultados apontam uma tendência exploratória de desempenho maior com IA nos pares analisados. Entretanto, as provas diferem em conteúdo e momento de aplicação. A conversão em percentuais não iguala sua dificuldade nem controla a ordem das atividades. Assim, a diferença observada não pode ser atribuída exclusivamente ao ChatGPT e não demonstra retenção de conhecimento.
 
 \section{Desempenho por conteúdo e dificuldade}
 \label{sec:resultados-conteudo}
@@ -759,7 +805,53 @@ Quanto à validade externa, os achados se restringem à amostra selecionada de u
 
 \section{Síntese dos resultados}
 \label{sec:sintese-resultados}
-Em resposta à pergunta de pesquisa, identificou-se evidência de diferença de desempenho favorável à condição com ChatGPT em QuickSort, preservada após Holm e nas verificações de sensibilidade. Em ordenação geral, a comparação foi inconclusiva, sem comprovar equivalência. O Wilcoxon apontou uma tendência exploratória favorável à condição com IA, limitada pela comparação entre provas distintas. Os dados sustentam uma associação no desempenho observado em QuickSort, sem demonstrar ganho de aprendizagem efetiva nem diferença entre os efeitos dos dois instrumentos.
+Em QuickSort, os estudantes na condição com ChatGPT apresentaram desempenho superior, com evidência estatística mantida após o ajuste de Holm e as verificações de sensibilidade. Em ordenação geral, os dados não forneceram evidência suficiente para afirmar diferença entre as condições, o que também não demonstra que sejam equivalentes. Assim, a resposta à pergunta de pesquisa depende do instrumento considerado: houve evidência de diferença em QuickSort, enquanto a comparação em ordenação geral permaneceu inconclusiva.
+
+O Quadro~\ref{qua:interpretacao-mann-whitney} resume a interpretação do Mann--Whitney, que compara estudantes distintos nas condições com e sem IA dentro de cada questionário.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Interpretação dos resultados do Mann--Whitney por questionário}
+    \label{qua:interpretacao-mann-whitney}
+    {\small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Aspecto} & \textbf{Ordenação geral} & \textbf{QuickSort} \\
+        \hline
+        Evidência de diferença & Insuficiente para rejeitar a hipótese de distribuições iguais. & Suficiente para rejeitar a hipótese de distribuições iguais, mesmo após Holm, na referência de 5\%. \\
+        \hline
+        Tendência das notas & Pequena predominância observada sem IA, com incerteza que abrange as duas direções. & Predominância acentuada de notas maiores com IA, com incerteza sobre sua magnitude. \\
+        \hline
+        Interpretação & Resultado inconclusivo; não demonstra equivalência entre as condições. & Associação favorável à condição com IA; não demonstra, por si só, efeito causal ou aprendizagem duradoura. \\
+        \hline
+    \end{tabularx}}
+    \fonteTCC{Elaboração própria, a partir da Tabela~\ref{tab:resultados-inferencia}. A direção e a magnitude são descritas pelo Delta de Cliff e seu intervalo de confiança.}
+\end{quadro}
+
+Na comparação de cada estudante com ele mesmo, o Wilcoxon indicou uma tendência favorável à condição com IA. Esse resultado acrescenta uma perspectiva individual às comparações por questionário, mas é exploratório: reúne provas distintas e não recebeu ajuste por múltiplos testes. Portanto, não separa a influência do ChatGPT das diferenças entre instrumentos e momentos de aplicação.
+
+O Quadro~\ref{qua:sintese-resultados} organiza visualmente esses achados, destacando o resultado e a ressalva de cada comparação.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Síntese dos resultados das comparações entre condições}
+    \label{qua:sintese-resultados}
+    {\small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Ordenação geral} & \textbf{QuickSort} & \textbf{Comparação pareada (Wilcoxon)} \\
+        \hline
+        Resultado inconclusivo. & Desempenho superior na condição com ChatGPT. & Tendência favorável à condição com IA. \\
+        \hline
+        Não houve evidência suficiente de diferença; isso não comprova equivalência. & Evidência mantida após o ajuste de Holm e nas verificações de sensibilidade. & Resultado exploratório entre provas distintas, sem ajuste por múltiplos testes. \\
+        \hline
+    \end{tabularx}}
+    \fonteTCC{Elaboração própria, com base nas análises apresentadas neste capítulo.}
+\end{quadro}
+
+Os resultados descrevem o desempenho durante as avaliações, com os recursos autorizados disponíveis. Não demonstram aprendizagem duradoura nem permitem atribuir as diferenças exclusivamente ao ChatGPT.
 
 
 \chapter{CONCLUSÕES}
