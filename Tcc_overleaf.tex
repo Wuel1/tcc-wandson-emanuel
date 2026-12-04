@@ -1,0 +1,871 @@
+% !TeX program = pdflatex
+% COMPILACAO NO OVERLEAF: Menu > Compiler > pdfLaTeX
+% Editar primeiro os dados em 'INFORMACOES DO TCC'.
+\documentclass[
+  12pt, openany, oneside, a4paper, english, brazil,
+  sumario=tradicional
+]{abntex2}
+
+% ========================== PACOTES ==========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{array,booktabs,tabularx}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage[alf]{abntex2cite}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% ========================== INFORMACOES DO TCC ==========================
+% Substitua aqui, UMA UNICA VEZ, e os dados mudarao em todo o documento.
+\newcommand{\nomeAutor}{WANDSON EMANUEL DOS SANTOS SILVA}
+\newcommand{\tituloTCC}{AVALIAÇÃO DO IMPACTO DO CHATGPT NA APRENDIZAGEM DE TÓPICOS DE ALGORITMOS E ESTRUTURA DE DADOS: ALGORITMOS DE ORDENAÇÃO}
+\newcommand{\nomeInstituicao}{UNIVERSIDADE FEDERAL RURAL DE PERNAMBUCO}
+\newcommand{\nomeUnidade}{UNIDADE ACADÊMICA DE BELO JARDIM}
+\newcommand{\nomeCurso}{CURSO DE ENGENHARIA DA COMPUTAÇÃO}
+\newcommand{\cidadeTCC}{Belo Jardim}
+\newcommand{\anoTCC}{2026}
+\newcommand{\nomeOrientador}{Prof. Dr. Waldemar Pires Ferreira Neto.}
+\newcommand{\nomeCoorientador}{Nome Completo do Coorientador}
+\newcommand{\dataAprovacao}{XX de mês de 20XX}
+
+\newcommand{\naturezaTrabalho}{Trabalho de Conclusão de Curso apresentado ao Curso de Engenharia da Computação da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim, como requisito parcial para obtenção do título de Bacharel em Engenharia da Computação.}
+
+\titulo{\tituloTCC}
+\autor{\nomeAutor}
+\local{\cidadeTCC}
+\data{\anoTCC}
+\instituicao{\nomeInstituicao}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\orientador{\nomeOrientador}
+\preambulo{\naturezaTrabalho}
+
+% ========================== FORMATACAO ==========================
+% ABNT: margens sup/esq 3 cm; inf/dir 2 cm.
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+\OnehalfSpacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+% Titulos primarios em maiusculas/negrito, iniciando em nova pagina.
+\renewcommand{\ABNTEXchapterfont}{\bfseries}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\normalfont\itshape}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+
+% Legendas: numero e titulo acima; Fonte: abaixo.
+\captionsetup{font=small, labelfont=bf, labelsep=endash, justification=centering}
+\newcommand{\fonteTCC}[1]{\vspace{0.15cm}\begin{center}\footnotesize\textbf{Fonte:} #1\end{center}}
+\newcommand{\caixanota}[1]{{\small\color{blue!65!black}\noindent\emph{#1}\par}}
+\newcommand{\linhabanca}{\rule{11cm}{0.45pt}}
+
+\hypersetup{
+  pdftitle={\tituloTCC},
+  pdfauthor={\nomeAutor},
+  pdfsubject={Trabalho de Conclusão de Curso - UFRPE},
+  colorlinks=false,
+  hidelinks,
+  pdfstartview=FitH
+}
+
+% Quadros com numeração e legenda próprias.
+\floatstyle{plaintop}
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\floatstyle{plain}
+
+\begin{document}
+\selectlanguage{brazil}
+\pretextual
+
+% ========================== 1. CAPA ==========================
+\begin{titlingpage}
+  \begin{center}
+    \includegraphics[height=3cm]{imagens/brasao-ufrpe.png}\\[0.75cm]
+    {\normalsize\nomeInstituicao\par}
+    {\normalsize\nomeUnidade\par}
+    {\normalsize\nomeCurso\par}
+    \vfill
+    {\normalsize\nomeAutor\par}
+    \vfill
+    {\normalsize\bfseries\MakeUppercase{\tituloTCC} \normalfont\par}
+    \vfill
+    {\normalsize\cidadeTCC\par}
+    {\normalsize\anoTCC\par}
+  \end{center}
+\end{titlingpage}
+
+% ========================== 2. FOLHA DE ROSTO ==========================
+\begin{titlingpage*}
+  \begin{center}
+    \nomeAutor\par
+    \vfill
+    \textbf{\MakeUppercase{\tituloTCC}} \par
+    \vspace{2.2cm}
+  \end{center}
+  \hspace*{0.43\textwidth}%
+  \begin{minipage}{0.57\textwidth}
+    \SingleSpacing\small
+    \naturezaTrabalho
+    \par\vspace{1cm}
+    \textbf{Orientador(a):} \nomeOrientador
+    % Descomente caso exista coorientador:
+    % \par\textbf{Coorientador(a):} \nomeCoorientador
+  \end{minipage}
+  \vfill
+  \begin{center}
+    \cidadeTCC\par\anoTCC
+  \end{center}
+\end{titlingpage*}
+
+% ========================== 3. FICHA CATALOGRAFICA ==========================
+\begin{titlingpage*}
+\vspace*{\fill}
+\begin{center}
+  \fbox{\begin{minipage}[c][8.4cm][c]{0.84\textwidth}
+    \centering\textbf{INSERIR AQUI A FICHA CATALOGRÁFICA}\\[0.5cm]
+    \small Gere a ficha no Sistema Integrado de Bibliotecas da UFRPE.\\
+    \url{http://www.sib.ufrpe.br/ficha-catalografica-gerador}\\[0.3cm]
+    Substitua este quadro pela imagem ou PDF da ficha final.
+  \end{minipage}}
+\end{center}
+\end{titlingpage*}
+
+% ========================== 4. FOLHA DE APROVACAO ==========================
+\begin{titlingpage*}
+\begin{center}
+  \nomeAutor\par
+  \vspace{2cm}
+  \textbf{\MakeUppercase{\tituloTCC}} \par
+\end{center}
+\vspace{1.8cm}
+\hfill\begin{minipage}{0.58\textwidth}
+  \SingleSpacing\small\naturezaTrabalho
+\end{minipage}
+\par\vspace{1.4cm}
+\noindent Aprovado(a) em: \dataAprovacao.
+\vspace{1.2cm}
+\begin{center}
+  \textbf{BANCA EXAMINADORA}\\[1.2cm]
+  \linhabanca\\
+  \nomeOrientador\ (Orientador)\\
+  Universidade Federal Rural de Pernambuco\\[1.1cm]
+  \linhabanca\\
+  Prof.(a) Dr.(a) Nome do(a) Examinador(a) Interno(a)\\
+  Universidade Federal Rural de Pernambuco\\[1.1cm]
+  \linhabanca\\
+  Prof.(a) Dr.(a) Nome do(a) Examinador(a) Externo(a)\\
+  Instituição do(a) Examinador(a)
+\end{center}
+\end{titlingpage*}
+
+% ========================== 5. DEDICATORIA (OPCIONAL) ==========================
+\begin{titlingpage*}
+\vspace*{\fill}
+\hfill\begin{minipage}{0.57\textwidth}
+  \itshape Dedico este trabalho a Deus, autor da minha vida e guia dos meus passos nos momentos mais difíceis. 
+  Aos meus pais, que investiram na minha educação desde o início e sempre me apoiaram em cada decisão. 
+  À minha noiva, pela força e motivação para concluir esta etapa. A vocês, todo o meu amor e gratidão. Obrigado, por tudo!
+\end{minipage}
+\end{titlingpage*}
+
+% ========================== 6. AGRADECIMENTOS (OPCIONAL) ==========================
+\begin{titlingpage*}
+\begin{center}\textbf{AGRADECIMENTOS}\end{center}
+\vspace{1cm}
+Agradeço a todas as pessoas que contribuíram para a realização deste trabalho. Este texto é apenas um exemplo e deve ser substituído pelo conteúdo definitivo.
+
+Agradeço também aos professores e colegas pelo conhecimento compartilhado, pelas discussões e pelas experiências vivenciadas ao longo do curso.
+\end{titlingpage*}
+
+% ========================== 7. EPIGRAFE (OPCIONAL) ==========================
+\begin{titlingpage*}
+\vspace*{\fill}
+\hfill\begin{minipage}{0.6\textwidth}
+ \begin{SingleSpace}
+  \small\itshape
+  ``Os livros não são feitos para que alguém acredite neles, mas para serem submetidos à investigação.''
+  % A chave eco1986 não consta em referencias.bib; conferir a fonte da citação.
+ \end{SingleSpace}
+\end{minipage}
+\end{titlingpage*}
+
+% ========================== 8. RESUMO ==========================
+\begin{resumo}[RESUMO]
+O uso de inteligência artificial generativa no ensino de Computação traz questões sobre sua contribuição para o desempenho e a aprendizagem dos estudantes. Este trabalho investigou a associação entre o uso do ChatGPT durante atividades de algoritmos de ordenação e o desempenho nas avaliações, comparando condições com e sem apoio da ferramenta. A pesquisa, quantitativa e comparativa, foi realizada no curso de Engenharia da Computação da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim. Foram analisadas as respostas de 15 estudantes a dois questionários objetivos, um sobre ordenação geral e outro sobre QuickSort, com alternância das condições entre os instrumentos. Na condição sem inteligência artificial, eram permitidas consultas a slides e à internet. A análise reuniu estatísticas descritivas, o teste de Mann--Whitney com ajuste de Holm, o Delta de Cliff e uma comparação pareada exploratória pelo teste de Wilcoxon. Em QuickSort, a média foi de 16,38 pontos com ChatGPT e 9,43 sem a ferramenta, na escala de 20 pontos. A diferença foi estatisticamente significativa após o ajuste de Holm, com valor-p de 0,019891, e o Delta de Cliff de 0,768 indicou predomínio de notas maiores com ChatGPT. Em ordenação geral, a comparação permaneceu inconclusiva, com valor-p ajustado de 0,799378. O Wilcoxon também apresentou resultado favorável à condição com a ferramenta, com valor-p de 0,020264, sem ajuste por múltiplos testes. Os resultados oferecem evidências favoráveis ao potencial do ChatGPT como apoio ao desempenho, especialmente em QuickSort. Entretanto, o tamanho da amostra, as diferenças entre os instrumentos e a ausência de avaliações posteriores comuns sem assistência limitam as conclusões. Os achados não permitem atribuir as diferenças exclusivamente à ferramenta nem afirmar maior compreensão, autonomia ou retenção do conhecimento, indicando a necessidade de estudos que acompanhem a aprendizagem ao longo do tempo.
+
+\vspace{\onelineskip}
+\noindent\textbf{Palavras-chave}: ChatGPT; inteligência artificial generativa; ensino de Computação; algoritmos de ordenação; desempenho acadêmico.
+\end{resumo}
+
+% ========================== 9. ABSTRACT ==========================
+\begin{resumo}[ABSTRACT]
+\begin{otherlanguage*}{english}
+The use of generative artificial intelligence in computing education raises questions about its contribution to student performance and learning. This study investigated the association between ChatGPT use during sorting algorithm activities and assessment performance, comparing conditions with and without the tool. This quantitative, comparative study was conducted in the Computer Engineering program at the Federal Rural University of Pernambuco, Belo Jardim Academic Unit, Brazil. Responses from 15 students to two multiple-choice questionnaires, one covering general sorting algorithms and the other focusing on QuickSort, were analyzed, with students alternating between conditions across the instruments. Slides and internet searches were allowed in the condition without artificial intelligence. The analysis included descriptive statistics, the Mann--Whitney test with Holm adjustment, Cliff's delta, and an exploratory paired comparison using the Wilcoxon signed-rank test. In QuickSort, the mean score was 16.38 with ChatGPT and 9.43 without the tool, on a 20-point scale. The difference was statistically significant after Holm adjustment, with a p-value of 0.019891, and Cliff's delta of 0.768 indicated a predominance of higher scores with ChatGPT. For general sorting algorithms, the comparison remained inconclusive, with an adjusted p-value of 0.799378. The Wilcoxon test also yielded a result favoring the condition with the tool, with a p-value of 0.020264, without adjustment for multiple testing. The results provide favorable evidence of ChatGPT's potential to support performance, particularly in QuickSort. However, the sample size, differences between the instruments, and the absence of common follow-up assessments without assistance limit the conclusions. The findings do not establish that the differences were exclusively attributable to the tool or demonstrate greater understanding, autonomy, or knowledge retention, indicating the need for studies that track learning over time.
+
+\vspace{\onelineskip}
+\noindent\textbf{Keywords}: ChatGPT; generative artificial intelligence; computing education; sorting algorithms; academic performance.
+\end{otherlanguage*}
+\end{resumo}
+
+% ========================== 10-13. LISTAS ==========================
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\begin{siglas}
+  \item[ABNT] Associação Brasileira de Normas Técnicas
+  \item[IA] Inteligência Artificial
+  \item[TCC] Trabalho de Conclusão de Curso
+  \item[UABJ] Unidade Acadêmica de Belo Jardim
+  \item[UFRPE] Universidade Federal Rural de Pernambuco
+\end{siglas}
+
+\begin{simbolos}
+  \item[$n$] Tamanho da amostra
+  \item[$O(n)$] Notação assintótica de complexidade
+  \item[$\delta$] Delta de Cliff
+\end{simbolos}
+
+% ========================== 14. SUMARIO AUTOMATICO ==========================
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ========================== TEXTO DO TCC ==========================
+\textual
+% Exibir somente o numero da pagina no alto a direita, sem cabecalho do capitulo.
+\pagestyle{simple}
+\aliaspagestyle{chapter}{simple}
+
+\chapter{INTRODUÇÃO}
+
+A evolução da Computação tem sido acompanhada por transformações nas tecnologias de hardware e software, que ampliaram as possibilidades de desenvolvimento e aplicação de sistemas computacionais. À medida que essas tecnologias se tornam mais presentes em diferentes atividades da sociedade, a formação de profissionais da área precisa contemplar tanto a utilização de ferramentas quanto a compreensão dos princípios que fundamentam seu funcionamento. Nesse sentido, as diretrizes curriculares \textit{Computer Science Curricula 2023} (CS2023) destacam uma formação orientada ao desenvolvimento de conhecimentos, habilidades e competências, entre as quais se encontram os fundamentos algorítmicos, o desenvolvimento de software e a resolução de problemas \cite{cs2023}.
+
+Entre os conhecimentos essenciais à formação em Computação, destacam-se os algoritmos e as estruturas de dados, que fornecem bases para representar informações, elaborar procedimentos e avaliar soluções computacionais. A escolha de uma estratégia algorítmica influencia aspectos como o tempo de execução e a utilização de recursos, exigindo que o profissional seja capaz de compreender não apenas como implementar uma solução, mas também por que ela é adequada a determinado problema. Conforme discutem \citeonline{cormen2022}, o projeto e a análise de algoritmos permitem comparar diferentes abordagens e compreender suas implicações para a eficiência dos programas.
+
+Nesse contexto, o estudo de algoritmos de ordenação constitui o recorte desta pesquisa no âmbito do ensino de Algoritmos e Estruturas de Dados. Esses algoritmos organizam elementos segundo um critério definido e oferecem oportunidades para observar diferentes estratégias de resolução de um mesmo problema, acompanhar etapas de execução e analisar características de eficiência. Métodos como Selection Sort, Insertion Sort, Bubble Sort, Merge Sort e QuickSort apresentam procedimentos distintos de comparação, movimentação e particionamento de elementos, o que torna seu estudo pertinente à compreensão do comportamento de algoritmos \cite{cormen2022}.
+
+Apesar de sua importância, aprender a programar envolve dificuldades relacionadas à compreensão de conceitos abstratos, à elaboração de estratégias de solução e à interpretação do comportamento dos programas. A revisão de \citeonline{robins2003} identifica desafios enfrentados por estudantes iniciantes, inclusive no desenvolvimento de soluções algorítmicas e na consolidação de conhecimentos de programação. Essas dificuldades ajudam a compreender a relevância de recursos didáticos capazes de oferecer explicações e apoio durante a resolução de atividades, sem dispensar o exercício do raciocínio próprio.
+
+Uma transformação recente nesse cenário foi a disponibilização pública do ChatGPT, pela OpenAI, em novembro de 2022 \cite{openai2022}. Baseada em modelos de linguagem de grande escala, a ferramenta permite interações por meio de linguagem natural e pode ser utilizada para esclarecer dúvidas, explicar conceitos, produzir exemplos e auxiliar na elaboração ou na análise de código. No ensino de programação, essas possibilidades ampliam as formas pelas quais estudantes podem buscar apoio durante as atividades, introduzindo novas questões sobre o papel da inteligência artificial generativa no processo educacional.
+
+A utilização de modelos de linguagem no ensino de programação tem sido investigada em atividades de geração de código, explicação de conceitos, depuração e tutoria. Em revisão sistemática de 25 estudos empíricos, \citeonline{haruto2025} identificam relatos de maior engajamento e de melhorias de desempenho em determinadas atividades de curto prazo. Entretanto, os autores também apontam preocupações relacionadas à dependência excessiva da ferramenta, à possibilidade de respostas incorretas e à integridade acadêmica, além de incertezas sobre o desenvolvimento e a retenção de habilidades em longo prazo. Esses resultados indicam que os possíveis benefícios do uso de inteligência artificial generativa não devem ser considerados de maneira isolada, mas à luz das características dos conteúdos, das atividades e das condições de utilização.
+
+Nesse cenário, torna-se pertinente investigar como o apoio de ferramentas de inteligência artificial generativa se relaciona com o desempenho dos estudantes em conteúdos específicos da formação em Computação. No caso dos algoritmos de ordenação, essa investigação envolve atividades que exigem acompanhar etapas de execução, comparar estratégias e analisar o comportamento dos algoritmos. É nessa relação que se concentra o presente trabalho, ao examinar o desempenho dos estudantes em questionários realizados nas condições com e sem apoio do ChatGPT durante sua resolução.
+
+No contexto da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim (UFRPE/UABJ), pesquisas anteriores abordaram o uso do ChatGPT em outros conteúdos de Algoritmos e Estruturas de Dados: \citeonline{oliveira2026} investigou ArrayList e LinkedList, enquanto \citeonline{silva2026} examinou Heap e Tabelas Hash. Esses trabalhos situam o tema no contexto institucional. A presente pesquisa tem como recorte os algoritmos de ordenação.
+
+Além disso, é necessário distinguir o desempenho observado nas avaliações da aprendizagem entendida como desenvolvimento e retenção de conhecimentos ao longo do tempo. Uma pontuação mais elevada em determinada condição de uso da ferramenta não demonstra, por si só, que o estudante será capaz de resolver problemas posteriormente de forma independente. Assim, este estudo delimita sua análise às pontuações obtidas nos instrumentos sobre algoritmos de ordenação, considerando as condições com e sem apoio do ChatGPT durante os questionários e os limites do procedimento de coleta e análise dos dados.
+
+Diante desse contexto, formula-se a seguinte questão de pesquisa: \textbf{há diferença no desempenho dos estudantes nas avaliações sobre algoritmos de ordenação entre as condições com e sem apoio do ChatGPT?} Para isso, a investigação contempla dois instrumentos de avaliação: o primeiro relacionado a diferentes algoritmos de ordenação e o segundo concentrado no algoritmo QuickSort. A análise busca contribuir com evidências empíricas sobre a associação entre o uso da ferramenta e o desempenho dos estudantes no contexto analisado, sem pressupor que diferenças nas pontuações correspondam necessariamente a diferenças na aprendizagem de longo prazo.
+
+\section{Objetivos}
+\subsection{Objetivo geral}
+Investigar a associação entre o uso do ChatGPT durante atividades sobre algoritmos de ordenação e o desempenho dos estudantes nas avaliações correspondentes, comparando as condições com e sem apoio da ferramenta.
+\subsection{Objetivos específicos}
+\begin{itemize}[leftmargin=1.5cm]
+ \item caracterizar os instrumentos de avaliação e a composição da amostra analisada;
+ \item comparar o desempenho entre as condições com e sem apoio do ChatGPT, separadamente em cada instrumento;
+ \item descrever os padrões de acerto por questão, conteúdo e dificuldade estimada;
+ \item examinar a magnitude e a incerteza das diferenças observadas;
+ \item discutir os achados à luz da literatura e das limitações do estudo.
+\end{itemize}
+
+\section{Organização do trabalho}
+Este trabalho está organizado em cinco capítulos. O primeiro apresenta a contextualização, a questão de pesquisa e os objetivos. O segundo reúne a fundamentação teórica sobre algoritmos de ordenação e o uso do ChatGPT no ensino de programação, incluindo os trabalhos relacionados. O terceiro descreve o contexto da pesquisa, os instrumentos, os procedimentos de coleta e os métodos de análise dos dados. O quarto apresenta e discute os resultados, considerando as limitações da investigação. Por fim, o quinto expõe as conclusões e as possibilidades de trabalhos futuros.
+
+\chapter{FUNDAMENTAÇÃO TEÓRICA}
+
+Este capítulo apresenta os conceitos e os estudos que fundamentam a investigação sobre a utilização do ChatGPT em atividades de algoritmos de ordenação. Inicialmente, discute-se a importância dos algoritmos na formação em Computação e apresentam-se os princípios de funcionamento e as características dos métodos de ordenação abordados no contexto da pesquisa. Em seguida, são discutidas a inteligência artificial generativa e as possibilidades e limitações de seu uso no ensino de programação. Por fim, são examinados trabalhos relacionados, com ênfase nas evidências empíricas e na delimitação da presente investigação.
+
+\section{Algoritmos e estruturas de dados na formação em Computação}
+
+O estudo de algoritmos e estruturas de dados compõe os fundamentos da formação em Computação, pois permite compreender como problemas podem ser representados, decompostos e resolvidos por procedimentos sistemáticos. Nas diretrizes curriculares \textit{Computer Science Curricula 2023}, os fundamentos algorítmicos integram uma área de conhecimento que reúne o projeto e a análise de algoritmos, a compreensão de paradigmas de solução e a avaliação de características de eficiência \cite{cs2023}. Esses conhecimentos contribuem para a escolha de abordagens adequadas a diferentes situações, independentemente de uma linguagem de programação específica.
+
+Um algoritmo pode ser compreendido como uma sequência finita e bem definida de instruções destinada a resolver um problema computacional. Sua análise não se limita à verificação de que uma implementação produz a saída esperada: envolve também examinar os recursos necessários para executá-la e comparar alternativas de solução. Conforme \citeonline{cormen2022}, algoritmos distintos podem resolver um mesmo problema com custos computacionais diferentes, de modo que compreender essas diferenças é parte importante do desenvolvimento de soluções eficientes.
+
+Do ponto de vista educacional, dominar a sintaxe de uma linguagem não equivale a desenvolver a capacidade de formular algoritmos. \citeonline{robins2003}, em uma revisão sobre ensino e aprendizagem de programação, descrevem dificuldades enfrentadas por estudantes iniciantes na elaboração de programas, na compreensão de suas estruturas e na aplicação consistente de conhecimentos previamente estudados. Assim, atividades que solicitam a interpretação de estados intermediários, a identificação de operações e a comparação entre estratégias podem contribuir para exercitar habilidades que vão além da reprodução de código.
+
+\section{Algoritmos de ordenação}
+
+Algoritmos de ordenação têm como finalidade organizar elementos de uma coleção segundo uma relação de ordem definida, como a ordem crescente ou decrescente. Embora produzam um resultado semelhante, diferentes métodos utilizam estratégias distintas de comparação, troca, deslocamento e reorganização de elementos. Por essa razão, a ordenação constitui um contexto apropriado para estudar tanto o funcionamento de algoritmos quanto as diferenças entre suas características de execução \cite{cormen2022}.
+
+A complexidade temporal descreve o crescimento do custo das operações em função do tamanho da entrada, representado por $n$. A notação $O(\cdot)$ expressa um limite superior assintótico; o melhor e o pior caso correspondem aos custos mínimo e máximo entre entradas de mesmo tamanho \cite{cormen2022,cs2023}.
+
+Também se consideram o espaço auxiliar, isto é, a memória adicional à entrada, incluindo a pilha de chamadas recursivas, e a estabilidade, que consiste em preservar a ordem relativa de elementos com chaves iguais. Uma ordenação \textit{in-place} reorganiza os elementos na própria estrutura, sem exigir outra coleção de tamanho proporcional à entrada. Essas propriedades dependem da implementação adotada \cite{cormen2022}.
+
+\subsection{Algoritmos básicos}
+
+No \textit{Bubble Sort}, o procedimento usual consiste em percorrer a sequência, comparar elementos adjacentes e efetuar trocas quando eles estão fora da ordem desejada. A repetição das passagens desloca progressivamente os elementos para suas posições finais. Assim como outros métodos elementares, sua execução pode envolver um número quadrático de comparações e trocas. Em implementações que interrompem a execução quando não ocorre nenhuma troca, uma entrada já ordenada pode ser reconhecida com menos trabalho.
+
+A Figura~\ref{fig:bubble-sort} apresenta o vetor ao final de cada passagem. Na versão ilustrada, a região percorrida diminui à medida que os maiores elementos alcançam suas posições finais.
+
+\begin{figure}[H]
+    \centering
+    \caption{Passagens do Bubble Sort sobre um vetor}
+    \label{fig:bubble-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/bubble_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+O \textit{Selection Sort} organiza os elementos por meio de seleções sucessivas. Em sua forma usual, a cada iteração identifica-se o menor elemento da parte ainda não ordenada e realiza-se sua colocação na posição correspondente da sequência. Como esse procedimento exige percorrer repetidamente a porção restante da coleção, o número de comparações cresce quadraticamente em função do tamanho da entrada \cite{cormen2022}.
+
+A Figura~\ref{fig:selection-sort} apresenta o estado do vetor após cada seleção, destacando a porção já ordenada. Na última etapa, o elemento selecionado já ocupa a posição adequada e não é necessária uma troca.
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapas de ordenação de um vetor com Selection Sort}
+    \label{fig:selection-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/selection_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+O \textit{Insertion Sort}, por sua vez, constrói gradualmente uma parte ordenada da sequência. A cada etapa, um novo elemento é inserido na posição adequada entre aqueles já processados, com o deslocamento dos elementos necessários. Esse método apresenta comportamento particularmente favorável quando a entrada já se encontra ordenada ou próxima da ordenação, mas pode demandar um número quadrático de operações em situações menos favoráveis \cite{cormen2022}.
+
+A Figura~\ref{fig:insertion-sort} mostra o vetor após a inserção de cada chave na porção ordenada, cujo tamanho aumenta a cada etapa.
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapas de ordenação de um vetor com Insertion Sort}
+    \label{fig:insertion-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/insertion_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+Nas implementações usuais com vetores, esses métodos utilizam espaço auxiliar constante. O Insertion Sort preserva a estabilidade quando desloca apenas elementos estritamente maiores que o elemento inserido; o Bubble Sort também a preserva quando não troca elementos de chaves iguais. Já o Selection Sort com troca direta do menor elemento pode alterar a ordem relativa de chaves iguais e, nessa forma, não é estável \cite{cormen2022}.
+
+\subsection{Merge Sort}
+
+O \textit{Merge Sort} utiliza a estratégia de divisão e conquista. O problema original é dividido em subproblemas menores, que são ordenados e posteriormente combinados por meio de uma etapa de intercalação. Na implementação convencional baseada em vetores, a intercalação percorre as subsequências ordenadas para produzir uma sequência resultante também ordenada \cite{cormen2022}.
+
+A divisão recorrente da entrada e o trabalho linear das etapas de intercalação resultam em complexidade temporal da ordem de $O(n\log n)$, inclusive no pior caso, para o algoritmo convencional. Essa propriedade o diferencia dos métodos elementares apresentados anteriormente. Em contrapartida, sua implementação usual com vetores emprega memória auxiliar para a intercalação, com espaço auxiliar da ordem de $O(n)$. A intercalação também preserva a estabilidade quando, diante de chaves iguais, seleciona primeiro o elemento da subsequência à esquerda \cite{cormen2022}.
+
+A Figura~\ref{fig:merge-sort} representa a divisão do vetor em subsequências e sua posterior intercalação, até a obtenção da sequência ordenada.
+
+\begin{figure}[H]
+    \centering
+    \caption{Divisão e intercalação no Merge Sort}
+    \label{fig:merge-sort}
+    \includegraphics[width=0.90\textwidth]{imagens/merge_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+\subsection{QuickSort}
+
+O \textit{QuickSort} também se baseia em divisão e conquista, mas adota um procedimento distinto do Merge Sort. Seu funcionamento parte da escolha de um elemento denominado \textit{pivô}, utilizado para particionar a coleção em regiões de acordo com sua relação de ordem com esse elemento. Após o particionamento, o mesmo procedimento é aplicado recursivamente às regiões resultantes, até que a sequência esteja ordenada \cite{cormen2022}.
+
+O desempenho do QuickSort depende da maneira como as partições são formadas. Quando elas apresentam tamanhos relativamente equilibrados, o tempo de execução é da ordem de $O(n\log n)$. Entretanto, determinadas escolhas de pivô e distribuições de dados podem produzir partições muito desequilibradas, conduzindo à complexidade $O(n^2)$ no pior caso. Esse contraste evidencia por que a análise do QuickSort envolve compreender o processo de particionamento e não apenas memorizar sua implementação \cite{cormen2022}.
+
+No particionamento de Lomuto com o último elemento como pivô, percorre-se o subvetor e reorganizam-se seus elementos conforme a comparação com o pivô. Ao final, o pivô é colocado entre as duas regiões e sua posição é retornada. As chamadas recursivas processam as regiões à esquerda e à direita dessa posição, encerrando-se quando o subvetor possui menos de dois elementos. A escolha aleatória do pivô pode reduzir a dependência em relação à ordem inicial, sem eliminar a possibilidade de pior caso quadrático \cite{cormen2022}.
+
+O particionamento tradicional é realizado \textit{in-place}, mas suas trocas não asseguram a estabilidade. Além disso, o espaço da pilha recursiva depende da profundidade das chamadas: na implementação recursiva direta, é da ordem de $O(\log n)$ com partições equilibradas e pode atingir $O(n)$ no pior caso. Assim, realizar o particionamento na própria estrutura não significa que toda a execução utilize espaço auxiliar constante \cite{cormen2022}.
+
+A Figura~\ref{fig:quick-sort} ilustra conceitualmente a separação dos elementos em relação a pivôs sucessivos e a composição do resultado ordenado. O símbolo $\emptyset$ representa uma partição vazia. A ordem dos elementos dentro das partições é esquemática e não representa os estados intermediários produzidos pelas trocas do particionamento de Lomuto.
+
+\begin{figure}[H]
+    \centering
+    \caption{Representação conceitual das partições do QuickSort}
+    \label{fig:quick-sort}
+    \includegraphics[width=0.95\textwidth]{imagens/quick_sort.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+\subsection{Comparação entre os métodos de ordenação}
+
+A Tabela~\ref{tab:complexidade_ordenacao} resume os limites assintóticos de tempo para o melhor e o pior caso dos algoritmos discutidos. Os valores se referem às implementações convencionais e não a medidas empíricas obtidas com os estudantes desta pesquisa.
+
+\begin{table}[H]
+    \centering
+    \caption{Complexidade temporal de algoritmos de ordenação no melhor e no pior caso}
+    \label{tab:complexidade_ordenacao}
+    \begin{tabular}{lcc}
+        \hline
+        Algoritmo & Melhor caso & Pior caso \\
+        \hline
+        Bubble Sort & $O(n)$ & $O(n^2)$ \\
+        Selection Sort & $O(n^2)$ & $O(n^2)$ \\
+        Insertion Sort & $O(n)$ & $O(n^2)$ \\
+        Merge Sort & $O(n\log n)$ & $O(n\log n)$ \\
+        QuickSort & $O(n\log n)$ & $O(n^2)$ \\
+        \hline
+    \end{tabular}
+
+    \fonteTCC{Elaboração própria com base em \citeonline{cormen2022}.}
+\end{table}
+
+O melhor caso linear do Bubble Sort pressupõe a verificação de que nenhuma troca ocorreu durante uma passagem, permitindo encerrar a execução. No Merge Sort, considera-se a versão convencional com intercalação em todos os níveis; no QuickSort, o melhor caso corresponde a partições equilibradas. Essas condições delimitam as versões representadas na tabela.
+
+A Figura~\ref{fig:comparacao-complexidades} complementa a tabela ao ilustrar o crescimento de funções representativas das ordens linear, linearítmica e quadrática. O eixo vertical utiliza escala logarítmica. A representação auxilia a comparação das taxas de crescimento e não corresponde a tempos de execução medidos nem às pontuações dos estudantes.
+
+\begin{figure}[H]
+    \centering
+    \caption{Comparação ilustrativa do crescimento de funções linear, linearítmica e quadrática}
+    \label{fig:comparacao-complexidades}
+    \includegraphics[width=0.95\textwidth]{imagens/grafico_complexidade_ordenacao_estilo_academico.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+\section{ChatGPT no ensino de programação}
+
+O ChatGPT é uma ferramenta de inteligência artificial generativa baseada em modelos de linguagem de grande escala, ou \textit{Large Language Models} (LLMs), capaz de produzir textos e códigos em resposta a instruções do usuário. No ensino de programação, pode apoiar a explicação de conceitos, a geração de exemplos e a depuração de programas, embora apresente limitações relacionadas à precisão das respostas e à dependência de seu uso \cite{haruto2025}.
+
+\subsection{Possibilidades de apoio à aprendizagem}
+
+O uso de modelos de linguagem no ensino de programação abrange atividades de tutoria, geração de exercícios, explicação de conceitos e auxílio à depuração de programas. Em revisão sistemática de 25 estudos empíricos publicados entre 2022 e 2025, \citeonline{haruto2025} identificam a tutoria e a explicação conceitual entre os usos mais frequentes dessas ferramentas. Os estudos examinados apresentam relatos de maior engajamento e melhoria de desempenho em determinadas situações, sobretudo em intervenções de curta duração.
+
+Uma característica relevante dessas ferramentas é a possibilidade de estabelecer interações sucessivas: o estudante pode solicitar outra explicação, apresentar um erro ou pedir um exemplo para determinado conceito. No contexto dos algoritmos de ordenação, tais interações podem envolver o acompanhamento de etapas de execução, a interpretação de operações de comparação e a discussão de estratégias alternativas. Essas possibilidades de interação permitem discutir o apoio da ferramenta em relação às operações e aos conceitos exigidos em cada atividade.
+
+\subsection{Limitações e avaliação do desempenho}
+
+A literatura também descreve desafios relacionados à dependência excessiva das respostas geradas, à integridade acadêmica e à presença de orientações tecnicamente inadequadas. \citeonline{haruto2025} observam que, embora parte dos estudos identifique benefícios de curto prazo, as evidências sobre desenvolvimento de habilidades em longo prazo permanecem limitadas. \citeonline{rahman2023} também destacam a necessidade de estratégias que reduzam riscos associados ao uso da ferramenta na educação.
+
+Para interpretar esses resultados, é importante diferenciar a conclusão de uma atividade com auxílio disponível da capacidade de resolver problemas sem esse auxílio. A pontuação obtida em um questionário descreve o desempenho observado naquele instrumento e sob determinadas condições de aplicação. Não constitui, isoladamente, medida de retenção futura de conhecimentos, transferência de aprendizagem para novos contextos ou autonomia na resolução de problemas. Essa distinção orienta a presente pesquisa, que compara pontuações em questionários realizados com diferentes condições de apoio durante sua resolução.
+
+\section{Trabalhos relacionados}
+
+A revisão sistemática de \citeonline{haruto2025} contextualiza diferentes aplicações de modelos de linguagem no ensino de programação. Para aproximar essa discussão do ensino de Algoritmos e Estruturas de Dados, também são relevantes investigações empíricas sobre conteúdos específicos, cujos instrumentos e condições de aplicação permitem delimitar o alcance dos resultados.
+
+O manuscrito \textit{Evaluating the Impact of ChatGPT on Learning Data Structures and Algorithms: An Experiment with Undergrad Students} descreve um experimento envolvendo atividades sobre árvores binárias de busca e árvores AVL. O estudo comparou condições de disponibilidade do ChatGPT durante atividades práticas e examinou questionários, notas de avaliação e similaridade de código. Os autores relatam não ter identificado diferenças estatisticamente significativas nas comparações de desempenho examinadas \cite{experimentoArvores}. Esse achado se restringe às condições e medidas do experimento e não demonstra equivalência entre as condições. A versão consultada encontra-se anonimizada, sem autoria e data de publicação identificadas.
+
+No âmbito da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim, \citeonline[p.~21--27]{oliveira2026} investigou atividades relativas a \textit{ArrayList} e \textit{LinkedList}, com alternância das condições com e sem auxílio do ChatGPT. O trabalho relata pontuações superiores na condição com apoio da ferramenta e diferença estatisticamente significativa na comparação agregada apresentada. A própria autora ressalta as limitações de uma amostra de uma única turma e da avaliação restrita a esses conteúdos.
+
+Em outro estudo da mesma instituição, \citeonline[p.~30--32]{silva2026} examinou os conteúdos de \textit{Heap} e Tabelas Hash em condições alternadas de utilização do ChatGPT. Na comparação agregada reportada, o trabalho não identificou diferença estatisticamente significativa entre as condições e estimou um tamanho de efeito próximo de zero. Esse resultado não comprova ausência de efeito em outros contextos, especialmente diante das limitações da amostra e dos instrumentos utilizados.
+
+Os estudos relacionados abordam outros conteúdos de Algoritmos e Estruturas de Dados, enquanto a presente pesquisa examina algoritmos de ordenação. As diferenças de participantes, instrumentos e procedimentos delimitam o alcance de cada estudo e impedem a transferência direta de seus resultados para esta investigação.
+
+\section{Síntese do referencial teórico}
+
+Os fundamentos apresentados evidenciam que o estudo de algoritmos de ordenação envolve compreender procedimentos, acompanhar etapas de execução e analisar características de eficiência. Ao mesmo tempo, a literatura sobre inteligência artificial generativa indica que o ChatGPT pode oferecer explicações e suporte durante atividades de programação, com possibilidades e limitações que precisam ser examinadas em contextos educacionais específicos.
+
+Com base nesse referencial, a presente pesquisa examina o desempenho dos estudantes em dois instrumentos referentes a algoritmos de ordenação: o primeiro relacionado a diferentes algoritmos de ordenação e o segundo concentrado no algoritmo QuickSort. A comparação das condições com e sem apoio do ChatGPT será apresentada nos capítulos seguintes, de acordo com os procedimentos metodológicos adotados e as limitações dos dados disponíveis.
+
+\chapter{METODOLOGIA}
+\label{cap:metodologia}
+Este capítulo descreve os procedimentos metodológicos da pesquisa. Inicialmente, apresentam-se a caracterização da investigação, o contexto, os participantes, a composição da amostra e a organização das condições de uso do ChatGPT. Em seguida, são descritos os procedimentos de aplicação e os instrumentos de avaliação, com seus critérios de pontuação. Na sequência, detalham-se os procedimentos de análise dos dados. O capítulo se encerra com uma síntese dos procedimentos adotados.
+
+O processamento e a análise dos dados foram realizados em Python. O código utilizado está disponível para consulta no endereço indicado no Apêndice~\ref{ap:codigo-analise}.
+
+\section{Caracterização da Pesquisa}
+A pesquisa é empírica, quantitativa e comparativa. Examina a associação entre o uso do ChatGPT e o desempenho em questionários de ordenação geral e QuickSort, medido pelo número de acertos. Foram consideradas as seguintes hipóteses nulas:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{$H_{0,1}$:} as distribuições das pontuações em ordenação geral são iguais entre as condições com e sem apoio do ChatGPT.
+    \item \textbf{$H_{0,2}$:} as distribuições das pontuações em QuickSort são iguais entre as condições com e sem apoio do ChatGPT.
+    \item \textbf{$H_{0,3}$:} não há diferença sistemática entre os percentuais de acertos dos estudantes com e sem ChatGPT.
+\end{itemize}
+
+As hipóteses $H_{0,1}$ e $H_{0,2}$ examinam, respectivamente, ordenação geral e QuickSort. Ambas foram avaliadas pelo teste U de Mann--Whitney bilateral, pois cada questionário compara notas de estudantes distintos nas condições com e sem IA. O teste utiliza a ordenação das notas para examinar a igualdade das distribuições, sem ser interpretado automaticamente como teste de médias ou medianas \cite{scipyMannWhitney}.
+
+A hipótese $H_{0,3}$ foi avaliada pelo teste de Wilcoxon de postos sinalizados bilateral, em análise exploratória. O teste utiliza os sinais e os postos das diferenças percentuais de um mesmo participante. Sob o pressuposto de simetria das diferenças em torno de um centro, examina se há deslocamento em relação a zero \cite{scipyWilcoxon}.
+
+Em outras palavras, compara-se o percentual de acertos de cada estudante na avaliação com ChatGPT com seu percentual na avaliação sem ChatGPT. O teste considera tanto qual percentual foi maior quanto a ordem de tamanho das diferenças, buscando identificar uma tendência a favor de uma das condições. Como as avaliações têm conteúdos diferentes, essa comparação, por si só, não permite atribuir uma eventual diferença ao uso do ChatGPT. A conversão em percentuais coloca as notas na mesma unidade, mas não torna as provas igualmente difíceis.
+
+As alternativas são bilaterais: distribuições diferentes para $H_{1,1}$ e $H_{1,2}$ e diferença sistemática entre os percentuais de acertos dos estudantes com e sem ChatGPT para $H_{1,3}$. Na comparação pareada, uma diferença sistemática corresponde a uma tendência de os percentuais serem maiores em uma das condições, considerando os resultados de cada estudante. A não rejeição de uma hipótese nula não comprova equivalência. Os procedimentos de cálculo e seus pressupostos são detalhados na Seção~\ref{sec:analise-dados}. O estudo avalia desempenho durante os questionários, sem medida específica de retenção ou domínio posterior sem assistência.
+
+\section{Contexto, Participantes e Organização das Condições}
+\label{sec:desenho-aplicacao}
+\label{sec:preparacao-amostra}
+O estudo foi realizado com a turma da disciplina de Algoritmos e Estruturas de Dados do período letivo de 2026.2, do curso de Engenharia da Computação da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Belo Jardim. Os estudantes cursavam o 3º ou o 4º período da graduação. O recorte temático contempla atividades relacionadas a algoritmos de ordenação e uma atividade específica de QuickSort.
+
+Os estudantes foram distribuídos em dois grupos por sorteio, com alternância das condições de uso do ChatGPT entre os questionários. Um grupo respondeu ao questionário de ordenação geral com apoio do ChatGPT e ao de QuickSort sem esse apoio; o outro realizou a sequência inversa.
+
+Os questionários foram aplicados por meio do Google Forms, e as respostas foram exportadas para planilhas para organização e análise. Inicialmente, os registros foram separados por questionário e pela condição declarada de uso do ChatGPT. Em seguida, foram vinculadas as respostas de um mesmo estudante nas duas avaliações, permitindo identificar sua participação e a alternância entre as condições com e sem apoio da ferramenta.
+
+A amostra analítica foi composta pelos participantes com respostas nos dois questionários e alternância declarada entre as condições. Registros sem correspondência entre os instrumentos ou sem essa alternância ficaram fora do recorte analítico, mantendo-se os arquivos originais preservados. A base resultante foi utilizada nas comparações por questionário e na análise pareada exploratória. A composição final da amostra é apresentada no capítulo de resultados.
+
+\subsection{Supervisão docente e condições de utilização do ChatGPT}
+A condição com ChatGPT permitia o acesso à ferramenta durante a resolução do questionário, conforme esclarecimento do pesquisador. Na condição sem IA, eram permitidos os slides das aulas e consultas à internet, com proibição do uso do ChatGPT e de outros modelos de linguagem de grande escala. Assim, a comparação envolve o apoio adicional de IA em relação a uma condição que também dispunha de materiais de consulta.
+
+A aplicação dos questionários contou com supervisão docente para acompanhar o cumprimento das condições de uso do ChatGPT e dos demais recursos de consulta autorizados.
+
+Como o acesso ao ChatGPT era permitido durante o próprio questionário, as notas representam desempenho com os recursos autorizados disponíveis naquele momento. Não constituem uma avaliação posterior sem assistência para todos os participantes.
+
+\section{Instrumentos e Critérios de Pontuação}
+Conforme apresentado nas seções anteriores, foram utilizados dois questionários de questões objetivas. Para sua elaboração, foram consultados bancos públicos de questões e materiais didáticos disponíveis em plataformas educacionais\footnote{GeeksforGeeks, Sanfoundry, Examveda e Qconcursos.}. Os itens foram selecionados e adaptados de acordo com os conteúdos abordados na disciplina, contemplando conceitos, funcionamento e aplicação dos algoritmos investigados.
+
+Na seleção e adaptação dos itens, buscou-se equilibrar a presença de questões de dificuldade estimada fácil, média e difícil, contemplando diferentes níveis de exigência, sem pressupor equivalência de dificuldade entre os instrumentos. Os formulários utilizados serão apresentados nos apêndices deste trabalho.
+
+O primeiro questionário contém 24 questões sobre ordenação geral, sendo 12 teóricas e 12 de aplicação, com escala de zero a 24 pontos. Abrange Selection Sort, Insertion Sort, Bubble Sort e Merge Sort, além de conceitos gerais e comparação entre algoritmos. O segundo contém 20 questões sobre QuickSort, sendo 10 teóricas e 10 de aplicação, com escala de zero a 20 pontos.
+
+As questões teóricas abordam conceitos e propriedades dos algoritmos. As de aplicação envolvem escolha de algoritmo para um cenário, interpretação ou preenchimento de código, identificação de erros e acompanhamento da execução sobre vetores. Todas são objetivas, sem exigir a entrega de um programa completo.
+
+Em ambos os instrumentos, cada questão vale um ponto, e a pontuação corresponde à soma dos acertos, conforme o respectivo gabarito. O campo de declaração da condição de uso de IA não integra a nota.
+
+\section{Procedimentos de Análise dos Dados}
+\label{sec:analise-dados}
+O fluxo de análise compreendeu a preparação e a conferência da base, a descrição das pontuações e as comparações inferenciais por instrumento. Em seguida, estimaram-se a magnitude das diferenças e sua incerteza, e acrescentou-se uma análise exploratória pareada com percentuais de acertos. Os procedimentos são detalhados a seguir, e os resultados são apresentados no capítulo seguinte.
+
+\subsection{Análise descritiva}
+Para cada instrumento e condição, são calculados número de observações válidas, ausências, média, mediana, desvio padrão amostral, quartis, mínimo e máximo. Histogramas e diagramas de caixa complementam a descrição da distribuição das notas. Valores destacados nos diagramas de caixa não são excluídos automaticamente.
+
+As diferenças de média e mediana são expressas na direção com IA menos sem IA. As comparações principais são realizadas separadamente em cada instrumento, preservando suas escalas de 24 e 20 pontos. Não se reúnem as notas brutas dos dois questionários em uma única comparação.
+
+\subsection{Comparação inferencial entre condições}
+As hipóteses $H_{0,1}$ e $H_{0,2}$ foram avaliadas pelo teste U de Mann--Whitney bilateral, separadamente em cada questionário. O teste foi escolhido porque compara grupos de estudantes distintos nas condições com e sem IA, utilizando a ordem das notas, sem exigir distribuição normal. Ele examina a igualdade das distribuições e não deve ser interpretado automaticamente como teste de médias ou medianas \cite{scipyMannWhitney}.
+
+No cálculo, as notas são ordenadas da menor para a maior e recebem posições, chamadas postos. Notas iguais recebem a média das posições que ocupariam. A estatística U resume a predominância de notas de uma condição sobre as da outra, atribuindo metade do peso aos empates. Em termos práticos, verifica-se se a ordenação das notas entre os grupos fornece evidência contra a hipótese de distribuições iguais.
+
+Para calcular o valor-p, manteve-se o conjunto de notas e variou-se apenas quais notas pertenciam a cada condição, preservando o tamanho dos grupos. Foram examinadas todas as divisões possíveis, procedimento chamado permutação exaustiva. Em cada divisão, recalculou-se a estatística U. Essa comparação permite avaliar quão incomum é o resultado observado caso as condições tenham distribuições iguais. Como o teste é bilateral, consideram-se diferenças nos dois sentidos: calcula-se o dobro da menor proporção de resultados tão extremos quanto o observado, incluindo a igualdade, com valor máximo de um \cite{scipyPermutacao}. O procedimento mantém o tratamento das notas empatadas e não depende de simulação aleatória.
+
+A validade desse cálculo exige independência entre estudantes e que, sob a hipótese nula, a troca das notas entre as condições seja compatível com o desenho do estudo. A identificação dos participantes e o relato de sorteio dos grupos, isoladamente, não comprovam esses pressupostos.
+
+Além dos valores-p individuais, foi aplicado o ajuste de Holm às comparações de ordenação geral e QuickSort. Quando vários testes são realizados, aumenta a possibilidade de apontar uma diferença por acaso. O ajuste de Holm controla esse risco para o conjunto de hipóteses considerado. Para isso, ordena os valores-p do menor para o maior e os corrige conforme a quantidade de comparações, aplicando uma correção mais rigorosa ao menor valor-p \cite{rAjusteP}. Trata-se de um ajuste dos testes já realizados, sem modificar as notas ou as estatísticas U. Seu alcance, neste estudo, limita-se às duas comparações por questionário; o Wilcoxon exploratório não integra esse ajuste.
+
+São apresentados os valores-p individuais e ajustados. Não se apresenta um nível de significância como previamente fixado, pois sua definição antes da coleta não está documentada. Os cálculos foram implementados em Python, com apoio da documentação técnica citada.
+
+As comparações por questionário preservam a escala de cada prova. Como os mesmos estudantes participaram dos dois instrumentos, os testes não são tratados como réplicas independentes. A análise também não controla efeitos de sequência ou da atividade anterior, o que limita a atribuição de diferenças exclusivamente ao ChatGPT. A comparação pareada exploratória pelo Wilcoxon é descrita na subseção específica.
+
+\subsection{Magnitude da diferença e incerteza}
+Além do valor-p, foi calculado o Delta de Cliff para descrever a direção e a magnitude da predominância das notas entre as condições. Cada nota com IA é comparada a cada nota sem IA do mesmo questionário. Conta-se quantas comparações favorecem cada condição; a diferença entre essas contagens é dividida pelo total de comparações. Notas iguais contribuem com zero.
+
+O Delta varia de $-1$ a $1$. Valores positivos indicam predominância de notas maiores com IA; negativos, sem IA. Quanto mais próximo de zero, menor o desequilíbrio entre as comparações favoráveis a cada condição. O coeficiente não representa percentual de melhoria da aprendizagem, e um valor próximo de zero não comprova que as distribuições sejam iguais.
+
+Para expressar a incerteza dessa estimativa, calculou-se um intervalo de confiança aproximado de 95\% pelo método bootstrap percentil. O procedimento cria novas amostras a partir das notas de cada condição, permitindo que uma mesma nota seja selecionada mais de uma vez, e recalcula o Delta. Foram realizadas 20.000 reamostragens, com sementes registradas no código. As sementes são números que definem o ponto de partida dos sorteios computacionais, permitindo repetir a mesma sequência ao executar o mesmo procedimento com os mesmos dados e ambiente de cálculo.
+
+Os limites do intervalo são os percentis de 2,5\% e 97,5\%, que delimitam os 95\% centrais dos valores de Delta obtidos nas reamostragens. Cada intervalo foi calculado separadamente para um questionário, sem correção para interpretar os dois intervalos em conjunto. Por isso, o nível de 95\% se refere a cada intervalo individualmente. Como os grupos são pequenos, a precisão dessas estimativas é limitada; repetir os sorteios não substitui a participação de mais estudantes.
+
+\subsection{Análise exploratória pareada pelo teste de Wilcoxon}
+\label{sec:wilcoxon-pareado}
+O Wilcoxon bilateral foi utilizado para avaliar $H_{0,3}$, comparando os percentuais de acertos de cada estudante com e sem ChatGPT. A análise reutilizou a amostra selecionada. As notas foram divididas pelo máximo de cada prova, 24 em ordenação geral e 20 em QuickSort, e multiplicadas por 100. Para cada participante, calculou-se o percentual com IA menos o percentual sem IA. Valores positivos favorecem a condição com IA; negativos, a condição sem IA.
+
+O pareamento permite examinar a diferença dentro de cada estudante, em vez de comparar apenas grupos de pessoas distintas. Assim, características individuais que permanecem estáveis entre as aplicações são compartilhadas pelas duas medidas do par. Entretanto, o pareamento não controla mudanças entre as aplicações nem diferenças de conteúdo e dificuldade. Neste estudo, o Mann--Whitney examina as condições dentro de cada questionário, enquanto o Wilcoxon examina as diferenças individuais entre condições reunindo os dois instrumentos; portanto, os testes respondem a perguntas distintas.
+
+Para explicitar a comparação, a diferença do participante $i$ foi definida como
+\begin{equation}
+    d_i = P_{i,\mathrm{com\ IA}} - P_{i,\mathrm{sem\ IA}},
+\end{equation}
+em que $P$ representa o percentual de acertos no respectivo instrumento e $d_i$ é expresso em pontos percentuais. A hipótese nula indica ausência de diferença sistemática; a alternativa bilateral admite uma tendência em qualquer direção. Uma diferença isolada não basta para rejeitar a hipótese nula. O Wilcoxon é um teste não paramétrico para medidas pareadas e não exige normalidade das diferenças, mas sua interpretação depende dos pressupostos descritos a seguir \cite{scipyWilcoxon}.
+
+O teste ordena as diferenças pelo tamanho, sem considerar inicialmente o sinal, e atribui posições chamadas postos. Depois, compara as somas dos postos positivos e negativos: a menor soma corresponde à estatística W. Diferenças nulas ficam fora desse cálculo, e diferenças de mesmo tamanho recebem postos médios. Esse procedimento verifica se há evidência de uma tendência sistemática a favor de uma condição \cite{scipyWilcoxon}.
+
+O valor-p foi obtido examinando todas as combinações de sinais dos postos não nulos. Calculou-se a proporção de combinações com W menor ou igual ao observado, incluindo a igualdade. A enumeração considera os empates e fornece um valor-p exato sob o modelo de sinais adotado \cite{scipyPermutacao}. Esse modelo pressupõe independência entre estudantes e sinais positivos e negativos independentes e igualmente prováveis sob a hipótese nula. A interpretação como deslocamento em relação a zero pressupõe simetria das diferenças em torno de seu centro.
+
+A magnitude da tendência foi descrita pela correlação bisserial por postos pareada, que compara as somas dos postos positivos e negativos. O coeficiente varia de $-1$ a $1$: valores positivos favorecem a condição com IA; negativos, a condição sem IA. Ele não representa percentual de melhoria \cite{effectsizeRankBiserial}.
+
+Adotou-se 5\% como referência exploratória: um valor-p inferior a 0,05 foi considerado evidência contra a hipótese de ausência de diferença sistemática, sob os pressupostos do teste. Essa referência não é apresentada como uma escolha feita antes da coleta, pois não há registro dessa definição prévia.
+
+O ajuste por múltiplos testes, também chamado ajuste de multiplicidade, considera que uma pesquisa pode testar várias hipóteses. Mesmo quando não há diferença sistemática, a variação dos dados pode produzir um resultado abaixo de 0,05. Ao realizar mais testes, criam-se mais oportunidades de encontrar ao menos um resultado desse tipo. O ajuste de Holm considera esse conjunto de testes para controlar o risco de rejeitar indevidamente ao menos uma hipótese nula verdadeira \cite{rAjusteP}. Neste trabalho, ele foi aplicado somente às duas comparações por questionário: ordenação geral e QuickSort. O Wilcoxon foi apresentado separadamente, sem essa correção. Por isso, seu valor-p é chamado nominal ou não ajustado: ele foi comparado diretamente com 0,05, sem considerar os demais testes nessa decisão. Assim, a proteção oferecida pelo ajuste de Holm às duas comparações não se estende ao conjunto que inclui o Wilcoxon, e seu resultado deve ser interpretado como exploratório.
+
+A não rejeição da hipótese nula também exige cuidado: não encontrar evidência suficiente de diferença não demonstra que as condições sejam equivalentes. Além disso, converter notas em percentuais coloca os resultados na mesma unidade, mas não iguala a dificuldade ou o conteúdo das provas. Diferenças entre os momentos de aplicação e a ordem das condições também podem contribuir para o desempenho observado.
+
+A classificação exploratória decorre dessas escolhas e limitações desta aplicação, e não de uma restrição do teste a análises complementares. A utilização do Wilcoxon como análise principal depende da pergunta de pesquisa, da comparabilidade das medidas pareadas e da adequação de seus pressupostos. Neste estudo, seu resultado informa a comparação entre as condições nos pares construídos, sem separar a contribuição do ChatGPT da contribuição dos instrumentos e dos momentos de aplicação.
+
+
+\section{Síntese da metodologia}
+A pesquisa comparou o desempenho em questões teóricas e de aplicação sobre ordenação geral e QuickSort, realizadas com e sem apoio do ChatGPT. Os questionários foram aplicados pelo Google Forms, sob supervisão docente, e as respostas foram organizadas por instrumento e condição. A amostra analítica foi composta a partir do vínculo entre as avaliações de um mesmo estudante e da alternância declarada no uso da ferramenta. Cada questão correta recebeu um ponto, conforme o gabarito.
+
+O processamento em Python reuniu estatísticas descritivas, gráficos e comparações por questionário pelo Mann--Whitney, com ajuste de Holm. O Delta de Cliff e os intervalos bootstrap descreveram a magnitude das diferenças e sua incerteza. Como complemento exploratório, o Wilcoxon comparou os percentuais de acertos pareados. Os resultados são apresentados no capítulo seguinte.
+
+A Figura~\ref{fig:fluxograma-metodologia} apresenta o fluxo desde o planejamento e a alocação dos participantes nos grupos até as análises estatísticas, passando pela aplicação dos questionários, organização das respostas, seleção da amostra e análise descritiva. O fluxograma distingue as comparações por questionário da análise pareada por participante.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Fluxo de planejamento, aplicação dos questionários, preparação dos dados e análises estatísticas}
+    \label{fig:fluxograma-metodologia}
+    \includegraphics[width=0.90\textwidth,height=0.68\textheight,keepaspectratio]{imagens/Fluxograma do Processo Estatístico.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial.}
+\end{figure}
+
+\chapter{RESULTADOS E DISCUSSÕES}
+\label{cap:resultados}
+
+Este capítulo apresenta os resultados das avaliações de ordenação geral e QuickSort. As comparações consideram a condição declarada de uso de IA durante os questionários e preservam a escala de cada instrumento. Os achados descrevem o desempenho nas condições de aplicação, sem constituir, isoladamente, evidência de aprendizagem efetiva ou retenção de conhecimento.
+
+O código de análise foi organizado em um notebook e está disponível para consulta no endereço indicado no Apêndice~\ref{ap:codigo-analise}.
+
+\section{Caracterização da amostra}
+\label{sec:resultados-amostra}
+Foram recebidos 19 envios em ordenação geral e 20 em QuickSort. No primeiro instrumento, dois registros não tiveram correspondência no segundo; em QuickSort, três não tiveram correspondência no primeiro. Outros dois participantes declararam a condição sem IA nas duas avaliações e ficaram fora do recorte de alternância. Assim, foram mantidos 15 participantes, com uma resposta válida em cada instrumento, totalizando 30 avaliações analisadas. Essas contagens representam o fluxo dos registros disponíveis, sem estabelecer o número de estudantes convidados ou consentidos.
+
+Em ordenação geral, sete participantes declararam uso de IA e oito, ausência desse apoio. Em QuickSort, as condições se inverteram: oito com IA e sete sem IA. A Figura~\ref{fig:resultados-grupos} sintetiza o fluxo de seleção da amostra e a distribuição das condições nos dois instrumentos. Não houve notas nem respostas aos itens ausentes na amostra selecionada; a soma dos acertos conferida pelos gabaritos reproduziu as pontuações originais. A caracterização se limita à participação e às condições, sem acrescentar informações demográficas não documentadas nas análises.
+
+\begin{figure}[H]
+    \centering
+    \caption{Fluxo de seleção da amostra final analisada e distribuição das condições}
+    \label{fig:resultados-grupos}
+    \includegraphics[width=0.75\textwidth,height=0.48\textheight,keepaspectratio]{imagens/Fluxograma da Amostra Final Analisada.png}
+    \fonteTCC{Elaboração própria com auxílio de inteligência artificial, a partir dos dados da pesquisa.}
+\end{figure}
+
+\section{Análise descritiva}
+\label{sec:resultados-descritivos}
+A Tabela~\ref{tab:resultados-descritivos} reúne as estatísticas das pontuações. Em ordenação geral, a média foi de 12,00 pontos com IA e 14,00 sem IA, em uma escala de 24 pontos. As medianas foram próximas, 12,00 e 12,50, respectivamente. A diferença entre as médias, calculada como com IA menos sem IA, foi de $-2,00$ pontos, enquanto a diferença entre as medianas foi de apenas $-0,50$ ponto.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estatísticas das pontuações por instrumento e condição}
+    \label{tab:resultados-descritivos}
+    {\small
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Instrumento & Condição & $n$ & Média & Mediana & DP & Mín.--máx. \\
+        \midrule
+        Ordenação geral & Com IA & 7 & 12,00 & 12,00 & 5,74 & 7--24 \\
+                        & Sem IA & 8 & 14,00 & 12,50 & 6,93 & 6--24 \\
+        QuickSort & Com IA & 8 & 16,38 & 16,50 & 3,42 & 10--20 \\
+                  & Sem IA & 7 & 9,43 & 9,00 & 4,72 & 5--19 \\
+        \bottomrule
+    \end{tabular}}
+    \fonteTCC{Elaboração própria, a partir dos dados da pesquisa. DP: desvio-padrão amostral. Escalas: 0--24 em ordenação geral e 0--20 em QuickSort.}
+\end{table}
+
+Os histogramas e boxplots da Figura~\ref{fig:resultados-distribuicoes} mostram sobreposição das pontuações em ordenação geral e maior dispersão na condição sem IA. Com IA, o intervalo interquartil foi de 8,50 a 12,00 pontos; sem IA, de 9,75 a 18,50. O valor de 24 pontos com IA aparece destacado pelo critério gráfico do boxplot. Essa sinalização não indica erro de registro nem justifica sua exclusão.
+
+Em QuickSort, a média foi de 16,38 pontos com IA e 9,43 sem IA, na escala de 20 pontos; as medianas foram 16,50 e 9,00. As diferenças foram de 6,95 pontos entre médias e 7,50 entre medianas, ambas favoráveis à condição com IA. O intervalo interquartil foi de 14,75 a 19,25 com IA e de 6,50 a 10,00 sem IA. A concentração em pontuações superiores com IA é visível, embora exista sobreposição e uma pontuação elevada sem IA. Portanto, a predominância observada não significa que todos os estudantes com IA superaram todos os estudantes sem esse recurso.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Histogramas e boxplots das pontuações por condição nos dois instrumentos}
+    \label{fig:resultados-distribuicoes}
+    \includegraphics[width=0.84\textwidth]{imagens/notebook_ordenacao_distribuicao.png}
+    \par\smallskip
+    \includegraphics[width=0.84\textwidth]{imagens/notebook_quicksort_distribuicao.png}
+    \fonteTCC{Elaboração própria, a partir dos dados da pesquisa. Painel superior: ordenação geral; inferior: QuickSort. Cada painel preserva a escala do respectivo instrumento.}
+\end{figure}
+
+\section{Análise inferencial}
+\label{sec:resultados-inferencia}
+A Tabela~\ref{tab:resultados-inferencia} apresenta o Mann--Whitney U bilateral por permutação exaustiva, o ajuste de Holm para as duas comparações e o Delta de Cliff, orientado como com IA menos sem IA. Os intervalos individuais aproximados de 95\% foram obtidos por bootstrap percentil, com 20.000 reamostragens, conforme o procedimento descrito no capítulo anterior.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparações por instrumento: Mann--Whitney U, ajuste de Holm e Delta de Cliff}
+    \label{tab:resultados-inferencia}
+    {\small
+    \begin{tabular}{lrrrrl}
+        \toprule
+        Instrumento & $U_{\mathrm{com\ IA}}$ & $p$ bilateral & $p$ Holm & $\delta$ & IC 95\% de $\delta$ \\
+        \midrule
+        Ordenação geral & 25,50 & 0,799378 & 0,799378 & $-0,089$ & [$-0,714$; $0,518$] \\
+        QuickSort & 49,50 & 0,009946 & 0,019891 & $0,768$ & [$0,304$; $1,000$] \\
+        \bottomrule
+    \end{tabular}}
+    \fonteTCC{Elaboração própria, a partir da tabela inferencial consolidada. Grupos de 7 e 8 estudantes por instrumento; 6.435 alocações enumeradas em cada teste. ICs individuais, sem ajuste de multiplicidade.}
+\end{table}
+
+Em ordenação geral, $U=25,50$ e $p_{\mathrm{Holm}}=0,799378$ não forneceram evidência clara contra $H_{0,1}$. O Delta de $-0,089$ indica pequeno desequilíbrio entre comparações favoráveis a cada condição, com direção pontual favorável à condição sem IA. Entretanto, o intervalo [$-0,714$; $0,518$] abrange predominâncias relevantes em ambos os sentidos. O resultado é inconclusivo quanto à direção e à magnitude da diferença populacional, sem demonstrar equivalência entre as condições.
+
+Em QuickSort, $U=49,50$, $p=0,009946$ e $p_{\mathrm{Holm}}=0,019891$ forneceram evidência contra $H_{0,2}$, com predominância de notas maiores com IA. O Delta de $0,768$ expressa um desequilíbrio acentuado das comparações nessa direção; seu intervalo [$0,304$; $1,000$] permaneceu positivo. A amplitude do intervalo ainda limita a precisão da magnitude estimada. O coeficiente não corresponde a 76,8\% de melhoria da aprendizagem, e o limite superior igual a um não demonstra superioridade completa na população.
+
+A leitura de QuickSort como diferença estatisticamente significativa pode ser feita tomando 5\% como referência, inclusive após Holm, mas esse limiar não é apresentado como previamente fixado. Além disso, um resultado significativo em QuickSort e inconclusivo em ordenação geral não demonstra que os efeitos diferem entre instrumentos. Essa afirmação exigiria uma comparação direta entre os efeitos, que não foi realizada.
+
+\subsection{Comparação pareada dos percentuais de acertos}
+\label{sec:resultados-wilcoxon}
+A análise de Wilcoxon reuniu 15 pares de percentuais, um por estudante. Cada par contém o percentual de acertos desse estudante na prova realizada com ChatGPT e na prova realizada sem ChatGPT. A pergunta foi se, considerando essas diferenças individuais, havia uma tendência de desempenho maior em uma das condições. Em dez pares, o percentual foi maior com ChatGPT; em três, foi maior sem ChatGPT; em dois, os percentuais foram iguais. Portanto, a direção favorável à condição com IA foi mais frequente, mas não ocorreu em todos os participantes. Os principais resultados estão reunidos na Tabela~\ref{tab:resultados-wilcoxon}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resultados da comparação pareada pelo teste de Wilcoxon}
+    \label{tab:resultados-wilcoxon}
+    \begin{tabular}{lr}
+        \toprule
+        Medida & Resultado \\
+        \midrule
+        Estudantes com resultados nas duas condições & 15 \\
+        Pares com diferença entre os percentuais & 13 \\
+        Mediana das diferenças (pontos percentuais) & 5,00 \\
+        Estatística de Wilcoxon ($W$) & 13 \\
+        Valor-p bilateral sem ajuste & 0,020264 \\
+        Tamanho de efeito (correlação bisserial pareada) & 0,714 \\
+        \bottomrule
+    \end{tabular}
+    \fonteTCC{Elaboração própria, a partir da seção 6.6 do notebook de análise. Diferenças calculadas como percentual com IA menos percentual sem IA. Valor-p exploratório, sem correção para considerar os vários testes realizados.}
+\end{table}
+
+Dos 15 estudantes, 13 apresentaram diferença entre os percentuais com e sem IA e participaram do cálculo dos postos. Os dois pares com percentuais iguais foram mantidos na descrição da amostra. Considerando as 15 diferenças, a mediana foi de 5,00 pontos percentuais (pp), isto é, o valor central ao ordená-las da menor para a maior. A média foi de 13,89 pp. Ambos os valores indicam direção favorável à condição com IA, sem significar que todos os estudantes tiveram desempenho maior nessa condição.
+
+O Wilcoxon considera o sinal e a ordem de tamanho das diferenças. As somas dos postos foram 78 para as diferenças positivas e 13 para as negativas, mostrando predomínio favorável à condição com IA. A menor soma corresponde à estatística $W=13$; esse valor é uma soma de postos, e não uma quantidade de estudantes ou de pontos na prova.
+
+O valor-p foi de $0,020264$: sob a hipótese nula e os pressupostos adotados, cerca de 2,03\% das combinações de sinais produziram desequilíbrio pelo menos tão acentuado quanto o observado. Como esse valor é inferior a 0,05, rejeita-se $H_{0,3}$ na referência exploratória utilizada. Há, portanto, evidência de diferença sistemática, com direção favorável à condição com IA. Esse valor-p não expressa a probabilidade de a hipótese nula ser verdadeira e foi interpretado individualmente, sem o ajuste de Holm aplicado às duas comparações por questionário.
+
+A correlação bisserial por postos pareada de $0,714$ descreve um desequilíbrio acentuado dos postos em favor da condição com IA. Nessa escala, zero indica equilíbrio, enquanto valores próximos de $1$ ou $-1$ indicam predomínio favorável à condição com ou sem IA, respectivamente \cite{effectsizeRankBiserial}. O coeficiente não significa melhoria de 71,4\% na aprendizagem.
+
+Os resultados apontam uma tendência exploratória de desempenho maior com IA nos pares analisados. Entretanto, as provas diferem em conteúdo e momento de aplicação. A conversão em percentuais não iguala sua dificuldade nem controla a ordem das atividades. Assim, a diferença observada não pode ser atribuída exclusivamente ao ChatGPT e não demonstra retenção de conhecimento.
+
+\section{Desempenho por conteúdo e dificuldade}
+\label{sec:resultados-conteudo}
+A análise por conteúdo é descritiva. Em ordenação geral, a condição com IA apresentou menor percentual de acertos em Insertion Sort, Selection Sort, Merge Sort e comparação entre algoritmos (Tabela~\ref{tab:resultados-conteudos}). Apenas conceitos gerais e troca de elementos apresentou diferença positiva, de 2,68 pp. Os blocos têm quantidades distintas de questões; seus percentuais representam acertos sobre respostas possíveis, sem medir a proporção de estudantes que domina cada algoritmo. Não foi constituído um bloco exclusivo de Bubble Sort, pois o item de troca de elementos não identifica esse algoritmo.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Percentuais de acertos por conteúdo em ordenação geral}
+    \label{tab:resultados-conteudos}
+    {\small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Conteúdo & Itens & Com IA (\%) & Sem IA (\%) & Diferença (pp) \\
+        \midrule
+        Conceitos gerais e troca de elementos & 2 & 71,43 & 68,75 & $2,68$ \\
+        Insertion Sort & 8 & 42,86 & 51,56 & $-8,71$ \\
+        Comparação entre algoritmos & 2 & 42,86 & 56,25 & $-13,39$ \\
+        Selection Sort & 6 & 45,24 & 56,25 & $-11,01$ \\
+        Merge Sort & 6 & 59,52 & 66,67 & $-7,14$ \\
+        \bottomrule
+    \end{tabular}}
+    \fonteTCC{Elaboração própria, a partir da tabela de acertos por conteúdo. Diferença: com IA menos sem IA.}
+\end{table}
+
+Em QuickSort, os 20 itens pertencem ao mesmo conteúdo: foram 131 acertos em 160 respostas possíveis com IA (81,88\%) e 66 em 140 sem IA (47,14\%). Na numeração objetiva, a questão 13, sobre o primeiro particionamento, apresentou 100,00\% de acertos com IA e 28,57\% sem IA. Já a questão 20, que solicita o estado do vetor após dois particionamentos, apresentou 37,50\% e 28,57\%, respectivamente. Esses exemplos mostram que a predominância global coexistiu com dificuldades em tarefas específicas, inclusive com apoio disponível. Não foram realizados testes por item, e os contrastes não identificam quais estratégias os estudantes utilizaram.
+
+A Figura~\ref{fig:resultados-dificuldade} apresenta os agrupamentos por dificuldade estimada pedagogicamente. Em ordenação geral, os percentuais com IA foram inferiores nas três faixas: diferenças de $-6,70$ pp nas questões fáceis, $-6,15$ pp nas médias e $-13,01$ pp nas difíceis. Em QuickSort, foram superiores nas três faixas, com diferenças de 22,45, 44,39 e 37,80 pp, respectivamente. O maior contraste descritivo ocorreu nas questões médias, sem sustentar uma progressão de vantagem conforme aumenta a dificuldade.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Percentuais de acertos por dificuldade estimada nos dois instrumentos}
+    \label{fig:resultados-dificuldade}
+    \begin{minipage}{0.49\textwidth}
+        \includegraphics[width=\linewidth]{imagens/notebook_ordenacao_dificuldades.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.49\textwidth}
+        \includegraphics[width=\linewidth]{imagens/notebook_quicksort_dificuldades.png}
+    \end{minipage}
+    \fonteTCC{Elaboração própria, a partir dos dados da pesquisa. À esquerda, ordenação geral; à direita, QuickSort. Classificação por julgamento pedagógico, sem calibração psicométrica.}
+\end{figure}
+
+As faixas não tornam os instrumentos comparáveis em dificuldade. Em QuickSort, por exemplo, o percentual com IA nas questões médias (89,29\%) superou o das fáceis (85,71\%), reforçando a distinção entre dificuldade estimada e desempenho observado. Os agrupamentos também não constituem novas amostras independentes: as respostas pertencem aos mesmos estudantes. Portanto, permanecem como descrição complementar, sem inferência de um efeito específico por conteúdo ou dificuldade.
+
+\section{Análise de sensibilidade}
+\label{sec:resultados-sensibilidade}
+Nos 15 cenários de retirada temporária de um participante de ambas as avaliações, a diferença de médias em ordenação geral permaneceu negativa, variando de $-4,00$ a $-0,57$ ponto. O Delta variou de $-0,250$ a $0,020$: manteve o sinal negativo em 11 cenários, tornou-se nulo em três e positivo em um. Os valores-p ajustados variaram de 0,462870 a 1,000000. Assim, a direção do pequeno desequilíbrio por postos mostrou sensibilidade individual, enquanto a ausência de evidência clara contra a igualdade das distribuições se manteve.
+
+Em QuickSort, a diferença de médias permaneceu positiva, entre 6,21 e 8,54 pontos, e o Delta variou de 0,729 a 0,958. Todos os cenários preservaram a direção favorável à condição com IA. Os valores-p de Holm ficaram entre 0,003996 e 0,042624, abaixo da referência de 5\%. O padrão observado não dependeu exclusivamente da presença de uma única pessoa, dentro das retiradas examinadas. Esses extremos são resultados de cenários, não intervalos de confiança.
+
+A aproximação normal com correções para empates e continuidade produziu valores-p ajustados de 0,815663 em ordenação geral e 0,028921 em QuickSort, preservando a leitura dos testes principais. Na repetição do bootstrap com outra semente, o limite superior do intervalo de ordenação geral passou de 0,518 para 0,500, sem alterar sua interpretação; com 100.000 reamostragens, os limites arredondados coincidiram com os principais. Em QuickSort, os limites permaneceram em [0,304; 1,000] nas três configurações. Essa estabilidade numérica não valida a cobertura dos intervalos, não elimina vieses de seleção e não substitui uma amostra maior. A base principal permaneceu inalterada.
+
+\section{Discussão dos resultados}
+\label{sec:discussao-resultados}
+Os resultados permitem sustentar uma associação entre a condição com ChatGPT e pontuações superiores no questionário de QuickSort, nas condições investigadas. Em ordenação geral, a proximidade das medianas e a incerteza do Delta impedem afirmar uma direção consistente. A análise por itens acrescenta que mesmo o padrão favorável de QuickSort não correspondeu a desempenho elevado em todas as tarefas. O apoio disponível durante a resolução deve, portanto, ser considerado na interpretação educacional das notas.
+
+A revisão de \citeonline[p.~90--93]{haruto2025} descreve resultados heterogêneos no ensino de programação, com benefícios de curto prazo em parte dos estudos e evidências limitadas sobre retenção e transferência. O desempenho observado em QuickSort é compatível com a possibilidade de apoio imediato à realização de atividades. Entretanto, esta pesquisa não dispõe de uma avaliação posterior comum, sem assistência, que permita verificar a permanência desse desempenho. Tampouco o resultado inconclusivo de ordenação geral demonstra que a ferramenta seja pedagogicamente ineficaz.
+
+O estudo sobre BST e AVL apresentado em \citeonline[seções~3.2, 4.3 e 4.4]{experimentoArvores} não identificou diferenças estatisticamente significativas nas comparações de desempenho examinadas. Uma distinção relevante é que o ChatGPT estava disponível nas atividades práticas previstas pelo tratamento, mas era proibido durante os questionários. No presente estudo, seu acesso foi permitido durante a própria avaliação na condição com IA. Assim, as medidas não representam o mesmo tipo de desempenho, e a diferença entre os achados não configura, por si só, uma contradição. Também não permite comparar a eficácia da ferramenta em árvores e ordenação, dadas as diferenças de desenho, instrumentos e participantes.
+
+A revisão de \citeonline[p.~91--92]{haruto2025} ressalta a importância da orientação pedagógica e da verificação crítica das respostas. Essa perspectiva ajuda a delimitar o significado dos acertos: uma resposta correta com a ferramenta disponível pode resultar de explicação compreendida, consulta direta ou combinação de recursos. Sem registros das interações, não é possível distinguir esses mecanismos nos dados atuais. Da mesma forma, as respostas incorretas não demonstram que a IA tenha induzido erros, pois não se conhece o conteúdo efetivamente consultado.
+
+Como implicação pedagógica, os achados justificam distinguir avaliações com recursos de apoio das destinadas a verificar resolução autônoma. Solicitar justificativas e examinar o raciocínio em atividades posteriores sem assistência são possibilidades para investigar essa distinção, e não procedimentos realizados nesta pesquisa. O resultado de QuickSort indica melhor desempenho assistido observado; atribuir-lhe desenvolvimento de raciocínio algorítmico ou aprendizagem duradoura ultrapassaria as medidas disponíveis.
+
+\section{Ameaças à validade}
+\label{sec:ameacas-validade}
+Quanto à validade interna, a análise depende das condições declaradas e da seleção posterior dos participantes com respostas vinculadas e alternância. O sorteio e a supervisão descritos na metodologia não eliminam possíveis diferenças prévias entre grupos, desvios de uso ou efeitos da atividade anterior. Os testes por instrumento não controlam efeitos de período, sequência ou transferência entre avaliações. As retiradas individuais examinam influência sobre os cálculos, mas não corrigem essas fontes de viés.
+
+Quanto à validade de construto, as notas medem acertos em questões objetivas com os recursos autorizados disponíveis, incluindo slides e internet na condição sem IA. Não medem diretamente autonomia, retenção, qualidade das explicações ou implementação independente. Os instrumentos diferem em conteúdo e quantidade de itens; sua normalização percentual não garante equivalência. A dificuldade estimada também não resulta de calibração empírica. Essas restrições afetam especialmente o Wilcoxon e a comparação descritiva das faixas de dificuldade.
+
+Quanto à validade estatística, os grupos de sete e oito estudantes geram estimativas imprecisas e intervalos amplos. A enumeração exaustiva evita erro de simulação dos valores-p, mas sua validade depende da independência entre estudantes e da intercambialidade sob a hipótese nula. Holm abrange apenas os dois testes por instrumento; o Wilcoxon tem valor-p nominal e os ICs bootstrap são individuais. A exploração adicional amplia as possibilidades de encontrar padrões, exigindo cautela. A ausência de um limiar previamente documentado também impede apresentar as decisões como confirmatórias de um plano anterior à coleta.
+
+Quanto à validade externa, os achados se restringem à amostra selecionada de uma turma, aos conteúdos avaliados e às condições de consulta descritas. Não sustentam generalização para outras turmas, tarefas, modelos ou formas de integração pedagógica. A ausência de registros das interações e de acompanhamento posterior limita tanto a reprodução da experiência de uso quanto a explicação dos mecanismos associados às diferenças.
+
+\section{Síntese dos resultados}
+\label{sec:sintese-resultados}
+Em QuickSort, os estudantes na condição com ChatGPT apresentaram desempenho superior, com evidência estatística mantida após o ajuste de Holm e as verificações de sensibilidade. Em ordenação geral, os dados não forneceram evidência suficiente para afirmar diferença entre as condições, o que também não demonstra que sejam equivalentes. Assim, a resposta à pergunta de pesquisa depende do instrumento considerado: houve evidência de diferença em QuickSort, enquanto a comparação em ordenação geral permaneceu inconclusiva.
+
+O Quadro~\ref{qua:interpretacao-mann-whitney} resume a interpretação do Mann--Whitney, que compara estudantes distintos nas condições com e sem IA dentro de cada questionário.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Interpretação dos resultados do Mann--Whitney por questionário}
+    \label{qua:interpretacao-mann-whitney}
+    {\small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Aspecto} & \textbf{Ordenação geral} & \textbf{QuickSort} \\
+        \hline
+        Evidência de diferença & Insuficiente para rejeitar a hipótese de distribuições iguais. & Suficiente para rejeitar a hipótese de distribuições iguais, mesmo após Holm, na referência de 5\%. \\
+        \hline
+        Tendência das notas & Pequena predominância observada sem IA, com incerteza que abrange as duas direções. & Predominância acentuada de notas maiores com IA, com incerteza sobre sua magnitude. \\
+        \hline
+        Interpretação & Resultado inconclusivo; não demonstra equivalência entre as condições. & Associação favorável à condição com IA; não demonstra, por si só, efeito causal ou aprendizagem duradoura. \\
+        \hline
+    \end{tabularx}}
+    \fonteTCC{Elaboração própria, a partir da Tabela~\ref{tab:resultados-inferencia}. A direção e a magnitude são descritas pelo Delta de Cliff e seu intervalo de confiança.}
+\end{quadro}
+
+Na comparação de cada estudante com ele mesmo, o Wilcoxon indicou uma tendência favorável à condição com IA. Esse resultado acrescenta uma perspectiva individual às comparações por questionário, mas é exploratório: reúne provas distintas e não recebeu ajuste por múltiplos testes. Portanto, não separa a influência do ChatGPT das diferenças entre instrumentos e momentos de aplicação.
+
+O Quadro~\ref{qua:sintese-resultados} organiza visualmente esses achados, destacando o resultado e a ressalva de cada comparação.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Síntese dos resultados das comparações entre condições}
+    \label{qua:sintese-resultados}
+    {\small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Ordenação geral} & \textbf{QuickSort} & \textbf{Comparação pareada (Wilcoxon)} \\
+        \hline
+        Resultado inconclusivo. & Desempenho superior na condição com ChatGPT. & Tendência favorável à condição com IA. \\
+        \hline
+        Não houve evidência suficiente de diferença; isso não comprova equivalência. & Evidência mantida após o ajuste de Holm e nas verificações de sensibilidade. & Resultado exploratório entre provas distintas, sem ajuste por múltiplos testes. \\
+        \hline
+    \end{tabularx}}
+    \fonteTCC{Elaboração própria, com base nas análises apresentadas neste capítulo.}
+\end{quadro}
+
+Os resultados fornecem evidências favoráveis ao uso do ChatGPT como apoio ao desempenho nas atividades avaliadas, especialmente em QuickSort, além de uma diferença favorável na análise pareada exploratória. Esses achados sugerem uma contribuição positiva da ferramenta no contexto investigado. As limitações do delineamento, contudo, impedem determinar quanto das diferenças observadas decorre especificamente do ChatGPT ou se o benefício persiste em avaliações posteriores sem assistência.
+
+
+\chapter{CONCLUSÕES}
+Este trabalho investigou a relação entre o uso do ChatGPT e o desempenho de estudantes em atividades sobre algoritmos de ordenação. Foram analisados dois questionários, um sobre ordenação geral e outro sobre QuickSort, respondidos por 15 estudantes que alternaram entre as condições com e sem apoio da ferramenta.
+
+Em QuickSort, os resultados foram favoráveis ao uso do ChatGPT. A média foi de 16,38 pontos com IA e 9,43 sem IA, na escala de 20 pontos. O teste de Mann--Whitney indicou diferença estatisticamente significativa na referência de 5\%, mesmo após o ajuste de Holm ($p_{\mathrm{Holm}}=0,019891$). O Delta de Cliff de $0,768$ também indicou predomínio de notas maiores com IA, com intervalo de confiança inteiramente positivo. Esse padrão se manteve nas análises de sensibilidade.
+
+Em ordenação geral, as médias foram de 12,00 pontos com IA e 14,00 sem IA, na escala de 24 pontos. Entretanto, o Mann--Whitney não indicou diferença significativa ($p_{\mathrm{Holm}}=0,799378$), e o Delta de Cliff de $-0,089$ apresentou incerteza que abrangeu as duas direções. O resultado permaneceu inconclusivo, sem comprovar equivalência entre as condições ou prejuízo pelo uso da ferramenta. Assim, a resposta à questão de pesquisa depende do questionário considerado: houve evidência favorável em QuickSort, mas não em ordenação geral.
+
+A análise exploratória de Wilcoxon também apresentou resultado favorável ao ChatGPT ($W=13$; $p=0,020264$, sem ajuste por múltiplos testes). Dez estudantes tiveram percentual de acertos maior com IA, três tiveram percentual menor e dois obtiveram percentuais iguais. Essa comparação complementa os resultados anteriores, mas reúne os mesmos estudantes em provas diferentes, o que limita sua interpretação.
+
+Esses achados sugerem que o ChatGPT pode contribuir para o desempenho durante as atividades, especialmente no contexto de QuickSort. As possibilidades de explicação e apoio à resolução discutidas na fundamentação teórica ajudam a compreender esse potencial. Contudo, a ausência de registros das interações impede identificar como a ferramenta foi utilizada. Os diferentes resultados também reforçam a importância de considerar o conteúdo e as características de cada atividade, sem esperar benefícios iguais em todas as situações.
+
+As conclusões se limitam a uma amostra pequena, de uma única turma, e a questionários com conteúdos e dificuldades distintos. Além disso, as análises não controlam possíveis efeitos da sequência das atividades. As notas representam o desempenho com os recursos disponíveis durante as avaliações, incluindo slides e internet na condição sem IA. Sem avaliações posteriores comuns e sem assistência, não é possível afirmar que as melhores pontuações correspondam a maior compreensão, autonomia ou retenção do conhecimento, nem atribuir as diferenças exclusivamente ao ChatGPT.
+
+A pesquisa contribui para a discussão sobre inteligência artificial generativa no ensino de Computação ao apresentar evidências sobre o uso do ChatGPT em atividades de algoritmos de ordenação. A análise dos dois questionários permitiu identificar resultados favoráveis em QuickSort e uma comparação inconclusiva em ordenação geral, mostrando a importância de examinar cada atividade e suas condições de realização. Essa contribuição oferece elementos para que docentes e estudantes reflitam sobre as possibilidades de apoio da ferramenta, mantendo a distinção entre obter melhores notas com assistência e aprender a resolver problemas de forma independente. Além disso, a documentação dos procedimentos e do código de análise permite acompanhar como os resultados foram obtidos e favorece sua reprodução mediante acesso autorizado aos dados.
+
+Como trabalhos futuros, sugerem-se estudos com amostras maiores, outros conteúdos e avaliações ao longo do tempo, incluindo atividades posteriores sem IA. Também é relevante investigar a retenção do conhecimento, a autonomia dos estudantes e diferentes formas de uso do ChatGPT, como pedidos de explicações, pistas ou soluções completas.
+
+Conclui-se que os resultados são favoráveis ao potencial do ChatGPT como recurso complementar ao ensino e à aprendizagem de Algoritmos e Estruturas de Dados, principalmente em QuickSort. Seu uso, associado à orientação docente e à prática independente, merece ser investigado para compreender em que condições o apoio durante as atividades pode se traduzir em aprendizagem mais efetiva e duradoura.
+
+% ========================== POS-TEXTUAIS ==========================
+\postextual
+
+\bibliography{referencias}
+
+\begin{apendicesenv}
+\chapter{Código de análise dos dados}
+\label{ap:codigo-analise}
+O notebook \texttt{estudo.ipynb}, elaborado em Python, documenta o tratamento dos dados, a composição da amostra, a correção das respostas e as análises descritivas e inferenciais desta pesquisa. Também reúne as verificações dos cálculos e a geração de tabelas e gráficos, com apoio das bibliotecas pandas, NumPy e Matplotlib.
+
+O endereço de consulta do código é: \url{https://github.com/Wuel1/tcc-wandson-emanuel/blob/main/analises/estudo.ipynb}. A reprodução integral das análises depende de acesso autorizado aos dados dos participantes, cuja confidencialidade deve ser preservada.
+\end{apendicesenv}
+
+\begin{anexosenv}
+\chapter{Material de terceiros}
+Os anexos reúnem conteúdos produzidos por outras pessoas, quando necessários para fundamentar ou documentar o trabalho.
+\end{anexosenv}
+
+\end{document}

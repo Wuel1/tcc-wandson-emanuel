@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex Tcc"] 1795613045.82964 "Tcc.aux" "Tcc.bbl" "Tcc" 1795613218.65707 0
+["bibtex Tcc"] 1795739944.71772 "Tcc.aux" "Tcc.bbl" "Tcc" 1795740108.5444 0
   "./referencias.bib" 1795145440 5691 3f605d8930e41a210f31ad200b5163c1 ""
-  "Tcc.aux" 1795613216 34094 55302602eddc5404d27f8bf78cc4bdd9 "pdflatex"
+  "Tcc.aux" 1795740106 34094 79010afd5ec7c4bddd114567f9cb47f9 "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1793752900 5396 4eb260dac60f150ae608d45252853090 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1793752900 60064 0819ac8568f9a482510a46e3a8a6f605 ""
   (generated)
   "Tcc.bbl"
   "Tcc.blg"
   (rewritten before read)
-["pdflatex"] 1795613211.03362 "Tcc.tex" "Tcc.pdf" "Tcc" 1795613218.6582 0
-  "Tcc.aux" 1795613216 34094 55302602eddc5404d27f8bf78cc4bdd9 "pdflatex"
-  "Tcc.bbl" 1795613046 4720 0e36823f05841a29610cd2c627a38411 "bibtex Tcc"
-  "Tcc.lof" 1795613216 1510 9f7d5a5011828ded1abb9deed5db2402 "pdflatex"
-  "Tcc.lot" 1795613216 775 456eb6466533c49b9c0b2f4bfe93010d "pdflatex"
-  "Tcc.tex" 1795613209 91206 3f30c9c8aae4367a7085de7c47c19097 ""
-  "Tcc.toc" 1795613216 4140 fbcb253036f26be73162a7727e00d6a9 "pdflatex"
+["pdflatex"] 1795740100.59549 "Tcc.tex" "Tcc.pdf" "Tcc" 1795740108.54546 0
+  "Tcc.aux" 1795740106 34094 79010afd5ec7c4bddd114567f9cb47f9 "pdflatex"
+  "Tcc.bbl" 1795739945 4720 0e36823f05841a29610cd2c627a38411 "bibtex Tcc"
+  "Tcc.lof" 1795740106 1510 9f7d5a5011828ded1abb9deed5db2402 "pdflatex"
+  "Tcc.lot" 1795740106 775 456eb6466533c49b9c0b2f4bfe93010d "pdflatex"
+  "Tcc.tex" 1795740098 99055 d27334d6d8431d9a9ffcb72c9188ab21 ""
+  "Tcc.toc" 1795740106 4140 45185bd50fd96db72c3fd406aa4bf31d "pdflatex"
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1793754266 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1793754266 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1793754266 2840 216e6e45ad352e2456e1149f28885bee ""
