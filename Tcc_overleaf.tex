@@ -1,10 +1,17 @@
 % !TeX program = pdflatex
 % COMPILACAO NO OVERLEAF: Menu > Compiler > pdfLaTeX
 % Editar primeiro os dados em 'INFORMACOES DO TCC'.
+% Carrega o idioma atual e registra a opção legada exigida pelo abnTeX2.
+\AddToHook{class/memoir/after}{%
+  \RequirePackage[english,brazilian]{babel}%
+  \PassOptionsToPackage{brazil}{babel}%
+}
 \documentclass[
-  12pt, openany, oneside, a4paper, english, brazil,
+  12pt, openany, oneside, a4paper, english, brazilian,
   sumario=tradicional
 ]{abntex2}
+% Preserva as traduções personalizadas da classe para o português brasileiro.
+\addto\captionsbrazilian{\captionsbrazil}
 
 % ========================== PACOTES ==========================
 \usepackage[utf8]{inputenc}
@@ -19,7 +26,7 @@
 \usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{caption}
-\usepackage{url}
+\usepackage{xurl}
 \usepackage{hyperref}
 \usepackage[alf]{abntex2cite}
 \usepackage{lastpage}
@@ -86,6 +93,7 @@
   pdfsubject={Trabalho de Conclusão de Curso - UFRPE},
   colorlinks=false,
   hidelinks,
+  hypertexnames=false,
   pdfstartview=FitH
 }
 
@@ -96,7 +104,7 @@
 \floatstyle{plain}
 
 \begin{document}
-\selectlanguage{brazil}
+\selectlanguage{brazilian}
 \pretextual
 
 % ========================== 1. CAPA ==========================
@@ -194,9 +202,19 @@
 \begin{titlingpage*}
 \begin{center}\textbf{AGRADECIMENTOS}\end{center}
 \vspace{1cm}
-Agradeço a todas as pessoas que contribuíram para a realização deste trabalho. Este texto é apenas um exemplo e deve ser substituído pelo conteúdo definitivo.
+\noindent\hspace*{\parindent}Primeiramente, agradeço a Deus, pois sem Ele nada disso seria possível. Sou grato por Sua presença constante em minha vida, pela proteção durante as inúmeras viagens diárias até Belo Jardim e pela força que me concedeu para continuar, mesmo diante das dificuldades acadêmicas e pessoais enfrentadas ao longo dessa caminhada. Nos momentos em que o cansaço, as incertezas e os desafios pareciam maiores do que minhas forças, foi nEle que encontrei coragem e perseverança para seguir em frente e chegar até aqui.
 
-Agradeço também aos professores e colegas pelo conhecimento compartilhado, pelas discussões e pelas experiências vivenciadas ao longo do curso.
+Aos meus pais, por sempre serem fonte de motivação, apoio e acolhimento nos momentos difíceis. Agradeço por cada sacrifício, pelo apoio financeiro e por investirem, desde a minha infância, em algo que ninguém jamais poderá tirar de mim: a minha educação. Esta conquista também pertence a vocês.
+
+Ao meu irmão, pelo apoio e por ser uma referência em minha trajetória acadêmica, alguém em quem tantas vezes me espelhei e encontrei inspiração para alcançar meus objetivos.
+
+À minha namorada, hoje noiva e futura esposa, por todas as vezes em que me escutou, compreendeu minhas dificuldades e me motivou a superar os desafios da graduação. Obrigado pelo amor, pela paciência e pelo companheirismo durante essa jornada.
+
+Aos meus colegas e amigos de graduação, com quem compartilhei cinco anos de desafios, provas, cálculos e noites de estudo. A ajuda mútua e o companheirismo foram fundamentais para superarmos tantas dificuldades. Vocês tiveram uma importância imensurável nessa trajetória.
+
+Aos professores, pelos conhecimentos compartilhados e pela dedicação à nossa formação. Em especial, ao meu orientador e coordenador de curso, Prof. Dr. Waldemar Pires Ferreira Neto, pela confiança, disponibilidade, didática e comprometimento ao longo de toda a graduação, sendo sempre alguém com quem pudemos contar.
+
+Por fim, agradeço a todos que, direta ou indiretamente, fizeram parte dessa caminhada. Cada gesto de apoio e cada palavra de incentivo contribuíram para a realização desta conquista. Sem vocês, nada disso seria possível.
 \end{titlingpage*}
 
 % ========================== 7. EPIGRAFE (OPCIONAL) ==========================
@@ -205,8 +223,9 @@ Agradeço também aos professores e colegas pelo conhecimento compartilhado, pel
 \hfill\begin{minipage}{0.6\textwidth}
  \begin{SingleSpace}
   \small\itshape
-  ``Os livros não são feitos para que alguém acredite neles, mas para serem submetidos à investigação.''
-  % A chave eco1986 não consta em referencias.bib; conferir a fonte da citação.
+  ``Não fui eu que ordenei a você? Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar.''
+  \par\medskip
+  \hfill\textnormal{Josué 1:9}
  \end{SingleSpace}
 \end{minipage}
 \end{titlingpage*}
@@ -445,11 +464,15 @@ Uma característica relevante dessas ferramentas é a possibilidade de estabelec
 
 A literatura também descreve desafios relacionados à dependência excessiva das respostas geradas, à integridade acadêmica e à presença de orientações tecnicamente inadequadas. \citeonline{haruto2025} observam que, embora parte dos estudos identifique benefícios de curto prazo, as evidências sobre desenvolvimento de habilidades em longo prazo permanecem limitadas. \citeonline{rahman2023} também destacam a necessidade de estratégias que reduzam riscos associados ao uso da ferramenta na educação.
 
+\citeonline[seções~3--5]{prather2024} investigaram a resolução de um problema de programação por iniciantes com acesso ao ChatGPT e ao GitHub Copilot, por meio de observação, entrevistas e rastreamento ocular. Os autores identificaram dificuldades para avaliar sugestões da IA e situações em que a percepção de competência não correspondia à compreensão observada. O estudo reforça a necessidade de distinguir a conclusão da tarefa da compreensão independente, embora seus achados se restrinjam a uma amostra pequena e a um único contexto institucional.
+
 Para interpretar esses resultados, é importante diferenciar a conclusão de uma atividade com auxílio disponível da capacidade de resolver problemas sem esse auxílio. A pontuação obtida em um questionário descreve o desempenho observado naquele instrumento e sob determinadas condições de aplicação. Não constitui, isoladamente, medida de retenção futura de conhecimentos, transferência de aprendizagem para novos contextos ou autonomia na resolução de problemas. Essa distinção orienta a presente pesquisa, que compara pontuações em questionários realizados com diferentes condições de apoio durante sua resolução.
 
 \section{Trabalhos relacionados}
 
 A revisão sistemática de \citeonline{haruto2025} contextualiza diferentes aplicações de modelos de linguagem no ensino de programação. Para aproximar essa discussão do ensino de Algoritmos e Estruturas de Dados, também são relevantes investigações empíricas sobre conteúdos específicos, cujos instrumentos e condições de aplicação permitem delimitar o alcance dos resultados.
+
+\citeonline[seções~3--5]{xue2024} compararam atividades de programação introdutória com e sem acesso ao ChatGPT 3.5, permitindo outros recursos on-line em ambas as condições. As tarefas envolveram a elaboração de um diagrama UML e sua implementação, seguidas de avaliação sem consulta. Não foram identificadas diferenças estatisticamente significativas nas medidas de desempenho examinadas, o que não demonstra equivalência. A disponibilidade de consultas nas duas condições aproxima o estudo da presente pesquisa, mas os conteúdos, as tarefas e a avaliação posterior são distintos. Os autores também reconhecem limitações relacionadas à amostra e à variação no uso efetivo da ferramenta.
 
 O manuscrito \textit{Evaluating the Impact of ChatGPT on Learning Data Structures and Algorithms: An Experiment with Undergrad Students} descreve um experimento envolvendo atividades sobre árvores binárias de busca e árvores AVL. O estudo comparou condições de disponibilidade do ChatGPT durante atividades práticas e examinou questionários, notas de avaliação e similaridade de código. Os autores relatam não ter identificado diferenças estatisticamente significativas nas comparações de desempenho examinadas \cite{experimentoArvores}. Esse achado se restringe às condições e medidas do experimento e não demonstra equivalência entre as condições. A versão consultada encontra-se anonimizada, sem autoria e data de publicação identificadas.
 
@@ -457,7 +480,7 @@ No âmbito da Universidade Federal Rural de Pernambuco, Unidade Acadêmica de Be
 
 Em outro estudo da mesma instituição, \citeonline[p.~30--32]{silva2026} examinou os conteúdos de \textit{Heap} e Tabelas Hash em condições alternadas de utilização do ChatGPT. Na comparação agregada reportada, o trabalho não identificou diferença estatisticamente significativa entre as condições e estimou um tamanho de efeito próximo de zero. Esse resultado não comprova ausência de efeito em outros contextos, especialmente diante das limitações da amostra e dos instrumentos utilizados.
 
-Os estudos relacionados abordam outros conteúdos de Algoritmos e Estruturas de Dados, enquanto a presente pesquisa examina algoritmos de ordenação. As diferenças de participantes, instrumentos e procedimentos delimitam o alcance de cada estudo e impedem a transferência direta de seus resultados para esta investigação.
+Os estudos relacionados abordam programação introdutória e outros conteúdos de Algoritmos e Estruturas de Dados, enquanto a presente pesquisa examina algoritmos de ordenação. As diferenças de participantes, instrumentos e procedimentos delimitam o alcance de cada estudo e impedem a transferência direta de seus resultados para esta investigação.
 
 \section{Síntese do referencial teórico}
 
@@ -766,6 +789,8 @@ A revisão de \citeonline[p.~90--93]{haruto2025} descreve resultados heterogêne
 
 O estudo sobre BST e AVL apresentado em \citeonline[seções~3.2, 4.3 e 4.4]{experimentoArvores} não identificou diferenças estatisticamente significativas nas comparações de desempenho examinadas. Uma distinção relevante é que o ChatGPT estava disponível nas atividades práticas previstas pelo tratamento, mas era proibido durante os questionários. No presente estudo, seu acesso foi permitido durante a própria avaliação na condição com IA. Assim, as medidas não representam o mesmo tipo de desempenho, e a diferença entre os achados não configura, por si só, uma contradição. Também não permite comparar a eficácia da ferramenta em árvores e ordenação, dadas as diferenças de desenho, instrumentos e participantes.
 
+A comparação de \citeonline{xue2024} acrescenta que a disponibilidade do ChatGPT, mesmo com outros recursos de consulta permitidos, não foi acompanhada de diferença estatisticamente significativa nas medidas examinadas. Esse resultado não demonstra ausência de efeito nem contradiz diretamente os achados de QuickSort, pois os instrumentos e procedimentos diferem. Por sua vez, as observações de \citeonline{prather2024} sustentam a cautela em distinguir conclusão de tarefas e compreensão. Nesta pesquisa, a ausência de registros das interações impede examinar dificuldades semelhantes.
+
 A revisão de \citeonline[p.~91--92]{haruto2025} ressalta a importância da orientação pedagógica e da verificação crítica das respostas. Essa perspectiva ajuda a delimitar o significado dos acertos: uma resposta correta com a ferramenta disponível pode resultar de explicação compreendida, consulta direta ou combinação de recursos. Sem registros das interações, não é possível distinguir esses mecanismos nos dados atuais. Da mesma forma, as respostas incorretas não demonstram que a IA tenha induzido erros, pois não se conhece o conteúdo efetivamente consultado.
 
 Como implicação pedagógica, os achados justificam distinguir avaliações com recursos de apoio das destinadas a verificar resolução autônoma. Solicitar justificativas e examinar o raciocínio em atividades posteriores sem assistência são possibilidades para investigar essa distinção, e não procedimentos realizados nesta pesquisa. O resultado de QuickSort indica melhor desempenho assistido observado; atribuir-lhe desenvolvimento de raciocínio algorítmico ou aprendizagem duradoura ultrapassaria as medidas disponíveis.
@@ -783,6 +808,8 @@ Quanto à validade externa, os achados se restringem à amostra selecionada de u
 \section{Síntese dos resultados}
 \label{sec:sintese-resultados}
 Em QuickSort, os estudantes na condição com ChatGPT apresentaram desempenho superior, com evidência estatística mantida após o ajuste de Holm e as verificações de sensibilidade. Em ordenação geral, os dados não forneceram evidência suficiente para afirmar diferença entre as condições, o que também não demonstra que sejam equivalentes. Assim, a resposta à pergunta de pesquisa depende do instrumento considerado: houve evidência de diferença em QuickSort, enquanto a comparação em ordenação geral permaneceu inconclusiva.
+
+Quanto às hipóteses nulas, tomando 5\% como referência de interpretação, não se rejeita $H_{0,1}$, referente à ordenação geral, enquanto se rejeita $H_{0,2}$, referente ao QuickSort, considerando os valores-p ajustados por Holm. Rejeita-se também $H_{0,3}$ na análise pareada exploratória, cujo valor-p não recebeu ajuste por múltiplos testes. Essas decisões, sintetizadas no Quadro~\ref{qua:decisao-hipoteses}, devem ser interpretadas à luz das limitações do estudo e não estabelecem, por si só, efeito causal ou aprendizagem duradoura.
 
 O Quadro~\ref{qua:interpretacao-mann-whitney} resume a interpretação do Mann--Whitney, que compara estudantes distintos nas condições com e sem IA dentro de cada questionário.
 
@@ -828,6 +855,56 @@ O Quadro~\ref{qua:sintese-resultados} organiza visualmente esses achados, destac
     \fonteTCC{Elaboração própria, com base nas análises apresentadas neste capítulo.}
 \end{quadro}
 
+\begin{quadro}[H]
+    \centering
+    \caption{Síntese das decisões sobre as hipóteses nulas}
+    \label{qua:decisao-hipoteses}
+    {\small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash}p{2.1cm}
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}p{2.1cm}
+        |>{\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Hipótese} &
+        \textbf{Teste e valor-p} &
+        \textbf{Decisão} &
+        \textbf{Ressalva} \\
+        \hline
+        $H_{0,1}$: ordenação geral &
+        U de Mann--Whitney bilateral por permutação exaustiva;
+        $p_{\mathrm{Holm}}=0{,}799378$. &
+        Não rejeitada. &
+        A evidência insuficiente de diferença não demonstra
+        equivalência entre as condições. \\
+        \hline
+        $H_{0,2}$: QuickSort &
+        U de Mann--Whitney bilateral por permutação exaustiva;
+        $p_{\mathrm{Holm}}=0{,}019891$. &
+        Rejeitada. &
+        A predominância de notas maiores com ChatGPT não
+        permite atribuir a diferença exclusivamente à ferramenta
+        nem inferir aprendizagem duradoura. \\
+        \hline
+        $H_{0,3}$: comparação pareada dos percentuais &
+        Wilcoxon de postos sinalizados bilateral;
+        $p=0{,}020264$, sem ajuste por múltiplos testes. &
+        Rejeitada em caráter exploratório. &
+        A comparação reúne provas distintas; a conversão em
+        percentuais não iguala sua dificuldade nem controla
+        diferenças entre momentos de aplicação. \\
+        \hline
+    \end{tabularx}
+    }
+    \fonte{Elaboração própria, a partir das
+    Tabelas~\ref{tab:resultados-inferencia}
+    e~\ref{tab:resultados-wilcoxon}.
+    Decisões na referência de 5\%, sem definição prévia
+    documentada. O ajuste de Holm abrange somente
+    as duas comparações por questionário.}
+\end{quadro}
+
 Os resultados fornecem evidências favoráveis ao uso do ChatGPT como apoio ao desempenho nas atividades avaliadas, especialmente em QuickSort, além de uma diferença favorável na análise pareada exploratória. Esses achados sugerem uma contribuição positiva da ferramenta no contexto investigado. As limitações do delineamento, contudo, impedem determinar quanto das diferenças observadas decorre especificamente do ChatGPT ou se o benefício persiste em avaliações posteriores sem assistência.
 
 
@@ -848,7 +925,7 @@ A pesquisa contribui para a discussão sobre inteligência artificial generativa
 
 Como trabalhos futuros, sugerem-se estudos com amostras maiores, outros conteúdos e avaliações ao longo do tempo, incluindo atividades posteriores sem IA. Também é relevante investigar a retenção do conhecimento, a autonomia dos estudantes e diferentes formas de uso do ChatGPT, como pedidos de explicações, pistas ou soluções completas.
 
-Conclui-se que os resultados são favoráveis ao potencial do ChatGPT como recurso complementar ao ensino e à aprendizagem de Algoritmos e Estruturas de Dados, principalmente em QuickSort. Seu uso, associado à orientação docente e à prática independente, merece ser investigado para compreender em que condições o apoio durante as atividades pode se traduzir em aprendizagem mais efetiva e duradoura.
+Conclui-se que, nas condições investigadas, houve evidência de diferença nas distribuições das pontuações em QuickSort, com predominância de notas maiores com ChatGPT, enquanto a comparação em ordenação geral permaneceu inconclusiva. Assim, na referência de 5\%, rejeita-se $H_{0,2}$ e não se rejeita $H_{0,1}$, considerando o ajuste de Holm. A rejeição de $H_{0,3}$ acrescenta evidência exploratória favorável à condição com a ferramenta, mas decorre de uma comparação entre provas distintas, sem ajuste por múltiplos testes. Os achados se referem ao desempenho durante as avaliações e não permitem atribuir as diferenças exclusivamente ao ChatGPT ou concluir que houve maior compreensão, autonomia ou retenção do conhecimento.
 
 % ========================== POS-TEXTUAIS ==========================
 \postextual
@@ -862,10 +939,5 @@ O notebook \texttt{estudo.ipynb}, elaborado em Python, documenta o tratamento do
 
 O endereço de consulta do código é: \url{https://github.com/Wuel1/tcc-wandson-emanuel/blob/main/analises/estudo.ipynb}. A reprodução integral das análises depende de acesso autorizado aos dados dos participantes, cuja confidencialidade deve ser preservada.
 \end{apendicesenv}
-
-\begin{anexosenv}
-\chapter{Material de terceiros}
-Os anexos reúnem conteúdos produzidos por outras pessoas, quando necessários para fundamentar ou documentar o trabalho.
-\end{anexosenv}
 
 \end{document}

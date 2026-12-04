@@ -8,5 +8,6 @@
 referencias/
 .venv
 *.zip
+build/
 
 !README.md
