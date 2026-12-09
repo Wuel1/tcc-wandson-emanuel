@@ -1,13 +1,45 @@
+# Arquivos auxiliares do LaTeX (o PDF principal permanece versionado)
 *.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
 *.log
 *.lot
-*.gz
+*.out
+*.run.xml
+*.synctex.gz
 *.toc
-*.lof
-*.md
-referencias/
-.venv
-*.zip
-build/
 
-!README.md
+# Ambiente e arquivos temporários
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.zip
+/build/
+
+# Dados originais e PDFs de consulta: uso local
+/analises/resultados/
+/referencias/
+
+# Exportações reproduzíveis: publicar apenas a planilha consolidada e as versões
+/analises/saidas/*
+!/analises/saidas/tcc/
+/analises/saidas/tcc/*
+!/analises/saidas/tcc/resultados_agregados.xlsx
+!/analises/saidas/tcc/versoes.json
+
+# Cópias de trabalho e registros internos preservados localmente
+/Tcc_overleaf.*
+!/Tcc_overleaf.tex
+!/Tcc_overleaf.pdf
+/AGENTS.md
+/conferencia_bibliografica.csv
+/imagens/Diagrama Acadêmico de Etapas e Grupos.png
+/imagens/notebook_inferencia.png
+/imagens/resultados_notebook.tex

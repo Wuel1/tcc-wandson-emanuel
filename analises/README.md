@@ -10,7 +10,7 @@ Os números deste README foram conferidos com as saídas atuais do notebook e as
 
 Leia as seções 1 a 9 acompanhando os tópicos de mesmo número no notebook. As tabelas trazem os resultados atuais; os links indicam onde conferir os valores completos.
 
-O [guia dos arquivos exportados](saidas/tcc/LEIA-ME.md) explica os formatos e a inclusão no LaTeX. Este README se concentra nos conceitos, nas decisões de análise e nos resultados.
+O guia dos arquivos exportados (`saidas/tcc/LEIA-ME.md`, gerado localmente) explica os formatos e a inclusão no LaTeX. Este README se concentra nos conceitos, nas decisões de análise e nos resultados.
 
 ### Evidências utilizadas
 
@@ -78,7 +78,7 @@ Os dois participantes com declarações sem IA nas duas avaliações foram desco
 
 Essas decisões não apagam os registros originais. A base selecionada é criada separadamente em `dados_analise`.
 
-Fonte: [fluxo da análise](saidas/tcc/geral/tabelas/fluxo_analise.csv) e seção 2.5 do notebook.
+Fonte: [fluxo da análise](saidas/tcc/resultados_agregados.xlsx) e seção 2.5 do notebook.
 
 ### 2.3. Como as condições se distribuem
 
@@ -95,7 +95,7 @@ Isso explica a escolha de comparações entre grupos distintos dentro de cada ex
 
 Ter nomes diferentes e únicos verifica a organização dos grupos, mas não comprova independência das respostas, ausência de colaboração ou validade do sorteio.
 
-Fonte: [distribuição por condição](saidas/tcc/geral/tabelas/condicoes_analise.csv). A distinção entre amostras independentes e pareadas é tratada na [documentação do Mann–Whitney](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html).
+Fonte: [distribuição por condição](saidas/tcc/resultados_agregados.xlsx). A distinção entre amostras independentes e pareadas é tratada na [documentação do Mann–Whitney](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html).
 
 ## 3. Calcular as estatísticas descritivas
 
@@ -130,7 +130,7 @@ As medidas se complementam. Uma diferença de média pode coexistir com grande s
 
 Não há notas ausentes na amostra selecionada. As análises preservam a escala de cada questionário. Não é necessário normalizar 24 e 20 pontos para comparar as condições **dentro do mesmo instrumento**.
 
-Fontes: [descritivas de ordenação](saidas/tcc/ordenacao/tabelas/descritivas.csv) e [descritivas de QuickSort](saidas/tcc/quicksort/tabelas/descritivas.csv). A tabela da etapa 3 também preserva mínimo, máximo e quartis.
+Fontes: [descritivas de ordenação](saidas/tcc/resultados_agregados.xlsx) e [descritivas de QuickSort](saidas/tcc/resultados_agregados.xlsx). A tabela da etapa 3 também preserva mínimo, máximo e quartis.
 
 ## 4. Gerar histogramas e boxplots
 
@@ -150,8 +150,8 @@ Notas além desse limite aparecem como pontos. Esse destaque é uma regra visual
 
 Em ordenação geral, há dispersão e sobreposição entre as condições. Em QuickSort, o centro das notas com IA aparece acima do centro das notas sem IA. Essa leitura visual acompanha as estatísticas descritivas, mas o gráfico não testa significância.
 
-- [Distribuições de ordenação geral](saidas/tcc/ordenacao/graficos/distribuicao.pdf).
-- [Distribuições de QuickSort](saidas/tcc/quicksort/graficos/distribuicao.pdf).
+- [Distribuições de ordenação geral](../imagens/notebook_ordenacao_distribuicao.png).
+- [Distribuições de QuickSort](../imagens/notebook_quicksort_distribuicao.png).
 
 ## 5. Comparar o desempenho observado
 
@@ -164,7 +164,7 @@ As diferenças são calculadas sempre na direção **com IA menos sem IA**. Valo
 
 Esses números respondem quanto as medidas diferem na amostra. Ainda não respondem como a diferença se comporta sob um modelo estatístico ou qual é sua incerteza.
 
-Fontes: [comparação de ordenação](saidas/tcc/ordenacao/tabelas/comparacao.csv) e [comparação de QuickSort](saidas/tcc/quicksort/tabelas/comparacao.csv).
+Fontes: [comparação de ordenação](saidas/tcc/resultados_agregados.xlsx) e [comparação de QuickSort](saidas/tcc/resultados_agregados.xlsx).
 
 ## 6. Aplicar Mann–Whitney U e calcular Cliff's Delta
 
@@ -241,7 +241,7 @@ O nível de 95% descreve a cobertura pretendida do procedimento em repetições,
 
 Não se pode concluir que a diferença entre os resultados dos dois experimentos seja, ela própria, estatisticamente demonstrada. Obter um valor-p baixo em um e alto no outro não é um teste de interação entre condição e conteúdo.
 
-Fonte dos números: [resultados inferenciais consolidados](saidas/tcc/geral/tabelas/inferencia_consolidada.csv).
+Fonte dos números: [resultados inferenciais consolidados](saidas/tcc/resultados_agregados.xlsx).
 
 ## 7. Analisar acertos por questão, conteúdo e dificuldade
 
@@ -253,7 +253,7 @@ Os gabaritos numeram “Condição da atividade” como questão 1, com valor ze
 
 A soma dos acertos coincidiu com todas as **30 pontuações dos 15 participantes**: 196 pontos somados em ordenação e 197 em QuickSort. Isso verifica consistência entre arquivos, sem ser uma validação independente do conteúdo do gabarito.
 
-Fonte: [auditoria dos gabaritos](saidas/tcc/geral/tabelas/auditoria_gabaritos.csv).
+Fonte: [auditoria dos gabaritos](saidas/tcc/resultados_agregados.xlsx).
 
 ### 7.2. Por que agrupar por conteúdo
 
@@ -263,7 +263,7 @@ Em ordenação geral, as 24 questões foram organizadas em 8 de Insertion Sort, 
 
 Esses grupos seguem a leitura dos enunciados registrada no código, não a tentativa de maximizar diferenças observadas. As categorias amplas do arquivo de dificuldades são preservadas como informação da fonte, sem substituir esse agrupamento.
 
-Fontes: [conteúdos de ordenação](saidas/tcc/ordenacao/tabelas/conteudos.csv), [mapa de ordenação](saidas/tcc/ordenacao/tabelas/mapa_questoes.csv) e [mapa de QuickSort](saidas/tcc/quicksort/tabelas/mapa_questoes.csv).
+Fontes: [conteúdos de ordenação](saidas/tcc/resultados_agregados.xlsx), [mapa de ordenação](saidas/tcc/resultados_agregados.xlsx) e [mapa de QuickSort](saidas/tcc/resultados_agregados.xlsx).
 
 ### 7.3. Como o percentual é calculado
 
@@ -294,7 +294,7 @@ Uma questão classificada como difícil pode ter muitos acertos com apoio de IA.
 
 Em ordenação, os percentuais foram maiores sem IA nas três faixas. Em QuickSort, foram maiores com IA nas três. Isso é uma comparação **descritiva e exploratória**: não foram feitos testes por faixa ou questão. Não se demonstrou que o efeito da condição varie conforme a dificuldade.
 
-Fontes: [dificuldades de ordenação](saidas/tcc/ordenacao/tabelas/dificuldades.csv) e [dificuldades de QuickSort](saidas/tcc/quicksort/tabelas/dificuldades.csv). Os detalhes de cada item estão nas tabelas [de ordenação](saidas/tcc/ordenacao/tabelas/questoes.csv) e [de QuickSort](saidas/tcc/quicksort/tabelas/questoes.csv).
+Fontes: [dificuldades de ordenação](saidas/tcc/resultados_agregados.xlsx) e [dificuldades de QuickSort](saidas/tcc/resultados_agregados.xlsx). Os detalhes de cada item estão nas tabelas [de ordenação](saidas/tcc/resultados_agregados.xlsx) e [de QuickSort](saidas/tcc/resultados_agregados.xlsx).
 
 ## 8. Verificar a sensibilidade dos resultados
 
@@ -319,7 +319,7 @@ Em QuickSort, a direção positiva do Delta se manteve nos 15 cenários. Em orde
 
 Essas faixas são extremos de cenários, **não intervalos de confiança**. Os cenários se sobrepõem e não são repetições independentes.
 
-Fontes: [robustez de ordenação](saidas/tcc/ordenacao/tabelas/robustez.csv), [direções em ordenação](saidas/tcc/ordenacao/tabelas/direcoes_robustez.csv) e [robustez de QuickSort](saidas/tcc/quicksort/tabelas/robustez.csv).
+Fontes: [robustez de ordenação](saidas/tcc/resultados_agregados.xlsx), [direções em ordenação](saidas/tcc/resultados_agregados.xlsx) e [robustez de QuickSort](saidas/tcc/resultados_agregados.xlsx).
 
 ### 8.3. Comparar formas de calcular o valor-p
 
@@ -332,7 +332,7 @@ O método principal é a permutação exaustiva. Como diagnóstico, foi usada a 
 
 Os valores diferem, mas a separação entre um resultado com p elevado em ordenação e outro com p mais baixo em QuickSort permanece. A aproximação não substitui o método principal.
 
-Fonte: [comparação dos métodos](saidas/tcc/geral/tabelas/comparacao_metodos.csv).
+Fonte: [comparação dos métodos](saidas/tcc/resultados_agregados.xlsx).
 
 ### 8.4. Mudar sementes e aumentar o bootstrap
 
@@ -342,7 +342,7 @@ Em QuickSort, os limites apresentados permaneceram em aproximadamente 0,304 e 1,
 
 Essa proximidade indica pouca variação numérica nas configurações avaliadas. Não aumenta o número de participantes, não elimina viés e não comprova cobertura correta do intervalo. Os intervalos continuam aproximados.
 
-Fonte: [sensibilidade dos intervalos](saidas/tcc/geral/tabelas/sensibilidade_ic_delta.csv).
+Fonte: [sensibilidade dos intervalos](saidas/tcc/resultados_agregados.xlsx).
 
 ## 9. Exportar tabelas e gráficos
 
@@ -354,19 +354,23 @@ O notebook chama [exportacao_tcc.py](exportacao_tcc.py) para gravar apenas as ta
 | CSVs em ordenacao/, quicksort/ e geral/ | Reutilizar as tabelas completas e conferir a precisão numérica. |
 | Arquivos .tex | Inserir versões compactas das tabelas no documento. |
 | PNG e PDF dos quatro gráficos | Usar imagens de 300 dpi ou figuras com elementos vetoriais. |
-| [incluir_resultados.tex](saidas/tcc/incluir_resultados.tex) | Consultar as inclusões de tabelas e figuras para o LaTeX. |
-| [manifesto.json](saidas/tcc/manifesto.json) | Conferir fontes e hashes dos arquivos gerados. |
+| `incluir_resultados.tex` (gerado localmente) | Consultar as inclusões de tabelas e figuras para o LaTeX. |
+| `manifesto.json` (gerado localmente) | Conferir fontes e hashes dos arquivos gerados. |
 | [versoes.json](saidas/tcc/versoes.json) | Identificar as versões usadas na execução. |
 
-O pacote atual contém 63 arquivos: 26 CSVs, 24 tabelas LaTeX, uma planilha Excel, 8 arquivos de gráficos, um índice LaTeX, um guia, um arquivo de versões e um manifesto.
+O repositório publica a planilha consolidada com as 26 tabelas e o registro de versões. O notebook gera localmente os CSVs, as tabelas LaTeX, os gráficos, o manifesto e o guia de exportação. Esses formatos adicionais não são versionados.
 
 As tabelas exportadas são reabertas e comparadas aos objetos calculados. As figuras têm suas assinaturas de formato conferidas. Os hashes das fontes são comparados para confirmar que os originais permaneceram intactos.
 
 **Hash** é um resumo criptográfico do conteúdo de um arquivo, usado como uma “impressão digital”. Uma alteração normalmente muda esse resumo. Ele ajuda a identificar versões e mudanças, mas não demonstra que os dados estejam corretos ou que uma análise seja válida.
 
-O Tcc.tex permanece preservado. As tabelas LaTeX foram geradas, mas não foram compiladas automaticamente neste ambiente. O [guia do pacote](saidas/tcc/LEIA-ME.md) explica como incluí-las.
+O Tcc.tex permanece preservado. As tabelas LaTeX foram geradas, mas não foram compiladas automaticamente neste ambiente. O guia do pacote (`saidas/tcc/LEIA-ME.md`, gerado localmente) explica como incluí-las.
 
 ## Como reproduzir o notebook
+
+As planilhas originais devem estar disponíveis localmente em `analises/resultados/`, com acesso autorizado. Essa pasta não é publicada no GitHub. Sem esses arquivos, é possível consultar o código e os resultados agregados, mas não refazer a análise completa.
+
+O notebook é publicado sem saídas salvas. Os resultados estão na [planilha consolidada](saidas/tcc/resultados_agregados.xlsx) e no [TCC](../Tcc.pdf).
 
 ### Preparar o ambiente
 
