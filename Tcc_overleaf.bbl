@@ -1,0 +1,222 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Bhargava 2017]{bhargava2017}
+\abntrefinfo{Bhargava}{BHARGAVA}{2017}
+{BHARGAVA, A.~Y. \emph{Entendendo algoritmos: um guia ilustrado para
+  programadores e outros curiosos}. 1. ed. São Paulo: Novatec, 2017.
+ISBN 978-85-7522-662-9.}
+
+\bibitem[Cormen et al. 2022]{cormen2022}
+\abntrefinfo{Cormen et al.}{CORMEN et al.}{2022}
+{CORMEN, T.~H. et al. \emph{Introduction to Algorithms}. 4. ed. Cambridge: The
+  MIT Press, 2022.
+ISBN 978-0-262-04630-5.}
+
+\bibitem[{easystats} s.d.]{effectsizeRankBiserial}
+\abntrefinfo{{easystats}}{{easystats}}{s.d.}
+{{easystats}. \emph{Dominance Effect Sizes for Rank Based Differences}. s.d.
+Documentação técnica do pacote effectsize, função rank\_biserial.
+Dispon{\'\i}vel em:
+  \url{https://easystats.github.io/effectsize/reference/rank\_biserial.html}.
+  Acesso em: 20 nov. 2026.}
+
+\bibitem[Efron e Tibshirani 1993]{efron1993}
+\abntrefinfo{Efron e Tibshirani}{EFRON; TIBSHIRANI}{1993}
+{EFRON, B.; TIBSHIRANI, R.~J. \emph{An Introduction to the Bootstrap}. [S.l.]:
+  Chapman \& Hall, 1993.}
+
+\bibitem[Evaluating the Impact of {ChatGPT} on Learning Data Structures and
+  Algorithms: An Experiment with Undergrad Students s.d.]{experimentoArvores}
+\abntrefinfo{Evaluating\ldots}{EVALUATING\ldots}{s.d.}
+{EVALUATING the Impact of {ChatGPT} on Learning Data Structures and Algorithms:
+  An Experiment with Undergrad Students. s.d.
+Manuscrito em versão anonimizada, sem autoria e data de publicação
+  identificadas.}
+
+\bibitem[Fay e Proschan 2010]{fay2010}
+\abntrefinfo{Fay e Proschan}{FAY; PROSCHAN}{2010}
+{FAY, M.~P.; PROSCHAN, M.~A. {Wilcoxon-Mann-Whitney} or t-test? on assumptions
+  for hypothesis tests and multiple interpretations of decision rules.
+\emph{Statistics Surveys}, v.~4, p. 1--39, 2010.
+Dispon{\'\i}vel em: \url{https://healy.econ.ohio-state.edu/fayproschan.pdf}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[Ferreira e Patino 2015]{ferreira2015}
+\abntrefinfo{Ferreira e Patino}{FERREIRA; PATINO}{2015}
+{FERREIRA, J.~C.; PATINO, C.~M. O que realmente significa o valor-p?
+\emph{Jornal Brasileiro de Pneumologia}, v.~41, n.~5, p.~485, 2015.
+Dispon{\'\i}vel em:
+  \url{https://www.scielo.br/j/jbpneu/a/SWk5XsCsXTW7GBZq8n7mVMJ/?lang=pt}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[Greenland et al. 2016]{greenland2016}
+\abntrefinfo{Greenland et al.}{GREENLAND et al.}{2016}
+{GREENLAND, S. et al. Statistical tests, {P} values, confidence intervals, and
+  power: a guide to misinterpretations.
+\emph{European Journal of Epidemiology}, v.~31, p. 337--350, 2016.
+Dispon{\'\i}vel em: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[Haruto, Nnadi e Yutaka 2025]{haruto2025}
+\abntrefinfo{Haruto, Nnadi e Yutaka}{HARUTO; NNADI; YUTAKA}{2025}
+{HARUTO, S.; NNADI, L.~C.; YUTAKA, W. Systematic review of large language model
+  applications in programming education. In:  \emph{New Trends in Intelligent
+  Software Methodologies, Tools and Techniques}. [S.l.]: IOS Press, 2025.}
+
+\bibitem[Holm 1979]{holm1979}
+\abntrefinfo{Holm}{HOLM}{1979}
+{HOLM, S. A simple sequentially rejective multiple test procedure.
+\emph{Scandinavian Journal of Statistics}, v.~6, n.~2, p. 65--70, 1979.
+Dispon{\'\i}vel em: \url{https://www.jstor.org/stable/4615733}. Acesso em: 8
+  dez. 2026.}
+
+\bibitem[Kerby 2014]{kerby2014}
+\abntrefinfo{Kerby}{KERBY}{2014}
+{KERBY, D.~S. The simple difference formula: An approach to teaching
+  nonparametric correlation.
+\emph{Comprehensive Psychology}, v.~3, 2014.
+Dispon{\'\i}vel em:
+  \url{https://journals.sagepub.com/doi/full/10.2466/11.IT.3.1}. Acesso em: 8
+  dez. 2026.}
+
+\bibitem[Kumar et al. 2024]{cs2023}
+\abntrefinfo{Kumar et al.}{KUMAR et al.}{2024}
+{KUMAR, A.~N. et al. \emph{Computer Science Curricula 2023}. New York:
+  Association for Computing Machinery, 2024.
+ISBN 979-8-4007-1033-9. Dispon{\'\i}vel em:
+  \url{https://doi.org/10.1145/3664191}.}
+
+\bibitem[Mayer s.d.]{mayerJackknife}
+\abntrefinfo{Mayer}{MAYER}{s.d.}
+{MAYER, F.~P. \emph{Jackknife}. s.d.
+Material didático disponibilizado no Laboratório de Estatística e
+  Geoinformação da Universidade Federal do Paraná.
+Dispon{\'\i}vel em: \url{https://cursos.leg.ufpr.br/ce089/11\_jackknife.html}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[Miot 2023]{miot2023}
+\abntrefinfo{Miot}{MIOT}{2023}
+{MIOT, H.~A. Análise de dados com medidas dependentes em estudos clínicos e
+  experimentais.
+\emph{Jornal Vascular Brasileiro}, v.~22, p. e20220150, 2023.
+Editorial.
+Dispon{\'\i}vel em:
+  \url{https://jvascbras.org/journal/jvb/article/doi/10.1590/1677-5449.202201501}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[Morettin e Bussab 2010]{morettin2010}
+\abntrefinfo{Morettin e Bussab}{MORETTIN; BUSSAB}{2010}
+{MORETTIN, P.~A.; BUSSAB, W. d.~O. \emph{Estatística Básica}. 6. ed. São
+  Paulo: Saraiva, 2010. 2. tiragem.
+ISBN 978-85-02-08177-2. Dispon{\'\i}vel em:
+  \url{https://www.professores.uff.br/jutriavaldes/wp-content/uploads/sites/196/2019/08/Book\_EstatBas-Morettin-Bussab.pdf}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[Oliveira 2026]{oliveira2026}
+\abntrefinfo{Oliveira}{OLIVEIRA}{2026}
+{OLIVEIRA, I.~F.
+\emph{Avaliação do impacto do {ChatGPT} na aprendizagem de tópicos de
+  algoritmos e estruturas de dados: {LinkedList} e {ArrayList}}.
+Monografia (Trabalho de Conclusão de Curso (Bacharelado em Engenharia da
+  Computação)) --- Universidade Federal Rural de Pernambuco, Unidade
+  Acadêmica de Belo Jardim, Belo Jardim, 2026.}
+
+\bibitem[{OpenAI} 2022]{openai2022}
+\abntrefinfo{{OpenAI}}{{OpenAI}}{2022}
+{{OpenAI}. \emph{Introducing ChatGPT}. 2022.
+Dispon{\'\i}vel em: \url{https://openai.com/index/chatgpt/}. Acesso em: 15 nov.
+  2026.}
+
+\bibitem[Prather et al. 2024]{prather2024}
+\abntrefinfo{Prather et al.}{PRATHER et al.}{2024}
+{PRATHER, J. et al. The widening gap: The benefits and harms of generative {AI}
+  for novice programmers. In:  \emph{ACM Conference on International Computing
+  Education Research V.1}. New York: ACM, 2024. Dispon{\'\i}vel em:
+  \url{https://juholeinonen.com/assets/pdf/prather2024widening.pdf}. Acesso em:
+  3 dez. 2026.}
+
+\bibitem[{R Core Team} s.d.]{rAjusteP}
+\abntrefinfo{{R Core Team}}{{R Core Team}}{s.d.}
+{{R Core Team}. \emph{Adjust P-values for Multiple Comparisons}. s.d.
+Documentação da função p.adjust do pacote stats.
+Dispon{\'\i}vel em:
+  \url{https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html}.
+  Acesso em: 17 nov. 2026.}
+
+\bibitem[Rahman e Watanobe 2023]{rahman2023}
+\abntrefinfo{Rahman e Watanobe}{RAHMAN; WATANOBE}{2023}
+{RAHMAN, M.~M.; WATANOBE, Y. Chatgpt for education and research: Opportunities,
+  threats, and strategies.
+\emph{Applied Sciences}, v.~13, n.~9, p.~5783, 2023.
+Dispon{\'\i}vel em: \url{https://doi.org/10.3390/app13095783}.}
+
+\bibitem[Robins, Rountree e Rountree 2003]{robins2003}
+\abntrefinfo{Robins, Rountree e Rountree}{ROBINS; ROUNTREE; ROUNTREE}{2003}
+{ROBINS, A.; ROUNTREE, J.; ROUNTREE, N. Learning and teaching programming: A
+  review and discussion.
+\emph{Computer Science Education}, v.~13, n.~2, p. 137--172, 2003.}
+
+\bibitem[{SciPy} s.d.]{scipyBootstrap}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.a}
+{{SciPy}. \emph{bootstrap}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html}.
+  Acesso em: 8 dez. 2026.}
+
+\bibitem[{SciPy} s.d.]{scipyMannWhitney}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.b}
+{{SciPy}. \emph{mannwhitneyu}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html}.
+  Acesso em: 17 nov. 2026.}
+
+\bibitem[{SciPy} s.d.]{scipyPermutacao}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.c}
+{{SciPy}. \emph{permutation\_test}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation\_test.html}.
+  Acesso em: 17 nov. 2026.}
+
+\bibitem[{SciPy} s.d.]{scipyWilcoxon}
+\abntrefinfo{{SciPy}}{{SciPy}}{s.d.d}
+{{SciPy}. \emph{wilcoxon}. s.d.
+Documentação técnica.
+Dispon{\'\i}vel em:
+  \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html}.
+  Acesso em: 18 nov. 2026.}
+
+\bibitem[Silva 2026]{silva2026}
+\abntrefinfo{Silva}{SILVA}{2026}
+{SILVA, E. V.~d.
+\emph{Avaliação do impacto do {ChatGPT} na aprendizagem de {Heap} e tabelas
+  {Hash} em algoritmos e estruturas de dados}.
+Monografia (Trabalho de Conclusão de Curso (Bacharelado em Engenharia da
+  Computação)) --- Universidade Federal Rural de Pernambuco, Unidade
+  Acadêmica de Belo Jardim, Belo Jardim, 2026.}
+
+\bibitem[Travassos, Gurov e Amaral 2002]{travassos2002}
+\abntrefinfo{Travassos, Gurov e Amaral}{TRAVASSOS; GUROV; AMARAL}{2002}
+{TRAVASSOS, G.~H.; GUROV, D.; AMARAL, E. A. G.~d. \emph{Introdução à
+  Engenharia de Software Experimental}.
+Rio de Janeiro, 2002. Dispon{\'\i}vel em:
+  \url{https://www.cos.ufrj.br/uploadfile/es59002.pdf}. Acesso em: 8 dez.
+  2026.}
+
+\bibitem[Xue et al. 2024]{xue2024}
+\abntrefinfo{Xue et al.}{XUE et al.}{2024}
+{XUE, Y. et al. Does {ChatGPT} help with introductory programming? an
+  experiment of students using {ChatGPT} in {CS1}. In:  \emph{46th
+  International Conference on Software Engineering: Software Engineering
+  Education and Training}. New York: ACM, 2024. Dispon{\'\i}vel em:
+  \url{https://yuhuang-lab.github.io/paper/ICSE-SEET2024.pdf}. Acesso em: 3
+  dez. 2026.}
+
+\end{thebibliography}

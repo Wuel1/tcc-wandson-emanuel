@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex Tcc"] 1795739944.71772 "Tcc.aux" "Tcc.bbl" "Tcc" 1795740108.5444 0
-  "./referencias.bib" 1795145440 5691 3f605d8930e41a210f31ad200b5163c1 ""
-  "Tcc.aux" 1795740106 34094 79010afd5ec7c4bddd114567f9cb47f9 "pdflatex"
+["bibtex Tcc"] 1796776916.84325 "Tcc.aux" "Tcc.bbl" "Tcc" 1796776917.50277 2
+  "./referencias.bib" 1796776914 12904 59531180bbce21b35bbc9eeb8f59c287 ""
+  "Tcc.aux" 1796776917 8192 501a7896b91681a8589b2c5e6ed3f15d "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1793752900 5396 4eb260dac60f150ae608d45252853090 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1793752900 60064 0819ac8568f9a482510a46e3a8a6f605 ""
   (generated)
   "Tcc.bbl"
   "Tcc.blg"
   (rewritten before read)
-["pdflatex"] 1795740100.59549 "Tcc.tex" "Tcc.pdf" "Tcc" 1795740108.54546 0
-  "Tcc.aux" 1795740106 34094 79010afd5ec7c4bddd114567f9cb47f9 "pdflatex"
-  "Tcc.bbl" 1795739945 4720 0e36823f05841a29610cd2c627a38411 "bibtex Tcc"
-  "Tcc.lof" 1795740106 1510 9f7d5a5011828ded1abb9deed5db2402 "pdflatex"
-  "Tcc.lot" 1795740106 775 456eb6466533c49b9c0b2f4bfe93010d "pdflatex"
-  "Tcc.tex" 1795740098 99055 d27334d6d8431d9a9ffcb72c9188ab21 ""
-  "Tcc.toc" 1795740106 4140 45185bd50fd96db72c3fd406aa4bf31d "pdflatex"
+["pdflatex"] 1796776069.91554 "Tcc.tex" "Tcc.pdf" "Tcc" 1796776916.82456 0
+  "Tcc.aux" 1796776917 8192 501a7896b91681a8589b2c5e6ed3f15d "pdflatex"
+  "Tcc.bbl" 1796776917 0 d41d8cd98f00b204e9800998ecf8427e "bibtex Tcc"
+  "Tcc.lof" 1796776074 1516 66ef57dab01bfe0227e431b18a072657 "pdflatex"
+  "Tcc.lot" 1796776074 781 1f62ac690f9a97ac902d4429631a2a24 "pdflatex"
+  "Tcc.tex" 1796776050 106838 d6b5d5ecef81598cb32981a7976d7c00 ""
+  "Tcc.toc" 1796776074 4055 480a3ce101f62137ea769b64389b5fcc "pdflatex"
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1793754266 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1793754266 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1793754266 2840 216e6e45ad352e2456e1149f28885bee ""
@@ -71,7 +71,7 @@
   "c:/texlive/2026/texmf-dist/tex/generic/babel/babel.sty" 1793753021 152844 8c158377bd60dcbe7fd86b50341f3678 ""
   "c:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-en.ini" 1793753021 4062 867c16de14c4d4cfec768ff27379ad6e ""
   "c:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-english.tex" 1793753021 374 a9c05f002d9437e6de45ac1cc23d56c2 ""
-  "c:/texlive/2026/texmf-dist/tex/generic/babel/locale/invalid/babel-brazil.tex" 1793753021 652 7dccbebb70081db63e04f21ba35d0012 ""
+  "c:/texlive/2026/texmf-dist/tex/generic/babel/locale/pt/babel-brazilian.tex" 1793753021 379 9f94ea4211dd06e65f547717726f23f5 ""
   "c:/texlive/2026/texmf-dist/tex/generic/babel/locale/pt/babel-pt-BR.ini" 1793753021 4676 574e9e7e635dbea94a4dedfccd6022bf ""
   "c:/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def" 1793753022 5294 113c562194191879829187bac16cdbfa ""
   "c:/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty" 1793753150 40635 c40361e206be584d448876bba8a64a3b ""
@@ -224,6 +224,7 @@
   "c:/texlive/2026/texmf-dist/tex/latex/url/url.sty" 1793755611 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "c:/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty" 1793755701 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "c:/texlive/2026/texmf-dist/tex/latex/xpatch/xpatch.sty" 1793755742 8314 7803f78066c4f9d008405191a4b43073 ""
+  "c:/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty" 1793755756 4675 e4b8c405820368c2dfb03526e16d725a ""
   "c:/texlive/2026/texmf-dist/web2c/texmf.cnf" 1793752892 43815 bcd8835056a2dfac260166a1c9541261 ""
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793755829 5686581 154000ce240e67c421e99add11c88c54 ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1793755888 3666031 d979221b1a25ec3f45e263ada9838304 ""
